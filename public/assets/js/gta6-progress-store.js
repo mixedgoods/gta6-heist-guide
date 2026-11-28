@@ -1123,6 +1123,13 @@
       var scopeLabel = options.scopeLabel || 'Current Tool';
       var compact = Boolean(options.compact);
 
+      var hasPrerendered = !compact &&
+        el.querySelector('.gta-progress-bar-widget') &&
+        el.querySelector('[data-pb-export]') &&
+        el.querySelector('[data-pb-import]') &&
+        el.querySelector('[data-pb-file]') &&
+        el.querySelector('[data-pb-reset]');
+
       if (compact) {
         var isMapScope = (scope === 'pins');
         el.innerHTML =
@@ -1146,7 +1153,7 @@
                 : 'Stored locally in this browser/device unless exported. Syncs live with Save Planner, Heist Planner &amp; Cheats.') +
             '</div>' +
           '</div>';
-      } else {
+      } else if (!hasPrerendered) {
         el.innerHTML =
           '<div class="gta-progress-bar-widget">' +
             '<div class="gta-pb-top">' +

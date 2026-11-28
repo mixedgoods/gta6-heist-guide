@@ -137,7 +137,10 @@
             if (approach === 'stealth') heatStars = '★☆☆☆☆–★★☆☆☆ (Low Heat / Clean Exit)';
             document.getElementById('heatDisplay').innerText = heatStars;
 
-            calculateHypotheticalSandbox();
+            const hypoDetails = document.getElementById('hypotheticalOnlineSandbox');
+            if (!hypoDetails || hypoDetails.open) {
+                calculateHypotheticalSandbox();
+            }
 
             if (window._hpRestored && window.GTA6Progress && typeof window.GTA6Progress.setToolState === 'function') {
                 window.GTA6Progress.setToolState('heistPlanner', {
@@ -156,14 +159,18 @@
         }
 
         // Completely isolated Hypothetical Future GTA VI Online Concept Sandbox (NEVER affects Story Mode summary)
+        function parseIntOrDefault(val, fallback) {
+            const n = parseInt(val, 10);
+            return Number.isFinite(n) ? n : fallback;
+        }
         function calculateHypotheticalSandbox() {
             const targetKey = resolveTargetKey(document.getElementById('targetSelect')?.value || 'cartel-heist');
             const target = HEIST_DATABASE[targetKey] || HEIST_DATABASE['cartel-heist'];
-            const players = Math.max(1, Math.min(4, parseInt(document.getElementById('hypoPlayerCount')?.value, 10) || 2));
-            const gunnerPct = parseInt(document.getElementById('hypoGunner')?.value, 10) || 15;
-            const hackerPct = parseInt(document.getElementById('hypoHacker')?.value, 10) || 10;
-            const driverPct = parseInt(document.getElementById('hypoDriver')?.value, 10) || 8;
-            const failPenaltyPct = parseInt(document.getElementById('hypoFailPenalty')?.value, 10) || 0;
+            const players = Math.max(1, Math.min(4, parseIntOrDefault(document.getElementById('hypoPlayerCount')?.value, 2)));
+            const gunnerPct = Math.max(0, Math.min(30, parseIntOrDefault(document.getElementById('hypoGunner')?.value, 15)));
+            const hackerPct = Math.max(0, Math.min(25, parseIntOrDefault(document.getElementById('hypoHacker')?.value, 10)));
+            const driverPct = Math.max(0, Math.min(20, parseIntOrDefault(document.getElementById('hypoDriver')?.value, 8)));
+            const failPenaltyPct = Math.max(0, Math.min(35, parseIntOrDefault(document.getElementById('hypoFailPenalty')?.value, 0)));
             const weeklyBonusActive = Boolean(document.getElementById('hypoWeeklyBonus')?.checked);
             const lootKey = document.getElementById('hypoLootType')?.value || 'bonds';
             const loot = HYPOTHETICAL_LOOT_TYPES[lootKey] || HYPOTHETICAL_LOOT_TYPES['bonds'];
@@ -214,6 +221,13 @@
             }
             window._hpRestored = true;
             calculatePlanner();
+            const hypoDetails = document.getElementById('hypotheticalOnlineSandbox');
+            if (hypoDetails && !hypoDetails.dataset.hpToggleBound) {
+                hypoDetails.dataset.hpToggleBound = '1';
+                hypoDetails.addEventListener('toggle', () => {
+                    if (hypoDetails.open) calculateHypotheticalSandbox();
+                });
+            }
         }
         document.addEventListener('DOMContentLoaded', restorePlannerState);
     </script>
@@ -294,7 +308,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9556158063903839"
      crossorigin="anonymous"></script>
 </head>
-<body onload="calculatePlanner()">
+<body>
     
 
 
@@ -420,7 +434,7 @@
                 <span class="user-badge" style="background:rgba(0,255,136,0.12); border:1px solid rgba(0,255,136,0.4); color:var(--neon-green); font-size:0.66rem;">🔄 CROSS-TOOL SYNCED CHECKLIST</span>
                 <h2 style="color:#fff; font-size:1.15rem; margin:0.3rem 0 0;">Heist &amp; Robbery Completion Tracker</h2>
             </div>
-            <span id="hpSyncedCount" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:800; color:var(--neon-green);">0 / 8 Completed</span>
+            <span id="hpSyncedCount" role="status" aria-live="polite" aria-atomic="true" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:800; color:var(--neon-green);">0 / 8 Completed</span>
         </div>
         <p style="color:#94a3b8; font-size:0.8rem; margin:0 0 0.85rem;">Checking off a heist here automatically updates its linked pin on the <a href="/map" style="color:var(--neon-cyan);">Interactive Map Checklist</a> and checkpoint in the <a href="/save-planner/" style="color:var(--neon-cyan);">15-Slot Save Planner</a>. Planning Chapter 5's Coast Guard raid? See the <a href="/missions/operation-savage-glory" style="color:var(--neon-cyan);">Operation Savage Glory walkthrough</a> for the $50,000 payout breakdown.</p>
         <div id="hpHeistChecklistGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(245px, 1fr)); gap:0.65rem;">
@@ -624,7 +638,7 @@
             </div>
             <div>
                 <div class="payout-item-title">Story Mode Net Take-Home (Single-Player)</div>
-                <div class="payout-item-val" id="squadPotDisplay" style="color: var(--neon-green);">$0</div>
+                <div class="payout-item-val" id="squadPotDisplay" aria-live="polite" aria-atomic="true" style="color: var(--neon-green);">$0</div>
             </div>
             <div>
                 <div class="payout-item-title">Canonical Corroborated Range</div>
@@ -785,7 +799,7 @@
 
         <div class="aff-card aff-card--horizontal aff-accent-amber" aria-label="CutFlow Pro offline creator workstation (partner link)">
             <div class="aff-media aff-media--ui">
-                <img src="/assets/cutflow-ui.png" alt="CutFlow Pro Desktop Auto-Silence Remover and Timeline Exporter Interface" decoding="async" width="1920" height="1080">
+                <img src="/assets/cutflow-ui.png" alt="CutFlow Pro Desktop Auto-Silence Remover and Timeline Exporter Interface" loading="lazy" decoding="async" width="1920" height="1080">
                 <span class="aff-media-brand-pill aff-media-brand-pill--cutflow">CutFlow Pro</span>
             </div>
             <div class="aff-card-body">
@@ -890,9 +904,9 @@
         </div>
     </div>
 </footer>
-<script src="/assets/js/gta6-progress-store.js"></script>
-<script src="/js/affiliates.js?v=20261125_p33"></script>
-<script src="/site-config.js?v=20261125_p33"></script>
+<script src="/assets/js/gta6-progress-store.js" defer></script>
+<script src="/js/affiliates.js?v=20261125_p33" defer></script>
+<script src="/site-config.js?v=20261125_p33" defer></script>
 <script src="/assets/main.js" defer></script>
 
 

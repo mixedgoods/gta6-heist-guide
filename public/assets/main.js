@@ -6496,31 +6496,39 @@ DealRotator: {
   window.GTA6 = GTA6;
 
   document.addEventListener('DOMContentLoaded', () => {
+    // Critical path: analytics/consent config, affiliate tracking, navigation, interactive controls
     GTA6.SiteConfig.init();
     GTA6.initMobileNav();
-    GTA6.ExitIntent.init();
-    GTA6.initCountdown();
     GTA6.initFAQ();
     GTA6.initChecklists();
     GTA6.Bookmarks.init();
     GTA6.Auth.init();
-    GTA6.initIntelFeed();
-    GTA6.initForum();
-    GTA6.injectCommunityPulse();
-    if (document.getElementById('profileEditForm')) GTA6.initProfilePage();
-    
-    GTA6.PromoVideo.init();
-    GTA6.CompanionHUD.init();
-    GTA6.MasteryAndStreak.init();
-    GTA6.LiveIntelSync.init();
-    GTA6.DealRotator.init();
-    GTA6.DealTicker.init();
     GTA6.initAffiliateTracking();
-    GTA6.FlexCard.initChallengeBanner();
-    GTA6.initPwa();
     GTA6.SiteConfig.applyToDom();
-    GTA6.OwnerDrawer.init();
+    if (document.getElementById('profileEditForm')) GTA6.initProfilePage();
     if (document.getElementById('squadRollResults')) {
       GTA6.SquadRoll.spin();
     }
+
+    // Defer non-critical / below-the-fold widgets out of the initial DOMContentLoaded task
+    const scheduleIdle = typeof window.requestIdleCallback === 'function'
+      ? (fn) => window.requestIdleCallback(fn, { timeout: 1200 })
+      : (fn) => setTimeout(fn, 1);
+
+    scheduleIdle(() => {
+      GTA6.initCountdown();
+      GTA6.initIntelFeed();
+      GTA6.initForum();
+      GTA6.injectCommunityPulse();
+      GTA6.PromoVideo.init();
+      GTA6.CompanionHUD.init();
+      GTA6.MasteryAndStreak.init();
+      GTA6.LiveIntelSync.init();
+      GTA6.DealRotator.init();
+      GTA6.DealTicker.init();
+      GTA6.FlexCard.initChallengeBanner();
+      GTA6.ExitIntent.init();
+      GTA6.initPwa();
+      GTA6.OwnerDrawer.init();
+    });
   });

@@ -4430,6 +4430,8 @@ body.has-ticker .bookmarks-fab {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  min-width: 11.4rem;
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 800;
