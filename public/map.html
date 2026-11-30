@@ -4,14 +4,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta charset="UTF-8">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GTA 6 Interactive Leonida Map: Safe Codes, Fences &amp; Pins</title>
-    <meta name="description" content="Free GTA 6 Interactive Leonida Map with 174+ pins across Story Heists, safe codes, gun stores, properties, fences, animals, and Vice City secrets.">
+    <meta name="description" content="Free GTA 6 Interactive Leonida Map with 188 pins across Story Heists, safe codes, gun stores, properties, fences, animals, and Vice City secrets.">
     <meta name="keywords" content="GTA 6 interactive map, Leonida map, Vice City vaults, GTA 6 properties map, GTA 6 animals map, Brian's lockup 7700 location, Apollo Aggregates Red Barn location, Ammu-Nation locations">
     <link rel="canonical" href="https://www.gta6heistguide.com/map">
     <link rel="manifest" href="/manifest.json">
     <meta property="og:title" content="GTA 6 Interactive Leonida Map: Safe Codes, Fences &amp; Pins">
-    <meta property="og:description" content="Free GTA 6 Interactive Leonida Map with 174+ pins across Story Heists, safe codes, gun stores, properties, fences, animals, and Vice City secrets.">
+    <meta property="og:description" content="Free GTA 6 Interactive Leonida Map with 188 pins across Story Heists, safe codes, gun stores, properties, fences, animals, and Vice City secrets.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.gta6heistguide.com/map">
     <meta property="og:image" content="https://www.gta6heistguide.com/assets/images/regions/vice-city.jpg">
@@ -1292,7 +1292,7 @@
                 <div class="progress-bar-fill" id="checklistProgressBar"></div>
             </div>
             <div class="stats-control-row">
-                <span class="stats-count-label" id="foundCountLabel">Found: 0 / 174 (0%)</span>
+                <span class="stats-count-label" id="foundCountLabel">Found: 0 / 188 (0%)</span>
                 <div class="stats-btn-group">
                     <button type="button" class="btn-mini-action btn-next-unfound" onclick="flyToNextUnfound()">Next Unfound &rarr;</button>
                     <button type="button" class="btn-mini-action" onclick="toggleAllCategories(true)">All</button>
@@ -1367,7 +1367,7 @@
 
         <main id="leafletMap">
             <button type="button" class="mobile-toggle-btn" onclick="toggleMobileDrawer()">
-                ☰ Pins &amp; Filters (<span id="mobileCountBadge">174</span>)
+                ☰ Pins &amp; Filters (<span id="mobileCountBadge">188</span>)
             </button>
         </main>
         <div id="mobilePinSheet" role="dialog" aria-label="Selected map pin details">
@@ -1380,7 +1380,7 @@
 <!--p22:map-guide-->
 <section class="tool-box" id="map-guide" style="max-width:1100px; margin:2rem auto; padding:1.5rem;">
 <h2 style="color:#fff; font-size:1.35rem; margin:0 0 0.7rem;">About the GTA 6 Interactive Leonida Map</h2>
-<p style="color:#cbd5e1; line-height:1.65; margin:0 0 0.85rem;">This is a free interactive map of Leonida, the state in Grand Theft Auto VI, with 174 pins across heist targets, banks and vaults, jewelry and pawn shops, Ammu-Nation stores, properties and fences, wildlife habitats and Easter eggs. Pins link to the full guide for each location, and your progress is saved in your own browser.</p>
+<p style="color:#cbd5e1; line-height:1.65; margin:0 0 0.85rem;">This is a free interactive map of Leonida, the state in Grand Theft Auto VI, with 188 pins across heist targets, banks and vaults, jewelry and pawn shops, Ammu-Nation stores, properties and fences, wildlife habitats and Easter eggs. Pins link to the full guide for each location, and your progress is saved in your own browser.</p>
 <h3 style="color:var(--neon-cyan); font-size:1.05rem; margin:1.1rem 0 0.45rem;">How to use the map</h3>
 <ul style="color:#cbd5e1; line-height:1.7; padding-left:1.2rem; margin:0 0 0.85rem;"><li>Search by name or code (for example a safe code, a fence or an animal) in the sidebar search box.</li><li>Use the category rows to show or hide pin types; &ldquo;All&rdquo; and &ldquo;None&rdquo; toggle every category at once.</li><li>Jump to a region with the region buttons above the map, or press &ldquo;Full Map&rdquo; to reset the view.</li><li>Click a pin for its payout, difficulty, security notes, tips and escape route where known, then mark it as found. &ldquo;Next Unfound&rdquo; flies to the nearest pin you have not ticked and &ldquo;Hide Found&rdquo; clears completed pins.</li><li>Drop your own custom pins and export or import a JSON backup from the Backup button. Personal pins and progress never leave your browser.</li></ul>
 <h3 style="color:var(--neon-cyan); font-size:1.05rem; margin:1.1rem 0 0.45rem;">Map regions and their guides</h3>
@@ -2862,7 +2862,7 @@ document.addEventListener('DOMContentLoaded', function() {
             },
             getReddit: function() {
                 var verifiedPins = (typeof allPins !== 'undefined' ? allPins : []).filter(function(p) { return !String(p.id).startsWith('user-'); });
-                var total = verifiedPins.length || 174;
+                var total = verifiedPins.length || 188;
                 var found = verifiedPins.filter(function(p) { return foundPinIds.has(p.id); }).length;
                 var pct = Math.round((found / total) * 100);
                 var lines = [
@@ -2873,7 +2873,7 @@ document.addEventListener('DOMContentLoaded', function() {
             },
             getDiscord: function() {
                 var verifiedPins = (typeof allPins !== 'undefined' ? allPins : []).filter(function(p) { return !String(p.id).startsWith('user-'); });
-                var total = verifiedPins.length || 174;
+                var total = verifiedPins.length || 188;
                 var found = verifiedPins.filter(function(p) { return foundPinIds.has(p.id); }).length;
                 var pct = Math.round((found / total) * 100);
                 return window.GTA6ShareTools.formatDiscord('🗺️ GTA 6 Leonida Map Checklist', [
