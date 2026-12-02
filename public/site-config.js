@@ -1,46 +1,52 @@
 // ==========================================================================
-// GTA6HEISTGUIDE.COM — 1-FILE MASTER REVENUE & OWNER CONFIGURATION (v4.0)
-// Verified Amazon Associates Direct Product Links (Tag: gta6heistguid-20)
+// GTA6HEISTGUIDE.COM — CENTRAL SITE CONFIGURATION
 // ==========================================================================
 window.SITE_CONFIG = Object.freeze({
   siteName: "GTA6HeistGuide.com",
   domain: "https://www.gta6heistguide.com",
   ownerContactEmail: "inquiries@gta6heistguide.com",
 
-  // Centralized Amazon Associates Direct Links — Phase 33.1 Verified In-Stock ASINs (Tag: gta6heistguid-20)
-  amazonLinks: {
-    // 6 Phase 33.1 Real-Photograph Featured & Hub Products (verified In Stock 2026-11-25)
-    dualsenseWhite: "https://www.amazon.com/dp/B0FY6X2XXY?tag=gta6heistguid-20",
-    xboxCarbonBlack: "https://www.amazon.com/dp/B0F1HX3WXX?tag=gta6heistguid-20",
-    kossPortaPro: "https://www.amazon.com/dp/B00001P4ZH?tag=gta6heistguid-20",
-    sonyMdr7506: "https://www.amazon.com/dp/B000AJIF4E?tag=gta6heistguid-20",
-    samsung990Pro4tb: "https://www.amazon.com/dp/B0CHGT1KFJ?tag=gta6heistguid-20",
-    blueYetiBlackout: "https://www.amazon.com/dp/B00N1YPXW2?tag=gta6heistguid-20",
-    // 12 Phase 33 Verified Catalog Products (verified In Stock 2026-11-25; Photo Pending Permission)
-    poweraPs5Dock: "https://www.amazon.com/dp/B09B1XX1PN?tag=gta6heistguid-20",
-    poweraXboxDock: "https://www.amazon.com/dp/B09FZ4K8FQ?tag=gta6heistguid-20",
-    kontrolfreekHeist: "https://www.amazon.com/dp/B0GNNTYQGH?tag=gta6heistguid-20",
-    kontrolfreekGalaxy: "https://www.amazon.com/dp/B0B4862QNJ?tag=gta6heistguid-20",
-    turtleBeachRecon70: "https://www.amazon.com/dp/B0CWS6WV23?tag=gta6heistguid-20",
-    hyperxStinger2Core: "https://www.amazon.com/dp/B0BDGMNF6V?tag=gta6heistguid-20",
-    lexarNm790Heatsink: "https://www.amazon.com/dp/B0CGKPPZY9?tag=gta6heistguid-20",
-    wdBlackSn850p: "https://www.amazon.com/dp/B0C47ZX1WB?tag=gta6heistguid-20",
-    headsetStand: "https://www.amazon.com/dp/B01GJQ7N94?tag=gta6heistguid-20",
-    cableKit: "https://www.amazon.com/dp/B071FXZBMV?tag=gta6heistguid-20",
-    paladonePsIcons: "https://www.amazon.com/dp/B079CBP6P9?tag=gta6heistguid-20",
-    cableGuyMonkeybomb: "https://www.amazon.com/dp/B08KJJFFY8?tag=gta6heistguid-20",
-    // Legacy key aliases mapped safely to verified In-Stock equivalents (zero 404s)
-    dualsenseDock: "https://www.amazon.com/dp/B09B1XX1PN?tag=gta6heistguid-20",
-    kontrolfreek: "https://www.amazon.com/dp/B0GNNTYQGH?tag=gta6heistguid-20",
-    crucialT500: "https://www.amazon.com/dp/B0CGKPPZY9?tag=gta6heistguid-20",
-    samsung990pro: "https://www.amazon.com/dp/B0C47ZX1WB?tag=gta6heistguid-20",
-    nova7p: "https://www.amazon.com/dp/B0BDGMNF6V?tag=gta6heistguid-20",
-    nova7x: "https://www.amazon.com/dp/B0CWS6WV23?tag=gta6heistguid-20",
-    prime: "https://www.amazon.com/tryprimefree?tag=gta6heistguid-20"
+  // Merchant status mirror for lightweight configuration consumers.
+  affiliateRegistry: {
+    logitech: {
+      network: "impact",
+      applicationStatus: "application_ready",
+      approvedActive: false,
+      enabled: false
+    },
+    razer: {
+      network: "impact",
+      applicationStatus: "application_ready",
+      approvedActive: false,
+      enabled: false
+    },
+    greenmangaming: {
+      network: "impact",
+      applicationStatus: "application_ready",
+      approvedActive: false,
+      enabled: false
+    },
+    fanatical: {
+      networkOptions: ["cj", "awin"],
+      applicationStatus: "application_ready",
+      approvedActive: false,
+      enabled: false
+    },
+    newegg: {
+      network: "rakuten",
+      applicationStatus: "not_applied",
+      approvedActive: false,
+      enabled: false
+    },
+    gamestop: {
+      network: "rakuten",
+      applicationStatus: "not_applied",
+      approvedActive: false,
+      enabled: false
+    }
   },
 
-  // Affiliate & Store Monetization IDs
-  amazonTag: "gta6heistguid-20",
+  // Existing store destinations
   exitLagUrl: "https://www.exitlag.com/refer/10386953",
   g2aUrl: "https://www.g2a.com/n/reflink-4094b9aab5",
   gumroadCutFlowUrl: "https://apexlocallabs.gumroad.com/l/cutflow-pro",
@@ -48,10 +54,12 @@ window.SITE_CONFIG = Object.freeze({
   getApexLocalUrl: "https://getapexlocal.com",
   getApexLocalPartnersUrl: "https://getapexlocal.com/partners",
 
-  // Optional Buyer Activations (leave blank "" to keep disabled)
+   // Optional Buyer Activations (leave blank "" to keep disabled)
   adsensePublisherId: "",
   ga4MeasurementId: "",
-  enableAffiliateClickTracking: true
+  enableAffiliateClickTracking: true,
+  // Amazon tag retired — no active Amazon affiliate configuration
+  amazonTag: ""
 });
 
 // Privacy-first single reusable analytics adapter (GA4-ready when authorized ID is supplied)
@@ -183,38 +191,9 @@ window.SITE_CONFIG = Object.freeze({
   }
 })();
 
-// Auto-hydrate centralized Amazon product links & nav dropdowns sitewide
+// Set up navigation dropdowns and browser-local page history sitewide
 (function() {
   function hydrateLinks() {
-    var cfg = window.SITE_CONFIG;
-    if (!cfg || !cfg.amazonLinks) return;
-
-    document.querySelectorAll('[data-amazon-link]').forEach(function(el) {
-      var key = el.getAttribute('data-amazon-link');
-      if (cfg.amazonLinks[key]) {
-        el.href = cfg.amazonLinks[key];
-      }
-    });
-
-    document.querySelectorAll('a[href*="amazon.com"]').forEach(function(a) {
-      var h = a.getAttribute('href') || '';
-      if (/B0BHJJ9Y77|B0CK39YR41|samsung.*990|990\+pro/i.test(h)) {
-        a.href = cfg.amazonLinks.lexarNm790Heatsink;
-      } else if (/B08DP7Z725|kontrolfreek/i.test(h)) {
-        a.href = cfg.amazonLinks.kontrolfreekHeist;
-      } else if (/B08FC6Y4VG|dualsense.*charging|charging.*station/i.test(h)) {
-        a.href = cfg.amazonLinks.poweraPs5Dock;
-      } else if (/B08J845875/i.test(h)) {
-        a.href = cfg.amazonLinks.poweraXboxDock;
-      } else if (/B0B1647BD7|nova.*7p/i.test(h)) {
-        a.href = cfg.amazonLinks.hyperxStinger2Core;
-      } else if (/B0B161B1YQ|nova.*7x/i.test(h)) {
-        a.href = cfg.amazonLinks.turtleBeachRecon70;
-      } else if (/sn850p|wd_black/i.test(h)) {
-        a.href = cfg.amazonLinks.wdBlackSn850p;
-      }
-    });
-
     // Setup desktop hover (fine-pointer), keyboard, and mobile tap support for .nav-dropdown
     var supportsFineHover = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
     function closeAllDropdowns(exceptDd) {
@@ -360,8 +339,8 @@ window.SITE_CONFIG = Object.freeze({
       dropsTab.dataset.rotatorBound = 'true';
       var labels = [
         '🎁 Kick 10K Giveaway',
-        '🎁 Twitch Drops Live',
-        '🎁 $0 Prime Sub'
+        '🎁 Rewards & Drops',
+        '🎁 Launch Perks'
       ];
       var idx = 0;
       setInterval(function() {

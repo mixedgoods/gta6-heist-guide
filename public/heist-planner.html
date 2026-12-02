@@ -3,257 +3,354 @@
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta charset="UTF-8">
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GTA 6 Heist Planner &amp; Payout Cut Calculator</title>
-    <meta name="description" content="Plan GTA 6 heist approaches and net payouts across The Cartel Heist ($120K), VCIA Takedown, bank vaults, fence cuts, and crew splits.">
-        <meta name="keywords" content="GTA 6 heist cut calculator, crew split optimizer, keypad bypass trainer, GTA 6 heist guide, Grand Theft Auto VI, Lucia Caminos, Jason Duval, Raul Bautista, Boobie Ike, Cal Hampton, Brian Heder, Dre'Quan Priest, Real Dimez, Leonida map, Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia, Mount Kalaga National Park, GTA 6 payout calculator, GTA 6 crew finder">
-<link rel="canonical" href="https://www.gta6heistguide.com/heist-planner">
+    <title>GTA 6 Story Mode Heist Planner &amp; Preparation Checklist</title>
+    <meta name="description" content="Plan GTA 6 Story Mode heists and robberies: track setups, Dye Pack Jammer readiness, $20K pocket cash ATM deposits, fence channels, and savings goals.">
+    <meta name="keywords" content="GTA 6 heist planner, GTA 6 story mode heist preparation, Cartel Heist setups, VCIA Takedown prep, GTA 6 Dye Pack Jammer, GTA 6 BuckMe pocket cap">
+    <link rel="canonical" href="https://www.gta6heistguide.com/heist-planner">
     <link rel="manifest" href="/manifest.json">
-        <meta property="og:title" content="GTA 6 Heist Planner &amp; Payout Cut Calculator">
-    <meta property="og:description" content="Plan GTA 6 heist approaches and net payouts across The Cartel Heist ($120K), VCIA Takedown, bank vaults, fence cuts, and crew splits.">
+    <meta property="og:title" content="GTA 6 Story Mode Heist Planner &amp; Preparation Checklist">
+    <meta property="og:description" content="Plan GTA 6 Story Mode heists and robberies: track setups, Dye Pack Jammer readiness, $20K pocket cash ATM deposits, fence channels, and savings goals.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.gta6heistguide.com/heist-planner">
     <meta property="og:image" content="https://www.gta6heistguide.com/assets/images/intel/intel-vc-launch.jpg">
     <meta property="og:image:width" content="3840">
     <meta property="og:image:height" content="2160">
+    <meta property="og:site_name" content="GTA6HeistGuide.com">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GTA 6 Story Mode Heist Planner &amp; Preparation Checklist">
+    <meta name="twitter:description" content="Plan GTA 6 Story Mode heists and robberies: setups, Dye Pack Jammer readiness, $20K pocket cash ATM stops, and story milestone goals.">
+    <meta name="twitter:image" content="https://www.gta6heistguide.com/assets/images/intel/intel-vc-launch.jpg">
     <link rel="stylesheet" href="/assets/style.css?v=20261125_p33">
-    
-        <script>
-        const HEIST_DATABASE = {
-            'cartel-heist': { name: 'The Cartel Heist: Sinfrontera National Bank', payout: 120000, minPayout: 120000, maxPayout: 120000, runMins: 18, setupMins: 25, cooldownMins: 45, isBank: true },
-            'vcia-takedown': { name: 'VCIA Takedown: Vice City Airport Heist', payout: 250000, minPayout: 250000, maxPayout: 250000, runMins: 22, setupMins: 30, cooldownMins: 60, isBank: false },
-            'large-banks': { name: '22 Free-Roam Banks: 8 Large Vaults (Lombank & Ocean Beach)', payout: 205000, minPayout: 65000, maxPayout: 205000, runMins: 12, setupMins: 10, cooldownMins: 30, isBank: true },
-            'small-banks': { name: '22 Free-Roam Banks: 14 Small Vaults & Fleeca Branches', payout: 45000, minPayout: 5000, maxPayout: 45000, runMins: 8, setupMins: 5, cooldownMins: 20, isBank: true },
-            'jewelry-stores': { name: '39 Illegal Gang Ops & Jewelry Stores', payout: 25000, minPayout: 10000, maxPayout: 25000, runMins: 6, setupMins: 5, cooldownMins: 15, isBank: false },
-            'sinfrontera': { name: 'The Cartel Heist: Sinfrontera National Bank', payout: 120000, minPayout: 120000, maxPayout: 120000, runMins: 18, setupMins: 25, cooldownMins: 45, isBank: true },
-            'port-gellhorn': { name: 'VCIA Takedown: Vice City Airport Heist', payout: 250000, minPayout: 250000, maxPayout: 250000, runMins: 22, setupMins: 30, cooldownMins: 60, isBank: false },
-            'leonida-reserve': { name: '22 Free-Roam Banks: 8 Large Vaults (Lombank & Ocean Beach)', payout: 205000, minPayout: 65000, maxPayout: 205000, runMins: 12, setupMins: 10, cooldownMins: 30, isBank: true },
-            'yacht': { name: 'Coast Guard Offshore Heist', payout: 50000, minPayout: 50000, maxPayout: 50000, runMins: 15, setupMins: 15, cooldownMins: 30, isBank: false },
-            'smuggler': { name: '39 Illegal Gang Ops & Jewelry Stores', payout: 25000, minPayout: 10000, maxPayout: 25000, runMins: 6, setupMins: 5, cooldownMins: 15, isBank: false },
-            'convoy': { name: 'Tie Up Loose Ends & Armored Trucks', payout: 25560, minPayout: 25560, maxPayout: 25560, runMins: 10, setupMins: 10, cooldownMins: 20, isBank: true },
-            'pelican-bank': { name: 'Small Bank: Pelican Valley Agricultural Branch', payout: 38000, minPayout: 15000, maxPayout: 38000, runMins: 8, setupMins: 5, cooldownMins: 20, isBank: true },
-            'key-lento': { name: '39 Gang Ops: Key Lento Smuggler Stash', payout: 24000, minPayout: 12000, maxPayout: 24000, runMins: 8, setupMins: 5, cooldownMins: 20, isBank: false },
-            'lummox-stash': { name: '39 Gang Ops: Lummox County Timber Op', payout: 21000, minPayout: 10000, maxPayout: 21000, runMins: 7, setupMins: 5, cooldownMins: 15, isBank: false }
-        };
+    <script>
+    const STORY_ROUTES = {
+        'cartel-heist': {
+            name: 'The Cartel Heist: Sinfrontera National Bank',
+            payout: 120000,
+            loudPayout: 100000,
+            cleanPayout: 150000,
+            prepNote: '5 Raul Bautista setups (Hidden Charges 3 towers, Company Property, The Missing Link, Safe Word) + 10-step vault job.',
+            runMins: 18,
+            setupMins: 25,
+            isBank: true,
+            usesFence: false,
+            guideUrl: '/heists/the-cartel-heist',
+            reportedNote: 'Outcome-dependent (third-party reported: ~$100K loud, $120K walkthrough baseline, up to $150K clean stealth; not independently verified in-house).'
+        },
+        'vcia-takedown': {
+            name: 'VCIA Takedown: Vice City Airport Heist',
+            payout: 250000,
+            loudPayout: 250000,
+            cleanPayout: 250000,
+            prepNote: '4 Chapter 4 setups (Airside Vehicles, Hangar Access, Flight Manifest, Radar & Comms) leading into cargo finale.',
+            runMins: 22,
+            setupMins: 30,
+            isBank: false,
+            usesFence: false,
+            guideUrl: '/heists/vcia-takedown',
+            reportedNote: 'Reported Chapter 4 Story Heist finale score ($250,000), unlocks Hi-Jacked trophy.'
+        },
+        'large-banks': {
+            name: '8 Free-Roam Large Bank Vaults (Endgame)',
+            payout: 205000,
+            loudPayout: 65000,
+            cleanPayout: 205000,
+            prepNote: 'Ch. 4+ free-roam major banks; bring thermal drill/explosives in vehicle trunk and equip Dye Pack Jammer.',
+            runMins: 12,
+            setupMins: 10,
+            isBank: true,
+            usesFence: false,
+            guideUrl: '/heists/large-bank-vaults',
+            reportedNote: 'Reported range ~$65,000–$205,000 depending on vault tier and jammer protection.'
+        },
+        'small-banks': {
+            name: '14 Small Banks & Payday Loans',
+            payout: 35000,
+            loudPayout: 15000,
+            cleanPayout: 45000,
+            prepNote: 'Unlocked via Ch. 3 Credit Check; wipe CCTV rooms cleanly and keep Dye Pack Jammer active.',
+            runMins: 8,
+            setupMins: 5,
+            isBank: true,
+            usesFence: false,
+            guideUrl: '/heists/small-banks-payday-loans',
+            reportedNote: 'Reported range $5,000–$45,000 across 14 Leonida branches.'
+        },
+        'jewelry-stores': {
+            name: '20 Jewelry Stores (Yasmani Fence Route)',
+            payout: 25000,
+            loudPayout: 10000,
+            cleanPayout: 25000,
+            prepNote: 'Unlocked in Ch. 3 via Yasmani; smash glass cases, load 4-slot trunk bags, and sell via 5% Yasmani fence cut.',
+            runMins: 6,
+            setupMins: 5,
+            isBank: false,
+            usesFence: true,
+            guideUrl: '/heists/jewelry-stores',
+            reportedNote: 'Reported range ~$10,000–$25,000+ gross before fence cut.'
+        },
+        'pawn-shops': {
+            name: '15 Regional Pawn Shops',
+            payout: 6500,
+            loudPayout: 2500,
+            cleanPayout: 8500,
+            prepNote: 'Unlocked in Ch. 2 after Coffee Break; steal cases cleanly and sell to Brian\'s Lockup (7700) or Randy.',
+            runMins: 5,
+            setupMins: 4,
+            isBank: false,
+            usesFence: true,
+            guideUrl: '/heists/pawn-shops',
+            reportedNote: 'Reported range ~$2,500–$8,500 gross per shop.'
+        }
+    };
 
-        const LOOT_TYPES = {
-            'crypto': { name: 'Crypto Hardware Drives & Uncut Diamonds', valuePerBag: 4200000, grabSecs: 14, speedPenalty: '0% (Full Sprint Speed)', priority: '1st Priority (Best $/kg)' },
-            'bonds': { name: 'Bearer Bonds & Fine Art Canvases', valuePerBag: 3400000, grabSecs: 22, speedPenalty: '-6% Sprint Speed', priority: '2nd Priority (Fast Solo/Duo Grab)' },
-            'gold': { name: 'Federal Gold Bullion Bars', valuePerBag: 5100000, grabSecs: 38, speedPenalty: '-25% Sprint Speed (2x Stamina Drain)', priority: '3rd Priority (Requires 3-4P Enforcer Escort)' },
-            'cash': { name: 'Marked Fiat Currency Pallets', valuePerBag: 2100000, grabSecs: 28, speedPenalty: '-10% Sprint Speed', priority: '4th Priority (Filler Bag Space Only)' }
-        };
+    function onFenceChange() {
+        const fence = document.getElementById('fenceSelect')?.value || 'yasmani';
+        const slider = document.getElementById('launderFeeSlider');
+        if (slider) {
+            slider.value = fence === 'none' ? 0 : fence === 'yasmani' ? 5 : fence === 'garage' ? 12 : 20;
+        }
+    }
 
-        function onFenceChange() {
-            const fence = document.getElementById('fenceSelect')?.value || 'yasmani';
-            const slider = document.getElementById('launderFeeSlider');
-            if (slider) {
-                slider.value = fence === 'yasmani' ? 5 : fence === 'garage' ? 12 : 20;
+    function onTargetChange() {
+        const targetKey = document.getElementById('targetSelect')?.value || 'cartel-heist';
+        const target = STORY_ROUTES[targetKey] || STORY_ROUTES['cartel-heist'];
+        const setupEl = document.getElementById('setupGrindMins');
+        if (setupEl) setupEl.value = target.setupMins + target.runMins;
+        const fenceEl = document.getElementById('fenceSelect');
+        if (fenceEl && !target.usesFence) {
+            fenceEl.value = 'none';
+            onFenceChange();
+        } else if (fenceEl && target.usesFence && fenceEl.value === 'none') {
+            fenceEl.value = 'yasmani';
+            onFenceChange();
+        }
+        calculatePlanner();
+    }
+
+    function calculatePlanner() {
+        const targetKey = document.getElementById('targetSelect')?.value || 'cartel-heist';
+        const target = STORY_ROUTES[targetKey] || STORY_ROUTES['cartel-heist'];
+        const approach = document.getElementById('approachSelect')?.value || 'stealth';
+        const setupMins = Math.max(5, parseInt(document.getElementById('setupGrindMins')?.value, 10) || (target.setupMins + target.runMins));
+        const launderFeePct = Math.max(0, Math.min(25, parseInt(document.getElementById('launderFeeSlider')?.value || 0, 10)));
+        const jammerEl = document.getElementById('jammerToggle');
+        const jammerEquipped = jammerEl ? jammerEl.checked : true;
+        const goalAmount = Math.max(5000, parseInt(document.getElementById('goalSelect')?.value || 150000, 10));
+
+        if (document.getElementById('launderFeeVal')) {
+            document.getElementById('launderFeeVal').innerText = launderFeePct + '%';
+        }
+
+        let grossBase = target.payout;
+        if (approach === 'loud') grossBase = target.loudPayout;
+        else if (approach === 'stealth') grossBase = target.cleanPayout;
+
+        let afterJammer = grossBase;
+        let dyeSaved = 0;
+        if (target.isBank) {
+            if (!jammerEquipped) {
+                afterJammer = grossBase * 0.75;
+            } else {
+                dyeSaved = grossBase * 0.25;
             }
         }
 
-        function onTargetChange() {
-            const targetKey = document.getElementById('targetSelect').value;
-            const target = HEIST_DATABASE[targetKey];
-            if (target) {
-                document.getElementById('setupGrindMins').value = target.setupMins + target.runMins;
-                document.getElementById('cooldownMins').value = target.cooldownMins;
-            }
-            calculatePlanner();
+        const fenceFee = afterJammer * (launderFeePct / 100);
+        const netTakeHome = afterJammer - fenceFee;
+        const netPerHour = netTakeHome / (setupMins / 60);
+        const runsToGoal = Math.max(1, Math.ceil(goalAmount / Math.max(1, netTakeHome)));
+        const atmDeposits = Math.max(1, Math.ceil(netTakeHome / 20000));
+
+        if (document.getElementById('targetPayoutDisplay')) document.getElementById('targetPayoutDisplay').innerText = '$' + Math.round(grossBase).toLocaleString();
+        if (document.getElementById('specialistCostDisplay')) document.getElementById('specialistCostDisplay').innerText = target.isBank ? (jammerEquipped ? 'Protected ($0 lost)' : '-$' + Math.round(grossBase * 0.25).toLocaleString() + ' (-25%)') : 'N/A (Non-bank)';
+        if (document.getElementById('squadPotDisplay')) document.getElementById('squadPotDisplay').innerText = '$' + Math.round(netTakeHome).toLocaleString();
+        if (document.getElementById('perPlayerDisplay')) document.getElementById('perPlayerDisplay').innerText = runsToGoal + (runsToGoal === 1 ? ' Run' : ' Runs');
+        if (document.getElementById('netPerHourDisplay')) document.getElementById('netPerHourDisplay').innerText = '$' + Math.round(netPerHour).toLocaleString() + '/hr';
+        if (document.getElementById('netPerMinDisplay')) document.getElementById('netPerMinDisplay').innerText = atmDeposits + (atmDeposits === 1 ? ' ATM Deposit' : ' ATM Deposits');
+
+        const prepNotesEl = document.getElementById('storyPrepNoteBox');
+        if (prepNotesEl) {
+            prepNotesEl.innerHTML = '<strong>Preparation Brief:</strong> ' + target.prepNote + ' <span style="color:#94a3b8;">' + target.reportedNote + '</span>';
+        }
+        const guideLinkEl = document.getElementById('selectedTargetGuideLink');
+        if (guideLinkEl) {
+            guideLinkEl.setAttribute('href', target.guideUrl);
         }
 
-        function calculatePlanner() {
-            const targetKey = document.getElementById('targetSelect').value;
-            const target = HEIST_DATABASE[targetKey] || HEIST_DATABASE['leonida-reserve'];
-            const approach = document.getElementById('approachSelect').value;
-            const players = parseInt(document.getElementById('playerCount').value) || 4;
+        let heatStars = '★★★☆☆ (3 Stars — Standard Response)';
+        if (approach === 'loud') heatStars = '★★★★★ (4–5 Stars — Heavy Tactical & Airborne Response)';
+        if (approach === 'stealth') heatStars = '★☆☆☆☆ (1–2 Stars — Clean Containment & Evasion)';
+        if (document.getElementById('heatDisplay')) document.getElementById('heatDisplay').innerText = heatStars;
 
-            const gunnerPct = parseInt(document.getElementById('planGunner').value) || 15;
-            const hackerPct = parseInt(document.getElementById('planHacker').value) || 10;
-            const driverPct = parseInt(document.getElementById('planDriver').value) || 8;
-
-            const setupMins = Math.max(5, parseInt(document.getElementById('setupGrindMins')?.value) || 50);
-            const cooldownMins = Math.max(0, parseInt(document.getElementById('cooldownMins')?.value) || 30);
-            const launderFeePct = parseInt(document.getElementById('launderFeeSlider')?.value || 8);
-            const failPenaltyPct = parseInt(document.getElementById('failPenaltySlider')?.value || 0);
-            const weeklyBonusActive = document.getElementById('weeklyBonusToggle')?.checked;
-            const jammerEl = document.getElementById('jammerToggle');
-            const jammerEquipped = jammerEl ? jammerEl.checked : true;
-            const lootKey = document.getElementById('lootTypeSelect')?.value || 'bonds';
-            const loot = LOOT_TYPES[lootKey] || LOOT_TYPES['bonds'];
-
-            document.getElementById('planGVal').innerText = gunnerPct + '%';
-            document.getElementById('planHVal').innerText = hackerPct + '%';
-            document.getElementById('planDVal').innerText = driverPct + '%';
-            if (document.getElementById('launderFeeVal')) document.getElementById('launderFeeVal').innerText = launderFeePct + '%';
-            if (document.getElementById('failPenaltyVal')) document.getElementById('failPenaltyVal').innerText = failPenaltyPct + '%';
-
-            let totalSpecialistPct = gunnerPct + hackerPct + driverPct;
-            let basePayout = target.payout * (weeklyBonusActive ? 1.5 : 1.0);
-            if (approach === 'stealth') basePayout *= 1.05;
-            if (target.isBank && !jammerEquipped) basePayout *= 0.75;
-
-            let specialistCost = basePayout * (totalSpecialistPct / 100);
-            let grossSquadPot = basePayout - specialistCost;
-            let afterLaunderAndFail = grossSquadPot * (1 - launderFeePct / 100) * (1 - failPenaltyPct / 100);
-            let netPerPlayer = afterLaunderAndFail / players;
-            let perPlayerPct = basePayout > 0 ? (netPerPlayer / basePayout) * 100 : 0;
-
-            let totalCycleMins = Math.max(1, setupMins + cooldownMins);
-            let netPerHour = netPerPlayer / (totalCycleMins / 60);
-            let netPerMinute = netPerPlayer / totalCycleMins;
-
-            document.getElementById('targetPayoutDisplay').innerText = '$' + Math.round(basePayout).toLocaleString();
-            document.getElementById('specialistCostDisplay').innerText = '$' + Math.round(specialistCost).toLocaleString() + ' (' + totalSpecialistPct + '%)';
-            document.getElementById('squadPotDisplay').innerText = '$' + Math.round(afterLaunderAndFail).toLocaleString();
-            document.getElementById('perPlayerDisplay').innerText = '$' + Math.round(netPerPlayer).toLocaleString() + ' (' + perPlayerPct.toFixed(1) + '%)';
-            if (document.getElementById('netPerHourDisplay')) document.getElementById('netPerHourDisplay').innerText = '$' + Math.round(netPerHour).toLocaleString() + '/hr';
-            if (document.getElementById('netPerMinDisplay')) document.getElementById('netPerMinDisplay').innerText = '$' + Math.round(netPerMinute).toLocaleString() + '/min';
-
-            let heatStars = '★★★☆☆ (3 Stars)';
-            if (approach === 'loud') heatStars = '★★★★★ (5 Stars - NOOSE Mobilized)';
-            if (approach === 'stealth') heatStars = '★☆☆☆☆ (1 Star - Clean Evasion)';
-            document.getElementById('heatDisplay').innerText = heatStars;
-
-            // Update Loot Bag Weight & Grab Priority table for 2P, 3P, 4P
-            if (document.getElementById('lootGrab2P')) {
-                document.getElementById('lootGrab2P').innerText = (loot.grabSecs * 2) + 's total (' + loot.speedPenalty + ')';
-                document.getElementById('lootGrab3P').innerText = Math.round(loot.grabSecs * 2.6) + 's total (' + loot.speedPenalty + ')';
-                document.getElementById('lootGrab4P').innerText = Math.round(loot.grabSecs * 3.1) + 's total (' + loot.speedPenalty + ')';
-                document.getElementById('lootPriorityBadge').innerText = loot.priority;
-            }
-
-            if (window._hpRestored && window.GTA6Progress && typeof window.GTA6Progress.setToolState === 'function') {
-                window.GTA6Progress.setToolState('heistPlanner', {
-                    target: targetKey,
-                    approach: approach,
-                    players: players,
-                    gunner: gunnerPct,
-                    hacker: hackerPct,
-                    driver: driverPct,
-                    setupMins: setupMins,
-                    cooldownMins: cooldownMins,
-                    lootType: lootKey,
-                    fence: document.getElementById('fenceSelect')?.value || 'yasmani',
-                    launderFee: launderFeePct,
-                    failPenalty: failPenaltyPct,
-                    jammer: Boolean(jammerEquipped),
-                    weeklyBonus: Boolean(weeklyBonusActive)
-                }, true);
-            }
+        if (window._hpRestored && window.GTA6Progress && typeof window.GTA6Progress.setToolState === 'function') {
+            window.GTA6Progress.setToolState('heistPlanner', {
+                target: targetKey,
+                approach: approach,
+                setupMins: setupMins,
+                fence: document.getElementById('fenceSelect')?.value || 'none',
+                launderFee: launderFeePct,
+                jammer: Boolean(jammerEquipped),
+                goalAmount: goalAmount
+            }, true);
         }
-        function restorePlannerState() {
-            const params = new URLSearchParams(window.location.search);
-            const hasUrlParams = params.has('target') || params.has('approach') || params.has('players');
-            if (!hasUrlParams && window.GTA6Progress && typeof window.GTA6Progress.getToolState === 'function') {
-                const saved = window.GTA6Progress.getToolState('heistPlanner');
-                if (saved && typeof saved === 'object') {
-                    const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined && v !== null) el.value = String(v); };
-                    const setChk = (id, v) => { const el = document.getElementById(id); if (el && typeof v === 'boolean') el.checked = v; };
-                    if (saved.target && HEIST_DATABASE[saved.target]) setVal('targetSelect', saved.target);
-                    if (saved.approach) setVal('approachSelect', saved.approach);
-                    if (saved.players) setVal('playerCount', saved.players);
-                    if (saved.gunner !== undefined) setVal('planGunner', saved.gunner);
-                    if (saved.hacker !== undefined) setVal('planHacker', saved.hacker);
-                    if (saved.driver !== undefined) setVal('planDriver', saved.driver);
-                    if (saved.setupMins !== undefined) setVal('setupGrindMins', saved.setupMins);
-                    if (saved.cooldownMins !== undefined) setVal('cooldownMins', saved.cooldownMins);
-                    if (saved.lootType && LOOT_TYPES[saved.lootType]) setVal('lootTypeSelect', saved.lootType);
-                    if (saved.fence) setVal('fenceSelect', saved.fence);
-                    if (saved.launderFee !== undefined) setVal('launderFeeSlider', saved.launderFee);
-                    if (saved.failPenalty !== undefined) setVal('failPenaltySlider', saved.failPenalty);
-                    setChk('jammerToggle', saved.jammer);
-                    setChk('weeklyBonusToggle', saved.weeklyBonus);
+
+        const calcLink = document.getElementById('plannerToCalcLink');
+        if (calcLink) {
+            const linkParams = new URLSearchParams({
+                target: targetKey,
+                approach: approach,
+                fence: document.getElementById('fenceSelect')?.value || 'none',
+                launder: String(launderFeePct),
+                jammer: jammerEquipped ? '1' : '0'
+            });
+            calcLink.href = '/heist-payout-calculator#' + linkParams.toString();
+        }
+    }
+
+    function getMergedToolParams() {
+        const params = new URLSearchParams(window.location.search);
+        const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+        if (rawHash && rawHash.includes('=')) {
+            const hp = new URLSearchParams(rawHash);
+            hp.forEach((v, k) => {
+                if (!params.has(k)) params.set(k, v);
+            });
+        }
+        return params;
+    }
+
+    function restorePlannerState() {
+        const params = getMergedToolParams();
+        const validApproaches = ['stealth', 'subterfuge', 'loud'];
+        const validFences = ['none', 'yasmani', 'garage', 'shady'];
+        const validGoals = ['5000', '150000', '160000', '2000000'];
+        const hasUrlParams = params.has('target') || params.has('approach') || params.has('fence') || params.has('goal') || params.has('launder') || params.has('mins') || params.has('jammer');
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined && v !== null) el.value = String(v); };
+        const setChk = (id, v) => { const el = document.getElementById(id); if (el && typeof v === 'boolean') el.checked = v; };
+        if (hasUrlParams) {
+            const rawTarget = (params.get('target') || '').trim();
+            if (rawTarget && Object.prototype.hasOwnProperty.call(STORY_ROUTES, rawTarget)) {
+                setVal('targetSelect', rawTarget);
+                const tgt = STORY_ROUTES[rawTarget];
+                setVal('setupGrindMins', tgt.setupMins + tgt.runMins);
+                setVal('fenceSelect', tgt.usesFence ? 'yasmani' : 'none');
+                onFenceChange();
+            }
+            const rawApproach = (params.get('approach') || '').trim().toLowerCase();
+            if (validApproaches.includes(rawApproach)) setVal('approachSelect', rawApproach);
+            const rawFence = (params.get('fence') || '').trim().toLowerCase();
+            if (validFences.includes(rawFence)) {
+                setVal('fenceSelect', rawFence);
+                onFenceChange();
+            }
+            if (params.has('launder')) {
+                const parsedLaunder = parseInt(params.get('launder'), 10);
+                if (Number.isFinite(parsedLaunder)) {
+                    setVal('launderFeeSlider', Math.max(0, Math.min(25, parsedLaunder)));
                 }
             }
-            window._hpRestored = true;
-            calculatePlanner();
+            if (params.has('mins')) {
+                const parsedMins = parseInt(params.get('mins'), 10);
+                if (Number.isFinite(parsedMins)) {
+                    setVal('setupGrindMins', Math.max(5, Math.min(240, parsedMins)));
+                }
+            }
+            const rawGoal = (params.get('goal') || '').trim();
+            if (validGoals.includes(rawGoal)) setVal('goalSelect', rawGoal);
+            if (params.get('jammer') !== null) setChk('jammerToggle', params.get('jammer') !== '0');
+        } else if (window.GTA6Progress && typeof window.GTA6Progress.getToolState === 'function') {
+            const saved = window.GTA6Progress.getToolState('heistPlanner');
+            if (saved && typeof saved === 'object') {
+                if (saved.target && STORY_ROUTES[saved.target]) setVal('targetSelect', saved.target);
+                if (saved.approach) setVal('approachSelect', saved.approach);
+                if (saved.setupMins !== undefined) setVal('setupGrindMins', saved.setupMins);
+                if (saved.fence) setVal('fenceSelect', saved.fence);
+                if (saved.launderFee !== undefined) setVal('launderFeeSlider', saved.launderFee);
+                if (saved.goalAmount !== undefined) setVal('goalSelect', saved.goalAmount);
+                setChk('jammerToggle', saved.jammer);
+            }
         }
-        document.addEventListener('DOMContentLoaded', restorePlannerState);
+        window._hpRestored = true;
+        calculatePlanner();
+    }
+    document.addEventListener('DOMContentLoaded', restorePlannerState);
+    window.addEventListener('hashchange', restorePlannerState);
     </script>
     <script type="application/ld+json">
     {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "name": "GTA 6 Heist Payout Calculator & Crew Cut Optimizer",
-      "description": "Calculate 1-4 player squad heist cuts, specialist deductions, stealth bonus multipliers, and practice vault keypad hacks.",
-      "url": "https://www.gta6heistguide.com/heist-planner",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "gta6heistguide.com"
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@context": "https://schema.org",
+      "@graph": [
         {
-          "@type": "Question",
-          "name": "What is the best GTA 6 heist payout calculator and crew cut calculator?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The interactive Heist Planner on gta6heistguide.com simulates 1 to 4 player co-op cuts, specialist fees (Gunner, Ghost Hacker, Wheelman), and +5% stealth integrity bonuses across all 6 major vaults including Raul Bautista bank scores."
+          "@type": "SoftwareApplication",
+          "name": "GTA 6 Story Mode Heist Planner & Preparation Checklist",
+          "description": "Interactive GTA 6 Story Mode preparation planner for setup progression, Dye Pack Jammer protection, $20,000 pocket cash banking, and chapter savings targets.",
+          "url": "https://www.gta6heistguide.com/heist-planner",
+          "applicationCategory": "GameApplication",
+          "operatingSystem": "All",
+          "dateModified": "2026-12-01",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "gta6heistguide.com"
           }
         },
         {
-          "@type": "Question",
-          "name": "How do Lucia Caminos and Jason Duval skills work with GTA 6 trunk weapon storage?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Lucia Caminos excels at keypad decryption and crowd intimidation, while Jason Duval leads sniper overwatch and getaway handling. Heavy thermal drills and LMGs must be stored physically inside your getaway car trunk weapon storage slots."
-          }
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does GTA 6 have multiplayer co-op heists or custom squad percentage sliders right now?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. GTA 6 Story Mode is live as a single-player dual-protagonist campaign starring Jason Duval and Lucia Caminos. GTA 6 Online has no official release date announced by Rockstar Games, so launch heist preparation focuses on Story setups, Dye Pack Jammer readiness, fence selection, and ATM banking rather than co-op crew splits."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why is the Dye Pack Jammer important before hitting GTA 6 bank vaults?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Unlocked during Chapter 3's Credit Check mission, the Dye Pack Jammer prevents a 25% marked-bill dye penalty on qualifying bank vault cash takes. Equipping it before free-roam bank sweeps preserves substantially more net take-home cash."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the $20,000 pocket cash cap affect Story Mode heist planning?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Loose pocket cash in GTA 6 Story Mode caps at $20,000. Deposit major heist earnings at physical BuckMe ATMs or transfer checking balances inside the BuckMe mobile app to avoid losing exposed cash."
+              }
+            }
+          ]
         },
         {
-          "@type": "Question",
-          "name": "Where can I use a GTA 6 LFG crew finder to match PS5, Xbox, or PC heist friends?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use the Leonida Interactive Map and Strategy Guides at gta6heistguide.com/interactive-map to inspect all 6 vault routes, laser hack timings, and payout splits."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.gta6heistguide.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "GTA 6 Heist Payout Calculator & Crew Cut Optimizer",
-          "item": "https://www.gta6heistguide.com/heist-planner"
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.gta6heistguide.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Story Mode Heist Planner",
+              "item": "https://www.gta6heistguide.com/heist-planner"
+            }
+          ]
         }
       ]
     }
-  ]
-}
     </script>
-    <meta property="og:site_name" content="GTA6HeistGuide.com">
-    <meta name="twitter:title" content="GTA 6 Heist Planner &amp; Payout Cut Calculator">
-    <meta name="twitter:description" content="Plan GTA 6 heist approaches and net payouts across The Cartel Heist ($120K), VCIA Takedown, bank vaults, fence cuts, and crew splits.">
-    <meta name="twitter:image" content="https://www.gta6heistguide.com/assets/images/intel/intel-vc-launch.jpg">
 </head>
 <body onload="calculatePlanner()">
-    
-
-
-
-
-
 
 <div class="countdown-strip" id="siteTopStrip">
     <div class="countdown-strip-inner">
@@ -326,16 +423,22 @@
     </div>
 </nav>
 
-
 <main class="container" style="padding-top: 1.15rem; padding-bottom: 4rem;">
-    <!-- ALIGNED PAGE HEADER -->
     <div style="margin:0 0 0.85rem; padding-bottom:0.65rem; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.5rem; border-bottom:1px solid rgba(148,163,184,0.18);">
         <div>
             <h1 style="color:#fff; font-size:clamp(1.35rem, 2.5vw, 1.75rem); font-weight:1000; margin:0; line-height:1.2;">
-                Leonida Heist <span style="color:var(--neon-green);">Planner &amp; Cut Calculator</span>
+                GTA 6 Story Mode <span style="color:var(--neon-green);">Heist Planner &amp; Prep Checklist</span>
             </h1>
-            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--neon-cyan); margin-top:0.22rem;">REAL GTA 6 PAYOUTS &bull; THE CARTEL HEIST &bull; VCIA TAKEDOWN &bull; 22 BANK VAULTS</div>
+            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--neon-cyan); margin-top:0.22rem;">SINGLE-PLAYER STORY MODE ONLY &bull; SETUP PROGRESSION &bull; DYE PACK JAMMER &bull; $20K POCKET CAP</div>
         </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a href="/heists/the-cartel-heist" class="btn btn-primary" style="padding:0.4rem 0.85rem; font-size:0.78rem;">Cartel Heist Walkthrough &rarr;</a>
+            <a href="/heist-payout-calculator" id="plannerToCalcLink" class="btn btn-secondary" style="padding:0.4rem 0.85rem; font-size:0.78rem;">Net Take-Home Calculator</a>
+        </div>
+    </div>
+
+    <div style="margin:0 0 1rem; padding:0.78rem 1rem; background:rgba(0,240,255,0.07); border-left:3px solid var(--neon-cyan); border-radius:0 8px 8px 0; font-size:0.86rem; color:#e2e8f0; line-height:1.55;">
+        <strong>Editorial Scope Notice (Story Mode Only):</strong> Rockstar Games has not announced a release date for GTA 6 Online. This planner models <strong>Story Mode preparation</strong> — setup time, Dye Pack Jammer protection, fence cuts, ATM deposit planning under the $20,000 pocket cap, and Story Mode milestones — without speculative multiplayer crew percentages. For detailed Cartel Heist payout mechanics and why third-party guides report outcome-dependent scores (~$100K loud, $120K baseline, up to $150K clean stealth), open our dedicated <a href="/heists/the-cartel-heist" style="color:var(--neon-cyan); font-weight:700;">The Cartel Heist Walkthrough &amp; Payout Breakdown</a>.
     </div>
 
     <div id="heistPlannerProgressToolbar"></div>
@@ -345,218 +448,187 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
             <div>
                 <span class="user-badge" style="background:rgba(0,255,136,0.12); border:1px solid rgba(0,255,136,0.4); color:var(--neon-green); font-size:0.66rem;">🔄 CROSS-TOOL SYNCED CHECKLIST</span>
-                <h2 style="color:#fff; font-size:1.15rem; margin:0.3rem 0 0;">Heist &amp; Robbery Completion Tracker</h2>
+                <h2 style="color:#fff; font-size:1.15rem; margin:0.3rem 0 0;">Story Mode Heist &amp; Robbery Completion Tracker</h2>
             </div>
             <span id="hpSyncedCount" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:800; color:var(--neon-green);">0 / 8 Completed</span>
         </div>
-        <p style="color:#94a3b8; font-size:0.8rem; margin:0 0 0.85rem;">Checking off a heist here automatically updates its linked pin on the <a href="/map" style="color:var(--neon-cyan);">Interactive Map Checklist</a> and checkpoint in the <a href="/save-planner/" style="color:var(--neon-cyan);">15-Slot Save Planner</a>.</p>
+        <p style="color:#94a3b8; font-size:0.8rem; margin:0 0 0.85rem;">Checking off a heist or robbery tier here automatically updates its linked pin on the <a href="/map" style="color:var(--neon-cyan);">Interactive Map Checklist</a> and checkpoint in the <a href="/save-planner/" style="color:var(--neon-cyan);">15-Slot Save Planner</a>.</p>
         <div id="hpHeistChecklistGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(245px, 1fr)); gap:0.65rem;"></div>
     </section>
 
     <div class="tool-box" style="border-color:rgba(148,163,184,0.24); box-shadow:0 12px 30px rgba(0,0,0,0.42);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem; margin-bottom:1.35rem; padding-bottom:0.85rem; border-bottom:1px solid rgba(255,255,255,0.08);">
-            <h2 style="color: #fff; margin: 0; font-size: 1.25rem;">Configure Mission Parameters</h2>
+            <h2 style="color: #fff; margin: 0; font-size: 1.25rem;">Plan Story Mode Route &amp; Savings Goal</h2>
             <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-                <button type="button" class="btn btn-secondary" style="padding:0.48rem 0.9rem; font-size:0.8rem; border-color:rgba(148,163,184,0.28); color:#e2e8f0;" onclick="GTA6.saveCurrentBuild()">⭐ Bookmark Build</button>
-                <button type="button" class="btn btn-secondary" style="padding:0.48rem 0.9rem; font-size:0.8rem; border-color:rgba(0,240,255,0.45); color:var(--neon-cyan); background:rgba(0,240,255,0.08);" onclick="GTA6.copyPlannerShareLink()">🔗 Copy Shareable Squad Link</button>
+                <button type="button" class="btn btn-secondary" style="padding:0.48rem 0.9rem; font-size:0.8rem; border-color:rgba(148,163,184,0.28); color:#e2e8f0;" onclick="GTA6.saveCurrentBuild()">⭐ Save Story Plan</button>
+                <button type="button" class="btn btn-secondary" style="padding:0.48rem 0.9rem; font-size:0.8rem; border-color:rgba(0,240,255,0.45); color:var(--neon-cyan); background:rgba(0,240,255,0.08);" onclick="GTA6.copyPlannerShareLink()">🔗 Copy Shareable Plan Link</button>
             </div>
         </div>
 
-        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 1.75rem;">
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-bottom: 1.4rem;">
             <div class="form-group">
-                <label for="targetSelect">Select Real GTA 6 Heist / Robbery Target</label>
+                <label for="targetSelect">Select Story Heist / Free-Roam Target</label>
                 <select class="form-select" id="targetSelect" onchange="onTargetChange(); GTA6.playBeep(440, 'triangle', 0.05);">
-                    <option value="cartel-heist" selected>The Cartel Heist — Sinfrontera ($120K)</option>
-                    <option value="vcia-takedown">VCIA Takedown — Airport Heist ($250K)</option>
+                    <option value="cartel-heist" selected>The Cartel Heist — Sinfrontera ($100K–$150K reported*)</option>
+                    <option value="vcia-takedown">VCIA Takedown — Airport Heist ($250K reported)</option>
                     <option value="large-banks">8 Large Bank Vaults ($65K–$205K)</option>
-                    <option value="small-banks">14 Small Banks &amp; Fleeca ($5K–$45K)</option>
-                    <option value="jewelry-stores">39 Gang Ops &amp; Jewelry Stores ($10K–$25K)</option>
+                    <option value="small-banks">14 Small Banks &amp; Payday Loans ($5K–$45K)</option>
+                    <option value="jewelry-stores">20 Jewelry Stores ($10K–$25K+)</option>
+                    <option value="pawn-shops">15 Pawn Shops ($2.5K–$8.5K+)</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label for="approachSelect">Infiltration Approach</label>
+                <label for="approachSelect">Execution / Prep Quality Tier</label>
                 <select class="form-select" id="approachSelect" onchange="calculatePlanner(); GTA6.playBeep(480, 'triangle', 0.05);">
-                    <option value="stealth" selected>Silent &amp; Covert (+5% Stealth Bonus)</option>
-                    <option value="loud">Aggressive Assault (Max Firepower)</option>
-                    <option value="subterfuge">Subterfuge Disguise (Standard Cut)</option>
+                    <option value="stealth">Clean / Stealth Execution (All setups intact; upper tier)</option>
+                    <option value="subterfuge" selected>Standard Walkthrough Baseline</option>
+                    <option value="loud">Loud / Compromised Run (Alarms or incomplete setups)</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label for="playerCount">Player Squad Size (Co-op)</label>
-                <select class="form-select" id="playerCount" onchange="calculatePlanner(); GTA6.playBeep(520, 'triangle', 0.05);">
-                    <option value="1">1 Player (Solo + AI Specialists)</option>
-                    <option value="2">2 Players (Lucia &amp; Jason Duo)</option>
-                    <option value="3">3 Players (Trio Syndicate)</option>
-                    <option value="4" selected>4 Players (Full Syndicate Squad)</option>
+                <label for="goalSelect">Story Mode Savings Milestone</label>
+                <select class="form-select" id="goalSelect" onchange="calculatePlanner(); GTA6.playBeep(520, 'triangle', 0.05);">
+                    <option value="5000">$5,000 — Ch. 1 BuckMe Family Savings</option>
+                    <option value="150000" selected>$150,000 — Ch. 5 Abe's BuckMe Fee</option>
+                    <option value="160000">$160,000 — All 8 Purchasable Garages ($20K each)</option>
+                    <option value="2000000">$2,000,000 — Optional Family Savings Stretch</option>
                 </select>
             </div>
         </div>
 
-        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem;">Hired Specialist Cut Allocation</h3>
-        
-        <div class="slider-row">
-            <div class="slider-label-row">
-                <span>Gunner / Heavy Assault:</span>
-                <strong id="planGVal" style="color: var(--neon-cyan);">15%</strong>
-            </div>
-            <input type="range" class="slider-input" id="planGunner" min="5" max="30" value="15" oninput="calculatePlanner(); GTA6.playBeep(380, 'sine', 0.02);">
-        </div>
-
-        <div class="slider-row">
-            <div class="slider-label-row">
-                <span>Decryption Hacker:</span>
-                <strong id="planHVal" style="color: var(--neon-cyan);">10%</strong>
-            </div>
-            <input type="range" class="slider-input" id="planHacker" min="5" max="25" value="10" oninput="calculatePlanner(); GTA6.playBeep(420, 'sine', 0.02);">
-        </div>
-
-        <div class="slider-row">
-            <div class="slider-label-row">
-                <span>Getaway Driver / Wheelman:</span>
-                <strong id="planDVal" style="color: var(--neon-cyan);">8%</strong>
-            </div>
-            <input type="range" class="slider-input" id="planDriver" min="5" max="20" value="8" oninput="calculatePlanner(); GTA6.playBeep(460, 'sine', 0.02);">
-        </div>
-
-                <h3 style="color: var(--neon-green); margin: 1.75rem 0 1rem;">True Net $/Hour Optimizer &amp; Grind Parameters</h3>
-        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1.25rem; margin-bottom: 1.25rem;">
-            <div class="form-group">
-                <label for="setupGrindMins">Setup + Finale Grind Time (Minutes)</label>
-                <input type="number" class="form-input" id="setupGrindMins" min="10" max="240" value="77" oninput="calculatePlanner()">
-            </div>
-            <div class="form-group">
-                <label for="cooldownMins">Vault Cooldown Timer (Minutes)</label>
-                <input type="number" class="form-input" id="cooldownMins" min="0" max="180" value="60" oninput="calculatePlanner()">
-            </div>
-            <div class="form-group">
-                <label for="lootTypeSelect">Primary Vault Loot Target (Weight Physics)</label>
-                <select class="form-select" id="lootTypeSelect" onchange="calculatePlanner()">
-                    <option value="crypto">1. Crypto &amp; Diamonds (0% Penalty)</option>
-                    <option value="bonds" selected>2. Bearer Bonds &amp; Art (-6% Speed)</option>
-                    <option value="gold">3. Gold Bullion Bars (-25% Speed)</option>
-                    <option value="cash">4. Marked Cash Pallets (-10% Speed)</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.25rem; margin-bottom: 1.25rem;">
+        <h3 style="color: var(--neon-green); margin: 0 0 1rem;">Prep Time, Fence Cut &amp; Bank Jammer Readiness</h3>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.25rem; margin-bottom: 1.25rem;">
             <div class="form-group" style="margin-bottom:0;">
-                <label for="fenceSelect" style="color:#f472b6; font-weight:700;">Fence Destination &amp; Laundering Rate</label>
+                <label for="setupGrindMins">Estimated Setup + Execution Time (Minutes)</label>
+                <input type="number" class="form-input" id="setupGrindMins" min="5" max="240" value="43" oninput="calculatePlanner()">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label for="fenceSelect" style="color:#f472b6; font-weight:700;">Fence Destination (Stolen Goods / Jewelry)</label>
                 <select class="form-select" id="fenceSelect" onchange="onFenceChange(); calculatePlanner(); GTA6.playBeep(480, 'sine', 0.03);">
-                    <option value="yasmani" selected>Yasmani (Little Cuba) — 5% Cut</option>
-                    <option value="garage">Safehouse Garage — 12% Fee</option>
-                    <option value="shady">Street Fence — 20% Fee</option>
+                    <option value="none" selected>Direct Cash Mission (0% Fence Cut)</option>
+                    <option value="yasmani">Yasmani Jewelry Fence (5% Cut)</option>
+                    <option value="garage">Garage Fence / Brian's Lockup (12% Fee)</option>
+                    <option value="shady">Street Fence (20% Fee)</option>
                 </select>
             </div>
             <div class="slider-row" style="margin-bottom:0;">
                 <div class="slider-label-row">
-                    <span>Safehouse / Fence Laundering Fee:</span>
-                    <strong id="launderFeeVal" style="color: var(--neon-pink);">5%</strong>
+                    <span>Active Fence / Laundering Fee:</span>
+                    <strong id="launderFeeVal" style="color: var(--neon-pink);">0%</strong>
                 </div>
-                <input type="range" class="slider-input" id="launderFeeSlider" min="0" max="25" value="5" oninput="calculatePlanner()">
-            </div>
-            <div class="slider-row" style="margin-bottom:0;">
-                <div class="slider-label-row">
-                    <span>Public Lobby Restart / Fail Penalty:</span>
-                    <strong id="failPenaltyVal" style="color: var(--neon-amber);">5%</strong>
-                </div>
-                <input type="range" class="slider-input" id="failPenaltySlider" min="0" max="35" value="5" oninput="calculatePlanner()">
+                <input type="range" class="slider-input" id="launderFeeSlider" min="0" max="25" value="0" oninput="calculatePlanner()">
             </div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; background:rgba(0,0,0,0.3); border:1px solid rgba(0,240,255,0.2); border-radius:8px; padding:0.65rem 1rem; margin-bottom:1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; background:rgba(0,0,0,0.3); border:1px solid rgba(0,240,255,0.2); border-radius:8px; padding:0.75rem 1rem; margin-bottom:1.25rem;">
             <label class="check-item" style="margin:0; cursor:pointer;">
                 <input type="checkbox" id="jammerToggle" checked onchange="calculatePlanner(); GTA6.playBeep(520, 'triangle', 0.03);">
                 <div>
-                    <strong style="color:var(--neon-cyan);">🛡️ Dye Pack Jammer Equipped</strong>
-                    <span style="font-size:0.75rem; color:#94a3b8;"> (Prevents 25% marked bill dye loss in bank vaults)</span>
+                    <strong style="color:var(--neon-cyan);">🛡️ Dye Pack Jammer Equipped (Unlocked Ch. 3 <em>Credit Check</em>)</strong>
+                    <span style="font-size:0.75rem; color:#94a3b8;"> — Prevents the -25% dye-pack loss on bank cash takes</span>
                 </div>
             </label>
-            <label class="check-item" style="margin:0; cursor:pointer;">
-                <input type="checkbox" id="weeklyBonusToggle" onchange="calculatePlanner()">
-                <div><strong>Apply 1.5X Weekly Featured Vault Bonus</strong></div>
-            </label>
+            <a id="selectedTargetGuideLink" href="/heists/the-cartel-heist" class="btn btn-secondary" style="padding:0.42rem 0.85rem; font-size:0.78rem;">Open Target Guide &rarr;</a>
+        </div>
+
+        <div id="storyPrepNoteBox" style="margin-bottom:1.1rem; padding:0.75rem 1rem; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); border-radius:8px; font-size:0.84rem; color:#e2e8f0; line-height:1.5;">
+            <strong>Preparation Brief:</strong> Loading route details...
         </div>
 
         <!-- BUCKME CASH CAP ALERT -->
         <div style="margin-bottom:1.25rem; padding:0.7rem 1rem; background:rgba(255,170,0,0.07); border:1px solid rgba(255,170,0,0.28); border-radius:8px; font-size:0.82rem; color:#fcd34d; display:flex; align-items:center; gap:0.6rem;">
             <span style="font-size:1.1rem;">⚠️</span>
             <div>
-                <strong>BuckMe $20,000 Pocket Cash Cap Warning:</strong> Loose pocket cash caps at $20,000 in Leonida. Immediately deposit your heist earnings into any BuckMe ATM to protect against post-heist arrest fees or street muggings.
-            </div>
-        </div>
-
-        <!-- LOOT BAG WEIGHT & GRAB PRIORITY MATRIX -->
-        <div style="background:rgba(12,18,32,0.75); border:1px solid rgba(148,163,184,0.18); border-radius:10px; padding:1.15rem; margin-bottom:1.4rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-                <strong style="color:var(--neon-cyan);">🎒 Loot Bag Weight &amp; Grab Priority Calculator (2P / 3P / 4P Impact)</strong>
-                <span class="user-badge" id="lootPriorityBadge" style="background:rgba(139,92,246,0.15); border:1px solid rgba(167,139,250,0.38); color:#ddd6fe; font-size:0.7rem; padding:0.2rem 0.55rem;">2nd Priority (Fast Solo/Duo Grab)</span>
-            </div>
-            <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:0.75rem; font-size:0.86rem;">
-                <div style="background:rgba(6,10,20,0.75); border:1px solid rgba(255,255,255,0.06); padding:0.75rem; border-radius:6px;">
-                    <div style="color:var(--text-muted); font-size:0.78rem;">2-Player Duo Grab &amp; Mobility</div>
-                    <strong id="lootGrab2P" style="color:#fff;">44s total (-6% Sprint Speed)</strong>
-                </div>
-                <div style="background:rgba(6,10,20,0.75); border:1px solid rgba(255,255,255,0.06); padding:0.75rem; border-radius:6px;">
-                    <div style="color:var(--text-muted); font-size:0.78rem;">3-Player Trio Grab &amp; Mobility</div>
-                    <strong id="lootGrab3P" style="color:#fff;">57s total (-6% Sprint Speed)</strong>
-                </div>
-                <div style="background:rgba(6,10,20,0.75); border:1px solid rgba(255,255,255,0.06); padding:0.75rem; border-radius:6px;">
-                    <div style="color:var(--text-muted); font-size:0.78rem;">4-Player Full Squad Grab &amp; Mobility</div>
-                    <strong id="lootGrab4P" style="color:#fff;">68s total (-6% Sprint Speed)</strong>
-                </div>
+                <strong>BuckMe $20,000 Pocket Cash Cap Reminder:</strong> Loose pocket cash caps at $20,000 in Story Mode. Deposit earnings at physical BuckMe ATMs (and complete Ch. 2's <em>Checking Out</em> cutoff prep) so excess cash is never left exposed.
             </div>
         </div>
 
         <!-- RESULTS MATRIX -->
-        <div class="payout-display" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));">
+        <div class="payout-display" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));">
             <div>
-                <div class="payout-item-title">Estimated Gross Loot</div>
+                <div class="payout-item-title">Estimated Gross Take*</div>
                 <div class="payout-item-val" id="targetPayoutDisplay" style="color: #fff;">$0</div>
             </div>
             <div>
-                <div class="payout-item-title">Hired Specialist Cut</div>
-                <div class="payout-item-val" id="specialistCostDisplay" style="color: var(--neon-pink);">$0</div>
+                <div class="payout-item-title">Dye Pack Protection Status</div>
+                <div class="payout-item-val" id="specialistCostDisplay" style="color: var(--neon-pink); font-size:1.15rem;">Protected ($0 lost)</div>
             </div>
             <div>
-                <div class="payout-item-title">Total Squad Take</div>
+                <div class="payout-item-title">Estimated Net Story Take</div>
                 <div class="payout-item-val" id="squadPotDisplay" style="color: var(--neon-cyan);">$0</div>
             </div>
             <div>
-                <div class="payout-item-title">Per Player Net Take</div>
-                <div class="payout-item-val" id="perPlayerDisplay">$0</div>
+                <div class="payout-item-title">Runs to Selected Goal</div>
+                <div class="payout-item-val" id="perPlayerDisplay">1 Run</div>
             </div>
             <div>
-                <div class="payout-item-title">Realistic Net $/Hour</div>
+                <div class="payout-item-title">Est. Net $/Hour (Prep + Run)</div>
                 <div class="payout-item-val" id="netPerHourDisplay" style="color: var(--neon-green);">$0/hr</div>
             </div>
             <div>
-                <div class="payout-item-title">Realistic $/Minute</div>
-                <div class="payout-item-val" id="netPerMinDisplay" style="color: var(--neon-amber);">$0/min</div>
+                <div class="payout-item-title">$20K Cap ATM Deposits</div>
+                <div class="payout-item-val" id="netPerMinDisplay" style="color: var(--neon-amber);">1 ATM Deposit</div>
             </div>
         </div>
 
-        <div style="margin-top: 1.35rem; text-align: center; color: var(--text-muted); font-size: 0.92rem;">
-            Estimated Police Heat Response: <strong id="heatDisplay" style="color: var(--neon-amber);">★☆☆☆☆ (1 Star - Clean Evasion)</strong>
+        <div style="margin-top: 1.25rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+            Expected Police Response: <strong id="heatDisplay" style="color: var(--neon-amber);">★★★☆☆ (3 Stars — Standard Response)</strong>
+            <div style="font-size:0.76rem; color:#94a3b8; margin-top:0.35rem;">*Cartel Heist payouts ($100K loud / $120K baseline / up to $150K clean stealth) reflect third-party publisher reporting (PowerPyx, GTABase, MeowDB, Duuro, Eurogamer) and vary by setup/run outcome.</div>
         </div>
 
         <div style="margin-top: 1.35rem; padding-top: 1.15rem; border-top: 1px solid rgba(255,255,255,0.08); display:flex; justify-content:center; gap:0.65rem; flex-wrap:wrap;">
             <a href="/map" class="btn btn-secondary" style="background:rgba(0,240,255,0.12); border-color:rgba(0,240,255,0.48); color:#fff;">🗺️ Open Interactive Map</a>
-            <button type="button" class="btn btn-secondary" style="border-color:rgba(148,163,184,0.26); color:#e2e8f0;" onclick="GTA6.Bookmarks.toggleDrawer()">📌 View Saved Builds</button>
-            <button type="button" class="btn btn-secondary" style="border-color:rgba(148,163,184,0.26); color:#e2e8f0;" onclick="GTA6.FlexCard.downloadCalcCard()">📸 Save Share Card (PNG)</button>
-            <button type="button" class="btn btn-secondary" style="border-color:rgba(148,163,184,0.26); color:#e2e8f0;" onclick="GTA6.FlexCard.copyCalcChallenge()">🔗 Copy Challenge Link</button>
-            <button type="button" class="btn btn-secondary" style="border-color:rgba(148,163,184,0.26); color:#cbd5e1;" onclick="GTA6.openEmbedModal('calculator')">&lt;/&gt; Embed on Site or OBS</button>
+            <button type="button" class="btn btn-secondary" style="border-color:rgba(148,163,184,0.26); color:#e2e8f0;" onclick="GTA6.Bookmarks.toggleDrawer()">📌 View Saved Plans</button>
+            <button type="button" class="btn btn-secondary" style="border-color:rgba(148,163,184,0.26); color:#e2e8f0;" onclick="GTA6.FlexCard.downloadCalcCard()">📸 Save Summary Card (PNG)</button>
+            <button type="button" class="btn btn-secondary" style="border-color:rgba(148,163,184,0.26); color:#cbd5e1;" onclick="GTA6.openEmbedModal('clock')">&lt;/&gt; Embed Game Clock</button>
         </div>
     </div>
 
-    <!-- LOWER PARTNER PROMOTIONS (POSITIONED AFTER PRIMARY CALCULATOR CONTENT, NON-HEADING TITLES) -->
-    <aside class="squad-readiness-box" aria-label="Squad Readiness and Security partner links" style="margin:2rem 0 1.25rem;">
+    <section class="tool-box" id="run1b-planner-reference" style="margin:2rem 0 0;">
+        <h2 style="color:#fff; font-size:1.3rem; margin:0 0 0.75rem;">GTA 6 Story Mode Heist &amp; Robbery Benchmarks</h2>
+        <p style="color:#cbd5e1; line-height:1.65; margin:0 0 0.85rem;">Compare verified Story Mode milestones and third-party reported heist ranges below, and open each dedicated walkthrough for setup steps and map pins:</p>
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:0.9rem; color:#cbd5e1;">
+                <thead><tr style="border-bottom:1px solid rgba(0,240,255,0.4); color:#fff; text-align:left;"><th style="padding:0.5rem;">Target / Activity</th><th style="padding:0.5rem;">Unlock / Scope</th><th style="padding:0.5rem;">Reported Payout</th><th style="padding:0.5rem;">Full Guide</th></tr></thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid rgba(148,163,184,0.2);"><td style="padding:0.5rem;">The Cartel Heist (Sinfrontera Bank)</td><td style="padding:0.5rem;">Chapter 3 Story Heist #1 (5 setups)</td><td style="padding:0.5rem;">$100K&ndash;$150K* <span style="font-size:0.75rem; color:#94a3b8;">(Third-party reported; $120K baseline)</span></td><td style="padding:0.5rem;"><a href="/heists/the-cartel-heist" style="color:var(--neon-cyan);">Walkthrough &amp; Payout Math</a> &middot; <a href="/guides/sinfrontera-national-bank" style="color:var(--neon-cyan);">Bank POI</a></td></tr>
+                    <tr style="border-bottom:1px solid rgba(148,163,184,0.2);"><td style="padding:0.5rem;">VCIA Takedown (Airport)</td><td style="padding:0.5rem;">Chapter 4 Story Heist #2 (4 setups)</td><td style="padding:0.5rem;">$250K (Reported)</td><td style="padding:0.5rem;"><a href="/heists/vcia-takedown" style="color:var(--neon-cyan);">Walkthrough</a></td></tr>
+                    <tr style="border-bottom:1px solid rgba(148,163,184,0.2);"><td style="padding:0.5rem;">8 Large Bank Vaults</td><td style="padding:0.5rem;">Chapter 4+ Endgame Free-Roam</td><td style="padding:0.5rem;">$65K&ndash;$205K</td><td style="padding:0.5rem;"><a href="/heists/large-bank-vaults" style="color:var(--neon-cyan);">Guide</a></td></tr>
+                    <tr style="border-bottom:1px solid rgba(148,163,184,0.2);"><td style="padding:0.5rem;">14 Small Banks &amp; Payday Loans</td><td style="padding:0.5rem;">After Ch. 3 <em>Credit Check</em></td><td style="padding:0.5rem;">$5K&ndash;$45K</td><td style="padding:0.5rem;"><a href="/heists/small-banks-payday-loans" style="color:var(--neon-cyan);">Guide</a></td></tr>
+                    <tr style="border-bottom:1px solid rgba(148,163,184,0.2);"><td style="padding:0.5rem;">Jewelry Stores (20 Locations)</td><td style="padding:0.5rem;">Chapter 3 (Yasmani's Jobs)</td><td style="padding:0.5rem;">$10K&ndash;$25K+</td><td style="padding:0.5rem;"><a href="/heists/jewelry-stores" style="color:var(--neon-cyan);">Guide</a></td></tr>
+                    <tr style="border-bottom:1px solid rgba(148,163,184,0.2);"><td style="padding:0.5rem;">Pawn Shops (15 Locations)</td><td style="padding:0.5rem;">Chapter 2 (after Coffee Break)</td><td style="padding:0.5rem;">$2.5K&ndash;$8.5K+</td><td style="padding:0.5rem;"><a href="/heists/pawn-shops" style="color:var(--neon-cyan);">Guide</a></td></tr>
+                    <tr><td style="padding:0.5rem;">Armored Trucks &amp; Gang Ops</td><td style="padding:0.5rem;">Free-Roam &amp; Safe Codes (20 reported fixed)</td><td style="padding:0.5rem;">Varies + Safe Loot</td><td style="padding:0.5rem;"><a href="/heists/armored-trucks-gang-ops" style="color:var(--neon-cyan);">Guide</a> &middot; <a href="/guides/gta-6-safe-codes" style="color:var(--neon-cyan);">Safe Codes</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="tool-box" style="margin:1.75rem 0 0;">
+        <h2 style="color:#fff; font-size:1.25rem; margin:0 0 0.75rem;">Story Mode Heist Planner FAQ</h2>
+        <div class="faq-accordion">
+            <div class="faq-item open">
+                <div class="faq-question">Does GTA 6 have multiplayer co-op heists or custom squad percentage sliders right now? <span>+</span></div>
+                <div class="faq-answer">No. GTA 6 Story Mode is live as a single-player dual-protagonist campaign starring Jason Duval and Lucia Caminos. GTA 6 Online has no official release date announced by Rockstar Games, so launch heist preparation focuses on Story setups, Dye Pack Jammer readiness, fence selection, and ATM banking rather than co-op crew splits.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Why is the Dye Pack Jammer important before hitting GTA 6 bank vaults? <span>+</span></div>
+                <div class="faq-answer">Unlocked during Chapter 3's <em>Credit Check</em> mission, the Dye Pack Jammer prevents a 25% marked-bill dye penalty on qualifying bank vault cash takes. Equipping it before free-roam bank sweeps preserves substantially more net take-home cash.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How does the $20,000 pocket cash cap affect Story Mode heist planning? <span>+</span></div>
+                <div class="faq-answer">Loose pocket cash in GTA 6 Story Mode caps at $20,000. Deposit major heist earnings at physical BuckMe ATMs or transfer checking balances inside the BuckMe mobile app to avoid losing exposed cash.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNER UTILITY SECTION (DISCLOSED, NON-COOP) -->
+    <aside class="squad-readiness-box" aria-label="Game keys and PC creator tools partner links" style="margin:1.75rem 0 0;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
             <div>
-                <span class="aff-module-eyebrow" style="margin-bottom:0.12rem;">SQUAD READINESS &amp; SECURITY</span>
-                <div style="color:#fff; font-size:1.05rem; font-weight:800; margin:0; line-height:1.25;">Discounted Game Keys &amp; Gaming Network Tools</div>
+                <span class="aff-module-eyebrow" style="margin-bottom:0.12rem;">CONSOLE KEYS &amp; CREATOR TOOLS</span>
+                <div style="color:#fff; font-size:1.05rem; font-weight:800; margin:0; line-height:1.25;">Storefront Gift Cards &amp; Offline Video Workflow</div>
             </div>
             <span class="aff-disclosure-tag">Affiliate Disclosure</span>
         </div>
@@ -565,9 +637,9 @@
                 <div>
                     <div class="aff-meta-row" style="margin-bottom:0.3rem;">
                         <span class="aff-partner-pill" style="border-color:rgba(240,95,0,0.55); color:#ffb380;">G2A.COM</span>
-                        <span class="aff-badge-pill">Game Deals</span>
+                        <span class="aff-badge-pill">Wallet Cards</span>
                     </div>
-                    <p style="color:#cbd5e1; font-size:0.76rem; margin:0; line-height:1.45;">Compare digital PlayStation, Xbox &amp; PC game keys and wallet gift cards across marketplace listings.</p>
+                    <p style="color:#cbd5e1; font-size:0.76rem; margin:0; line-height:1.45;">Compare digital PlayStation Store and Xbox wallet gift cards across marketplace listings.</p>
                 </div>
                 <a href="https://www.g2a.com/n/reflink-4094b9aab5" target="_blank" rel="sponsored nofollow noopener noreferrer" data-aff-partner="g2a" data-aff-placement="planner-squad-g2a" class="aff-cta aff-cta--sm aff-cta--orange" style="width:100%;">Browse G2A Deals &rarr;</a>
             </div>
@@ -575,63 +647,18 @@
             <div class="squad-partner-tile is-exitlag">
                 <div>
                     <div class="aff-meta-row" style="margin-bottom:0.3rem;">
-                        <span class="aff-partner-pill" style="border-color:rgba(225,29,72,0.55); color:#fda4af;">EXITLAG</span>
-                        <span class="aff-badge-pill">PC Routing</span>
+                        <span class="aff-partner-pill" style="border-color:rgba(245,158,11,0.55); color:#fcd34d;">CUTFLOW PRO</span>
+                        <span class="aff-badge-pill">Offline Editor</span>
                     </div>
-                    <p style="color:#cbd5e1; font-size:0.76rem; margin:0; line-height:1.45;">Multi-path PC gaming network routing software for supported titles (results vary by ISP &amp; region).</p>
+                    <p style="color:#cbd5e1; font-size:0.76rem; margin:0; line-height:1.45;">100% local silence removal and timeline export tool for editing long Story Mode VOD recordings offline.</p>
                 </div>
-                <a href="https://www.exitlag.com/refer/10386953" target="_blank" rel="sponsored nofollow noopener noreferrer" data-aff-partner="exitlag" data-aff-placement="planner-squad-exitlag" class="aff-cta aff-cta--sm aff-cta--crimson" style="width:100%;">Explore ExitLag &rarr;</a>
+                <a href="https://apexlocallabs.gumroad.com/l/cutflow-pro" target="_blank" rel="sponsored nofollow noopener noreferrer" data-aff-partner="gumroad" data-aff-placement="planner-lower-cutflow" class="aff-cta aff-cta--sm aff-cta--amber" style="width:100%;">View CutFlow Pro &rarr;</a>
             </div>
         </div>
         <p class="aff-disclosure-note" style="margin:0.55rem 0 0;">
-            <strong>Affiliate Disclosure:</strong> Qualifying purchases or referrals via G2A or ExitLag earn GTA6HeistGuide.com a commission at no extra cost to you.
+            <strong>Affiliate Disclosure:</strong> Qualifying purchases or referrals via G2A or Gumroad (CutFlow Pro) may earn GTA6HeistGuide.com a commission at no extra cost to you.
         </p>
     </aside>
-
-    <!-- LOWER CREATOR UTILITY SECTION: RECORDING & EXPORTING HEIST CLIPS (CUTFLOW PRO) -->
-    <aside aria-label="Recording and Exporting Heist Gameplay Clips" style="margin:1.5rem 0 1.25rem;">
-        <div class="aff-module-head">
-            <div>
-                <span class="aff-module-eyebrow">CREATOR WORKFLOW &bull; GAMEPLAY CLIPS</span>
-                <div class="aff-module-title" style="font-weight:800;">Recording, Editing &amp; Exporting Heist Gameplay Clips</div>
-                <p class="aff-module-sub">Turn long heist recordings and stream VODs into tight highlights offline before uploading to YouTube or social feeds.</p>
-            </div>
-            <span class="aff-disclosure-tag">Partner Link</span>
-        </div>
-
-        <div class="aff-card aff-card--horizontal aff-accent-amber" aria-label="CutFlow Pro offline creator workstation (partner link)">
-            <div class="aff-media aff-media--ui">
-                <img src="/assets/cutflow-ui.png" alt="CutFlow Pro Desktop Auto-Silence Remover and Timeline Exporter Interface" decoding="async" width="1920" height="1080">
-                <span class="aff-media-brand-pill aff-media-brand-pill--cutflow">CutFlow Pro</span>
-            </div>
-            <div class="aff-card-body">
-                <div class="aff-meta-row">
-                    <span class="aff-partner-pill">CutFlow Pro</span>
-                    <span class="aff-badge-pill">Offline Creator Utility</span>
-                    <span class="aff-disclosure-tag">Affiliate / Partner</span>
-                </div>
-                <div class="aff-card-title" style="font-weight:800;">CutFlow Pro — Offline Auto-Cut &amp; Timeline Export</div>
-                <p class="aff-card-desc">100% local Windows workstation that removes dead air between heist setups and exports clean Premiere Pro, DaVinci Resolve, CapCut, or Final Cut XML timelines with zero cloud uploads.</p>
-                <div class="aff-card-benefit">&#10003; Local FFmpeg silence removal &middot; Non-destructive NLE timeline export &middot; No monthly cloud fees</div>
-                <div class="aff-disclosure-note">Partner link &middot; Qualifying Gumroad purchases support GTA6HeistGuide.com at no extra cost to you.</div>
-            </div>
-            <div class="aff-horizontal-cta">
-                <a href="https://apexlocallabs.gumroad.com/l/cutflow-pro" target="_blank" rel="sponsored nofollow noopener noreferrer" data-aff-partner="gumroad" data-aff-placement="planner-lower-cutflow" class="aff-cta aff-cta--amber">View CutFlow Pro &rarr;</a>
-            </div>
-        </div>
-    </aside>
-
-    
-    <div data-hcc-bridge="true" style="margin:1.25rem 0; padding:0.95rem 1.15rem; border-radius:12px; background:rgba(0,240,255,0.07); border:1px solid rgba(0,240,255,0.32); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
-      <div>
-        <div style="font-family:var(--font-mono); font-size:0.7rem; font-weight:800; color:var(--neon-cyan); text-transform:uppercase; letter-spacing:0.08em;">🛰️ Heist Command Center</div>
-        <div style="font-size:0.9rem; color:#e2e8f0; margin-top:0.15rem;">Track your interactive preparation checklist, verified map pin, and loadout for <strong>Heist Command Center</strong>.</div>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <a href="/heist-command-center/?job=the-cartel-heist" style="display:inline-flex; align-items:center; padding:0.48rem 0.85rem; border-radius:8px; background:var(--neon-cyan); color:#06101f; font-weight:800; font-size:0.8rem; text-decoration:none;">Open Command View →</a>
-        <a href="/map?pin=heist-cartel" style="display:inline-flex; align-items:center; padding:0.48rem 0.85rem; border-radius:8px; background:rgba(15,23,42,0.85); border:1px solid rgba(148,163,184,0.35); color:#f8fafc; font-weight:700; font-size:0.8rem; text-decoration:none;">View Map Pin</a>
-      </div>
-    </div>
 </main>
 
 <footer>
@@ -640,7 +667,7 @@
             <div>
                 <a href="/" class="footer-brand-logo" aria-label="GTA 6 Heist Guide Home"><img src="/assets/images/logo.webp" alt="GTA 6 Heist Guide" class="footer-brand-logo-img" width="688" height="110" loading="lazy" decoding="async"></a>
                 <p style="color:#64748b; font-size:0.85rem; margin:0.45rem 0 0; max-width:480px; line-height:1.5;">
-                    The definitive verified tactical intelligence, interactive Leonida Map, 15-slot Save Planner, and heist database for Grand Theft Auto VI.
+                    Verified tactical intelligence, interactive Leonida Map, 15-slot Save Planner, and heist database for Grand Theft Auto VI.
                 </p>
             </div>
             <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
@@ -656,7 +683,7 @@
                     <li><a href="/save-planner/" style="color:var(--neon-green); font-weight:700;">💾 15-Slot Save Planner</a></li>
                     <li><a href="/cheats">⚡ Cheats &amp; Glitches</a></li>
                     <li><a href="/heist-payout-calculator">Heist Payout Calculator</a></li>
-                    <li><a href="/heist-planner">Squad Heist Planner</a></li>
+                    <li><a href="/heist-planner">Story Mode Heist Planner</a></li>
                     <li><a href="/gta-6-settings/">30 FPS Console Settings</a></li>
                     <li><a href="/free/" style="color:var(--neon-amber); font-weight:700;">⚡ Free Tools Suite</a></li>
                 </ul>
@@ -666,7 +693,7 @@
                 <ul class="footer-col-links">
                     <li><a href="/map" style="color:var(--neon-cyan); font-weight:700;">🗺️ Interactive Leonida Map</a></li>
                     <li><a href="/properties">🏠 Properties, Garages &amp; Fences</a></li>
-                    <li><a href="/animals">🐊 Animals Compendium (170+)</a></li>
+                    <li><a href="/animals">🐊 Animals &amp; Wildlife Compendium</a></li>
                     <li><a href="/gta-6-money-guide/">💰 Cash Guide &amp; Safe Codes</a></li>
                     <li><a href="/live-intel">📡 Live Launch Intel</a></li>
                 </ul>
@@ -680,7 +707,7 @@
                     <li><a href="/secrets">🥚 Secrets &amp; Easter Eggs</a></li>
                 </ul>
             </div>
-                        <div>
+            <div>
                 <span class="footer-col-title" style="color:#a855f7;">📋 Site &amp; Legal</span>
                 <ul class="footer-col-links">
                     <li><a href="/about">About GTA6HeistGuide</a></li>
@@ -707,13 +734,13 @@
                 <a href="/terms" style="color:#94a3b8; text-decoration:none;">Terms &amp; DMCA</a>
             </div>
             <div>
-                <span>Network Status: <strong style="color:var(--neon-green);">ALL SYSTEMS ONLINE</strong> (Syndicate v3.2)</span>
+                <span>Network Status: <strong style="color:var(--neon-green);">ALL SYSTEMS ONLINE</strong></span>
             </div>
         </div>
 
         <div class="footer-disclaimer">
             <p style="margin:0;">
-                <strong>LEGAL &amp; FTC DISCLOSURE:</strong> gta6heistguide.com is an independent fan commentary, editorial guide, and interactive utility portal. Grand Theft Auto, GTA VI, Rockstar Games, and Vice City are registered trademarks of Take-Two Interactive Software, Inc. This site is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. As an Amazon Associate I earn from qualifying purchases. As an Amazon Associate (tag: <code>gta6heistguid-20</code>), G2A, ExitLag, and Gumroad (CutFlow Pro) partner, this site earns commissions on qualifying purchases at no extra cost to you. &copy; 2026 gta6heistguide.com. All rights reserved.
+                <strong>LEGAL &amp; FTC DISCLOSURE:</strong> gta6heistguide.com is an independent fan commentary, editorial guide, and interactive utility portal. Grand Theft Auto, GTA VI, Rockstar Games, and Vice City are registered trademarks of Take-Two Interactive Software, Inc. This site is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. Some outbound partner links may earn commissions on qualifying purchases at no extra cost to you. &copy; 2026 gta6heistguide.com. All rights reserved.
             </p>
         </div>
     </div>
@@ -722,19 +749,17 @@
 <script src="/js/affiliates.js?v=20261125_p33"></script>
 <script src="/site-config.js?v=20261125_p33"></script>
 <script src="/assets/main.js" defer></script>
-
-
 <script>
 (function() {
   var HEIST_ITEMS = [
-    { id: 'heist:the-cartel-heist', title: 'The Cartel Heist (Sinfrontera)', payout: '$120,000 base', chapter: 'Ch. 3', pin: 'heist-cartel', url: '/heists/the-cartel-heist.html' },
-    { id: 'heist:vcia-takedown', title: 'VCIA Takedown (Airport Heist)', payout: '$250,000', chapter: 'Ch. 4', pin: 'heist-vcia', url: '/heists/vcia-takedown.html' },
-    { id: 'heist:shops-and-stickups', title: 'Shops & Stick-ups (72 Spots)', payout: '$500–$2,000', chapter: 'Ch. 1+', pin: 'heist-shops', url: '/heists/shops-and-stickups.html' },
-    { id: 'heist:pawn-shops', title: 'Pawn Shops (Coffee Break)', payout: '$4,000–$12,000', chapter: 'Ch. 2+', pin: 'heist-pawn', url: '/heists/pawn-shops.html' },
-    { id: 'heist:jewelry-stores', title: 'Jewelry Stores (20 Locations)', payout: '$15,000–$35,000', chapter: 'Ch. 3+', pin: 'heist-jewelry', url: '/heists/jewelry-stores.html' },
-    { id: 'heist:small-banks-payday-loans', title: 'Small Banks & Payday Loans (14)', payout: '$5,000–$45,000', chapter: 'Ch. 3+', pin: 'heist-small-banks', url: '/heists/small-banks-payday-loans.html' },
-    { id: 'heist:large-bank-vaults', title: 'Large Bank Vaults (8 Major)', payout: 'Up to ~$205,000', chapter: 'Ch. 4+', pin: 'heist-large-vaults', url: '/heists/large-bank-vaults.html' },
-    { id: 'heist:armored-trucks-gang-ops', title: 'Armored Trucks & 40 Gang Ops', payout: '$10,000–$38,000', chapter: 'Free-Roam', pin: 'heist-armored-trucks', url: '/heists/armored-trucks-gang-ops.html' }
+    { id: 'heist:the-cartel-heist', title: 'The Cartel Heist (Sinfrontera)', payout: '$100K–$150K* (reported)', chapter: 'Ch. 3', pin: 'heist-cartel', url: '/heists/the-cartel-heist' },
+    { id: 'heist:vcia-takedown', title: 'VCIA Takedown (Airport Heist)', payout: '$250,000', chapter: 'Ch. 4', pin: 'heist-vcia', url: '/heists/vcia-takedown' },
+    { id: 'heist:shops-and-stickups', title: 'Shops & Stick-ups (72 Spots)', payout: '$500–$2,000', chapter: 'Ch. 1+', pin: 'heist-shops', url: '/heists/shops-and-stickups' },
+    { id: 'heist:pawn-shops', title: 'Pawn Shops (15 Locations)', payout: '$2,500–$8,500', chapter: 'Ch. 2+', pin: 'heist-pawn', url: '/heists/pawn-shops' },
+    { id: 'heist:jewelry-stores', title: 'Jewelry Stores (20 Locations)', payout: '$10,000–$25,000+', chapter: 'Ch. 3+', pin: 'heist-jewelry', url: '/heists/jewelry-stores' },
+    { id: 'heist:small-banks-payday-loans', title: 'Small Banks & Payday Loans (14)', payout: '$5,000–$45,000', chapter: 'Ch. 3+', pin: 'heist-small-banks', url: '/heists/small-banks-payday-loans' },
+    { id: 'heist:large-bank-vaults', title: 'Large Bank Vaults (8 Major)', payout: '$65,000–$205,000', chapter: 'Ch. 4+', pin: 'heist-large-vaults', url: '/heists/large-bank-vaults' },
+    { id: 'heist:armored-trucks-gang-ops', title: 'Armored Trucks & Gang Ops', payout: '$12,000–$30,000', chapter: 'Free-Roam', pin: 'heist-armored-trucks', url: '/heists/armored-trucks-gang-ops' }
   ];
 
   function renderHeistChecklist() {

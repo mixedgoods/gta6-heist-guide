@@ -503,19 +503,35 @@
       .sp-status-pills {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.45rem;
+        gap: 0.5rem;
       }
 
       .sp-filter-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        box-sizing: border-box;
         background: rgba(255, 255, 255, 0.04);
         border: 1px solid rgba(255, 255, 255, 0.12);
         color: #cbd5e1;
-        padding: 0.36rem 0.78rem;
+        padding: 0.45rem 0.9rem;
         border-radius: 999px;
-        font-size: 0.78rem;
+        font-size: 0.8rem;
         font-weight: 700;
         cursor: pointer;
         transition: all 0.2s ease;
+      }
+
+      .sp-filter-pill:focus-visible,
+      .sp-tool-btn:focus-visible,
+      .sp-btn-slot:focus-visible,
+      .sp-switch-btn:focus-visible,
+      .sp-preflight-header:focus-visible,
+      .sp-preflight-item input[type="checkbox"]:focus-visible {
+        outline: 2px solid var(--sp-cyan);
+        outline-offset: 2px;
       }
 
       .sp-filter-pill:hover {
@@ -984,6 +1000,82 @@
         box-shadow: 0 0 24px rgba(245, 158, 11, 0.3);
       }
 
+      .sp-slot-card,
+      .sp-preflight-box {
+        scroll-margin-top: 90px;
+      }
+
+      .sp-slot-card.is-deeplink-focus,
+      .sp-preflight-box.is-deeplink-focus {
+        outline: 2px solid var(--sp-cyan);
+        outline-offset: 2px;
+        box-shadow: 0 0 28px rgba(0, 240, 255, 0.35);
+      }
+
+      #spUnifiedToolbar {
+        min-height: 54px;
+      }
+
+      .sp-backup-callout {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.85rem 1.05rem;
+        margin-bottom: 0.85rem;
+        background: rgba(13, 18, 31, 0.94);
+        border: 1px solid rgba(0, 240, 255, 0.34);
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+      }
+
+      .sp-backup-callout-text {
+        flex: 1 1 320px;
+        min-width: 0;
+      }
+
+      .sp-backup-callout-title {
+        display: block;
+        color: var(--sp-cyan);
+        font-size: 0.88rem;
+        font-weight: 800;
+        margin-bottom: 0.2rem;
+      }
+
+      .sp-backup-callout-desc {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+
+      .sp-backup-callout-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .sp-backup-callout-actions .sp-tool-btn {
+        min-width: 44px;
+        min-height: 44px;
+        box-sizing: border-box;
+      }
+
+      .sp-backup-callout-actions .is-backup-export {
+        border-color: rgba(0, 240, 255, 0.52);
+        color: var(--sp-cyan);
+      }
+
+      .sp-backup-callout-actions .is-backup-import {
+        border-color: rgba(0, 255, 136, 0.52);
+        color: var(--sp-green);
+      }
+
+      #savePlannerShareBar {
+        min-height: 36px;
+      }
+
       @media (max-width: 640px) {
         .sp-hero {
           padding: 1.1rem;
@@ -1013,7 +1105,7 @@
 </div>
 <nav class="navbar" id="siteNavbar">
     <div class="nav-container">
-        <a href="/" class="brand-logo" aria-label="GTA 6 Heist Guide Home"><img src="/assets/images/logo.webp" alt="GTA 6 Heist Guide" class="brand-logo-img" width="688" height="110" decoding="async" fetchpriority="high"></a>
+        <a href="/" class="brand-logo" aria-label="GTA 6 Heist Guide Home"><img src="/assets/images/logo.webp" alt="GTA 6 Heist Guide" class="brand-logo-img" width="688" height="110" decoding="async"></a>
         <ul class="nav-links">
             <li><a href="/" class="nav-pill">HEISTS</a></li>
             <li><a href="/map" class="nav-pill">MAP</a></li>
@@ -1116,6 +1208,18 @@
   </div>
 </div>
 
+    <!-- PROMINENT BACKUP / TRANSFER PROGRESS CALLOUT -->
+    <section class="sp-backup-callout" id="spBackupCallout" aria-label="Backup or Transfer Progress">
+        <div class="sp-backup-callout-text">
+            <strong class="sp-backup-callout-title">💾 Backup / Transfer Progress</strong>
+            <p class="sp-backup-callout-desc">Your progress is stored locally in this browser. Export a backup to save or transfer your progress.</p>
+        </div>
+        <div class="sp-backup-callout-actions">
+            <button type="button" class="sp-tool-btn is-backup-export" id="spCalloutExportBtn">⬇ Export Backup (.json)</button>
+            <button type="button" class="sp-tool-btn is-backup-import" id="spCalloutImportBtn">⬆ Import Backup (.json)</button>
+        </div>
+    </section>
+
     <!-- SHARED SAVE & BACKUP PROGRESS BAR -->
     <div id="spUnifiedToolbar"></div>
     <div style="margin:0.6rem 0 1rem; padding:0.7rem 0.95rem; background:rgba(13,18,31,0.92); border:1px solid rgba(0,240,255,0.22); border-radius:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem;">
@@ -1154,7 +1258,7 @@
     </section>
 
     <!-- COLLAPSIBLE 6-ITEM CHAPTER 1 POINT-OF-NO-RETURN PRE-FLIGHT CHECKLIST -->
-    <section class="sp-preflight-box" aria-label="Chapter 1 Point-of-No-Return Pre-Flight Checklist">
+    <section class="sp-preflight-box" id="preflight-checklist" aria-label="Chapter 1 Point-of-No-Return Pre-Flight Checklist">
         <button type="button" class="sp-preflight-header" id="preflightToggleBtn" aria-expanded="true">
             <div>
                 <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.25rem;">
@@ -1362,7 +1466,7 @@
                     <li><a href="/save-planner/" style="color:var(--neon-green); font-weight:700;">💾 15-Slot Save Planner</a></li>
                     <li><a href="/cheats">⚡ Cheats &amp; Glitches</a></li>
                     <li><a href="/heist-payout-calculator">Heist Payout Calculator</a></li>
-                    <li><a href="/heist-planner">Squad Heist Planner</a></li>
+                    <li><a href="/heist-planner">Story Mode Heist Planner</a></li>
                     <li><a href="/gta-6-settings/">30 FPS Console Settings</a></li>
                     <li><a href="/free/" style="color:var(--neon-amber); font-weight:700;">⚡ Free Tools Suite</a></li>
                 </ul>
@@ -1372,7 +1476,7 @@
                 <ul class="footer-col-links">
                     <li><a href="/map" style="color:var(--neon-cyan); font-weight:700;">🗺️ Interactive Leonida Map</a></li>
                     <li><a href="/properties">🏠 Properties, Garages &amp; Fences</a></li>
-                    <li><a href="/animals">🐊 Animals Compendium (170+)</a></li>
+                    <li><a href="/animals">🐊 Animals Compendium (49 / 255)</a></li>
                     <li><a href="/gta-6-money-guide/">💰 Cash Guide &amp; Safe Codes</a></li>
                     <li><a href="/live-intel">📡 Live Launch Intel</a></li>
                 </ul>
@@ -1419,16 +1523,16 @@
 
         <div class="footer-disclaimer">
             <p style="margin:0;">
-                <strong>LEGAL &amp; FTC DISCLOSURE:</strong> gta6heistguide.com is an independent fan commentary, editorial guide, and interactive utility portal. Grand Theft Auto, GTA VI, Rockstar Games, and Vice City are registered trademarks of Take-Two Interactive Software, Inc. This site is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. As an Amazon Associate I earn from qualifying purchases. As an Amazon Associate (tag: <code>gta6heistguid-20</code>), G2A, ExitLag, and Gumroad (CutFlow Pro) partner, this site earns commissions on qualifying purchases at no extra cost to you. &copy; 2026 gta6heistguide.com. All rights reserved.
+                <strong>LEGAL &amp; FTC DISCLOSURE:</strong> gta6heistguide.com is an independent fan commentary, editorial guide, and interactive utility portal. Grand Theft Auto, GTA VI, Rockstar Games, and Vice City are registered trademarks of Take-Two Interactive Software, Inc. This site is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. Some outbound partner links may earn commissions on qualifying purchases at no extra cost to you. &copy; 2026 gta6heistguide.com. All rights reserved.
             </p>
         </div>
     </div>
 </footer>
 
-<script src="/assets/js/gta6-progress-store.js"></script>
-<script src="/assets/js/share-tools.js"></script>
-<script src="/js/affiliates.js?v=20261125_p33"></script>
-<script src="/site-config.js"></script>
+<script src="/assets/js/gta6-progress-store.js" defer></script>
+<script src="/assets/js/share-tools.js" defer></script>
+<script src="/js/affiliates.js?v=20261125_p33" defer></script>
+<script src="/site-config.js" defer></script>
 <script src="/assets/main.js" defer></script>
 <script>
 (function() {
@@ -1715,6 +1819,7 @@
     status: 'all'
   };
   var toastTimer = null;
+  var activeDeeplinkSlotId = null;
 
   function escapeHtml(str) {
     return String(str || '')
@@ -1908,7 +2013,7 @@
       var title = getSlotDisplayTitle(def, s);
       var desc = getSlotDisplayDesc(def);
       var pctDisplay = s.pct || def.defaultPct;
-      var cardClasses = 'sp-slot-card' + (s.saved ? ' is-saved' : '') + (s.locked ? ' is-locked' : '');
+      var cardClasses = 'sp-slot-card' + (s.saved ? ' is-saved' : '') + (s.locked ? ' is-locked' : '') + (def.id === activeDeeplinkSlotId ? ' is-deeplink-focus' : '');
       var statusText = s.saved
         ? '✓ SAVED' + (s.timestamp ? ' • ' + s.timestamp : '')
         : '○ EMPTY SLOT';
@@ -1918,7 +2023,7 @@
         : '';
 
       return (
-        '<article class="' + cardClasses + '" data-slot-id="' + def.id + '">' +
+        '<article class="' + cardClasses + '" id="slot-' + String(def.id).padStart(2, '0') + '" data-slot-id="' + def.id + '">' +
           '<div>' +
             '<div class="sp-slot-head">' +
               '<div class="sp-slot-meta-left">' +
@@ -2200,12 +2305,21 @@
 
     document.getElementById('copyPlanBtn').addEventListener('click', copyPlanToClipboard);
     document.getElementById('exportJsonBtn').addEventListener('click', exportJsonBackup);
+    var calloutExportBtn = document.getElementById('spCalloutExportBtn');
+    if (calloutExportBtn) calloutExportBtn.addEventListener('click', exportJsonBackup);
 
     var importInput = document.getElementById('importJsonInput');
     document.getElementById('importJsonBtn').addEventListener('click', function() {
       importInput.value = '';
       importInput.click();
     });
+    var calloutImportBtn = document.getElementById('spCalloutImportBtn');
+    if (calloutImportBtn) {
+      calloutImportBtn.addEventListener('click', function() {
+        importInput.value = '';
+        importInput.click();
+      });
+    }
     importInput.addEventListener('change', function(e) {
       var file = e.target.files && e.target.files[0];
       handleImportFile(file);
@@ -2354,10 +2468,85 @@
     }
   }
 
+  function handleSavePlannerDeepLink() {
+    var params = new URLSearchParams(window.location.search);
+    var rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+    if (rawHash.indexOf('=') !== -1) {
+      var hashParams = new URLSearchParams(rawHash);
+      hashParams.forEach(function(v, k) {
+        if (!params.has(k)) params.set(k, v);
+      });
+    }
+    var validChapters = ['Ch. 1', 'Ch. 2', 'Ch. 3', 'Ch. 4', 'Ch. 5', 'Post-Game', 'Sandbox'];
+    var rawChapter = (params.get('chapter') || '').trim();
+    var focusEl = null;
+
+    document.querySelectorAll('.is-deeplink-focus').forEach(function(el) {
+      el.classList.remove('is-deeplink-focus');
+    });
+    activeDeeplinkSlotId = null;
+
+    if (rawChapter) {
+      var matchedChapter = validChapters.find(function(ch) {
+        return ch.toLowerCase() === rawChapter.toLowerCase();
+      });
+      if (matchedChapter) {
+        filters.chapter = matchedChapter;
+        var chapSel = document.getElementById('chapterFilterSelect');
+        if (chapSel) chapSel.value = matchedChapter;
+        renderSlots();
+        var gridEl = document.getElementById('slotsGrid');
+        if (gridEl) {
+          requestAnimationFrame(function() {
+            gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      }
+    }
+
+    var rawFocus = (params.get('focus') || '').trim().toLowerCase();
+    if (rawFocus === 'preflight' || rawHash === 'preflight' || rawHash === 'preflight-checklist') {
+      state.preflightCollapsed = false;
+      renderChecklist();
+      focusEl = document.getElementById('preflight-checklist');
+    }
+
+    var rawSlot = (params.get('slot') || '').trim();
+    var slotMatch = rawHash.match(/^slot-?(\d{1,2})$/i);
+    var slotNum = rawSlot ? parseInt(rawSlot, 10) : (slotMatch ? parseInt(slotMatch[1], 10) : NaN);
+    if (Number.isInteger(slotNum) && slotNum >= 1 && slotNum <= 15) {
+      activeDeeplinkSlotId = slotNum;
+      filters.search = '';
+      filters.chapter = 'all';
+      filters.status = 'all';
+      var searchEl = document.getElementById('slotSearchInput');
+      var chapSelEl = document.getElementById('chapterFilterSelect');
+      if (searchEl) searchEl.value = '';
+      if (chapSelEl) chapSelEl.value = 'all';
+      document.querySelectorAll('#statusFilterGroup .sp-filter-pill').forEach(function(pill) {
+        pill.classList.toggle('active', pill.getAttribute('data-status') === 'all');
+      });
+      renderSlots();
+      focusEl = document.getElementById('slot-' + String(slotNum).padStart(2, '0'));
+    } else if (!rawChapter && !focusEl) {
+      renderSlots();
+    }
+
+    if (focusEl) {
+      focusEl.classList.add('is-deeplink-focus');
+      requestAnimationFrame(function() {
+        focusEl.scrollIntoView({ behavior: 'smooth', block: focusEl.id === 'preflight-checklist' ? 'start' : 'center' });
+      });
+    }
+  }
+
+  window.addEventListener('hashchange', handleSavePlannerDeepLink);
+
   document.addEventListener('DOMContentLoaded', function() {
     syncFromUnifiedStore();
     renderAll();
     bindEvents();
+    handleSavePlannerDeepLink();
     if (window.GTA6Progress) {
       window.GTA6Progress.mountToolbar('#spUnifiedToolbar', {
         scope: 'slots',

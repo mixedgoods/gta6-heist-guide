@@ -162,7 +162,6 @@ function buildAffiliateBarHtml() {
       <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
         <a href="https://www.g2a.com/n/reflink-4094b9aab5" target="_blank" rel="nofollow noopener" class="btn btn-primary" style="padding:0.45rem 0.9rem; font-size:0.78rem;">G2A Key Deals</a>
         <a href="https://www.exitlag.com/refer/10386953" target="_blank" rel="nofollow noopener" class="btn btn-secondary" style="padding:0.45rem 0.9rem; font-size:0.78rem;">ExitLag Lobby Shield</a>
-        <a href="https://www.amazon.com/s?k=Samsung+990+PRO+2TB+PCIe+4.0+M.2&tag=gta6heistguid-20" target="_blank" rel="nofollow noopener" class="btn btn-amber" style="padding:0.45rem 0.9rem; font-size:0.78rem;">Amazon 990 PRO SSD</a>
         <a href="https://getapexlocal.com/partners" target="_blank" rel="noopener" class="btn btn-secondary" style="padding:0.45rem 0.9rem; font-size:0.78rem; border-color:#10b981; color:#10b981;">CutFlow Pro (50% Partner)</a>
       </div>
     </div>
@@ -592,101 +591,69 @@ async function harvestLiveRssNews(env, todayStr) {
 
 const CURATED_PRESS_DISPATCHES = [
   {
-    id: "rss-leonida-week-meta-v4",
+    id: "rss-leonida-story-heists-v5",
     category: "meta",
-    badge: "POST-LAUNCH META (LIVE WIRE)",
-    title: "Leonida Heist Economy: Why 1.5X Weekly Vault Rotations Outpace Street Grinding",
-    sourceName: "GTA 6 Heist Guide Live Desk",
-    sourceUrl: "https://www.gta6heistguide.com/live-intel.html",
+    badge: "STORY HEIST GUIDE",
+    title: "Story Mode Heist Economy: Cartel Heist ($120K), VCIA Takedown ($250K) & 22 Free-Roam Banks",
+    sourceName: "GTA 6 Heist Guide Editorial Desk",
+    sourceUrl: "https://www.gta6heistguide.com/heist-planner",
     pubDate: "2026-11-19",
-    takeaway: "With Leonida depositories now active worldwide, chaining the weekly 1.5X vault rotation with low-fee Nightclub laundering fronts maximizes net hourly take. Use our True Net $/Hour Optimizer on /heist-planner before locking in NPC hacker cuts.",
+    takeaway: "Use our Heist Planner and Payout Calculator to compare confirmed Story Mode heist payouts, prep bonuses (such as rigging all 3 cell towers for 10:47 vault time at Sinfrontera), and fence cuts across Leonida.",
   },
   {
-    id: "rss-leonida-radar-routes-v4",
+    id: "rss-leonida-radar-routes-v5",
     category: "map",
-    badge: "MAP INTEL (UPDATED)",
-    title: "Sinfrontera Storm Drain & Port Gellhorn Harbor Channels Mapped for Clean Exfils",
-    sourceName: "Leonida Field Cartography",
-    sourceUrl: "https://www.gta6heistguide.com/interactive-map.html",
+    badge: "MAP INTEL",
+    title: "Interactive Leonida Map: 188+ Pins Covering Safe Codes, Fences, Gun Stores & Escape Routes",
+    sourceName: "GTA 6 Heist Guide Cartography",
+    sourceUrl: "https://www.gta6heistguide.com/map",
     pubDate: "2026-11-19",
-    takeaway: "Co-op crews running 5-star downtown escapes cut police helicopter visual locks in half by staging boats along Starfish Basin and sub-level Vice City drainage tunnels. Pin all vault spawns and safehouses on the Interactive Leonida Radar.",
+    takeaway: "Filter verified Story Mode pins across Vice City, Port Gellhorn, Leonida Keys, Grassrivers, Ambrosia, and Mount Kalaga — including Hamlet Sewage Treatment Plant and downtown drainage exits.",
   },
   {
-    id: "rss-leonida-fleet-roster-v4",
+    id: "rss-leonida-fleet-roster-v5",
     category: "meta",
-    badge: "FLEET TELEMETRY (VERIFIED)",
-    title: "Complete Leonida Getaway Fleet & Trunk Loadout Specs Indexed Live",
-    sourceName: "Vice City Garages & Tuning Desk",
-    sourceUrl: "https://www.gta6heistguide.com/vehicles-getaway-cars.html",
+    badge: "VEHICLES DATABASE",
+    title: "Leonida Getaway Fleet & Trunk Loadout Specs Indexed Across 33 Confirmed Vehicles",
+    sourceName: "GTA 6 Heist Guide Database",
+    sourceUrl: "https://www.gta6heistguide.com/vehicles",
     pubDate: "2026-11-19",
-    takeaway: "Heavy trunk capacity matters as much as raw top speed when hauling bullion bars and thermal lances in GTA VI. Check our live auto-synced vehicle roster to pair AWD getaway cars with your squad size.",
+    takeaway: "Vehicle trunk storage limits how many heavy rifles and loot duffels Jason and Lucia can stage during Story Mode robberies. Compare getaway handling and trunk slots in the Vehicles Database.",
   },
   {
-    id: "rss-leonida-crew-dossiers-v4",
-    category: "official",
-    badge: "DOSSIER SYNC (CHARACTERS)",
-    title: "Lucia Caminos, Jason Duval & Extended Leonida Contacts: Complete Crew Roster",
-    sourceName: "Syndicate Intelligence Archive",
-    sourceUrl: "https://www.gta6heistguide.com/crew-database.html",
-    pubDate: "2026-11-19",
-    takeaway: "Knowing every confirmed character across Vice City, Leonida Keys, Port Gellhorn, and Grassrivers reveals which syndicate contacts unlock silenced weapons, boat slips, and lower fencing cuts.",
-  },
-  {
-    id: "rss-leonida-arsenal-ballistics-v4",
+    id: "rss-leonida-arsenal-ballistics-v5",
     category: "meta",
-    badge: "ARSENAL TRACKER (WEAPONS)",
-    title: "Silenced SMG & Sidearm Meta: Avoiding Loud Dispatch Alerts Inside Vaults",
-    sourceName: "Tactical Armory Telemetry",
-    sourceUrl: "https://www.gta6heistguide.com/weapons-gear.html",
+    badge: "WEAPONS DATABASE",
+    title: "Weapons, Plate Carriers & 24 Leonida Gun Stores Catalogued With Official Imagery",
+    sourceName: "GTA 6 Heist Guide Armory",
+    sourceUrl: "https://www.gta6heistguide.com/weapons",
     pubDate: "2026-11-19",
-    takeaway: "Carrying heavy anti-material hardware slows sprint recovery during multi-floor vault runs. Test weight, sprint penalty, and decibel thresholds interactively in the Weapons & Gear Loadout Bag simulator.",
-  },
-  {
-    id: "rss-leonida-dmca-safe-harbor-v4",
-    category: "official",
-    badge: "PERFORMANCE & SAFE HARBOR",
-    title: "60fps Storage Streaming & Clean Community Telemetry Standards",
-    sourceName: "Digital Infrastructure Desk",
-    sourceUrl: "https://www.gta6heistguide.com/gameplay-mechanics.html",
-    pubDate: "2026-11-19",
-    takeaway: "Fast Gen4 NVMe storage and wired low-jitter routing prevent lobby desync during timed keypad hacks and dual-operative vehicle swaps.",
+    takeaway: "Compare all 25 catalogued Story Mode weapons, suppressor stealth options, plate carrier armor mechanics, and gun store locations including Phil's Ammu-Nation and Black Eagle.",
   },
 ];
 
 async function ensureDailyAndNewsSync(env, forceSync = false) {
   const now = new Date();
   const todayStr = now.toISOString().slice(0, 10);
-  const daySeed = Math.floor(now.getTime() / 86400000);
-  const dailyId = `auto-guide-${todayStr}`;
 
-  const existingDaily = await env.DB.prepare("SELECT id FROM dynamic_guides WHERE id = ?1").bind(dailyId).first();
-  if (!existingDaily) {
-    const daily = buildDailyOperationGuide(todayStr, daySeed);
-    await env.DB.prepare(
-      `INSERT OR IGNORE INTO dynamic_guides (id, category, badge, title, summary, full_guide_html, source_name, source_url, created_date)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`
-    )
-      .bind(dailyId, "meta", "DAILY AUTO-GUIDE", daily.title, daily.summary, daily.html, "Syndicate AI Engine", "live-intel.html", todayStr)
-      .run();
-  }
-
+  // Do not fabricate synthetic daily playbooks; only sync genuine RSS news and editorial reference pins.
   const recentRssRow = await env.DB.prepare(
     "SELECT COUNT(*) AS count FROM dynamic_guides WHERE id LIKE 'rss-%' AND created_at >= datetime('now', '-2 hours')"
   ).first();
 
-  if (forceSync || !recentRssRow || recentRssRow.count < 6) {
+  if (forceSync || !recentRssRow || recentRssRow.count < 4) {
     for (const item of CURATED_PRESS_DISPATCHES) {
-      const summary = `Reported by ${item.sourceName} (${item.pubDate}). Syndicate Tactical Impact Breakdown: ${item.takeaway}`;
+      const summary = `Editorial reference (${item.pubDate}): ${item.takeaway}`;
       const html = `
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;">
           <span class="user-badge badge-hacker">${escapeHtml(item.badge)}</span>
           <span class="user-badge badge-wheelman">${escapeHtml(item.sourceName)}</span>
         </div>
         <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:1rem;">
-          <strong>Headline (${escapeHtml(item.sourceName)} &bull; ${escapeHtml(item.pubDate)}):</strong> "${escapeHtml(item.title)}"
+          <strong>${escapeHtml(item.title)}</strong> (${escapeHtml(item.pubDate)})
         </p>
         <div style="background:rgba(0,240,255,0.06); border:1px solid var(--neon-cyan); border-radius:8px; padding:1rem; margin-bottom:1rem;">
-          <h4 style="color:var(--neon-cyan); margin-bottom:0.4rem;">Syndicate Tactical Impact Breakdown</h4>
+          <h4 style="color:var(--neon-cyan); margin-bottom:0.4rem;">Reference Summary</h4>
           <p style="color:var(--text-main); font-size:0.92rem;">${escapeHtml(item.takeaway)}</p>
         </div>
         ${buildAffiliateBarHtml()}
@@ -740,45 +707,43 @@ export async function onRequestGet({ request, env }) {
 
   const coreFeed = [
     {
-      id: "intel-weekly-meta",
+      id: "intel-story-spotlight",
       category: "meta",
-      badge: "WEEKLY META",
-      title: `Week ${weekNum} Priority Target: ${vault.name} (${vault.bonusPayout} Max Potential)`,
-      date: now.toISOString().slice(0, 10),
+      badge: "STORY SPOTLIGHT",
+      title: `Story Guide Spotlight: ${vault.name} (${vault.bonusPayout} Payout Potential)`,
+      date: "2026-11-19",
       summary: `${vault.summary} Recommended setup: ${vault.recommendedApproach}.`,
       link: vault.slug,
     },
     {
-      id: "intel-launch-window",
+      id: "intel-online-status",
       category: "official",
-      badge: "OFFICIAL INTEL",
-      title: isPostLaunch
-        ? "Leonida Launch Live: Prioritize Stealth Integrity +5% Bonus & Loot Bag Weight Check"
-        : "Launch Readiness Protocol: PS5 Pro & Gen4 NVMe Streaming + Day-1 Patch Windows",
-      date: now.toISOString().slice(0, 10),
+      badge: "STATUS TRACKER",
+      title: "GTA 6 Story Mode Live on PS5 & Xbox Series X|S — GTA 6 Online Date Unannounced",
+      date: "2026-11-19",
       summary:
-        "Ensure high-speed PCIe Gen4 storage (7,000+ MB/s) and verify your 4-player squad roles in the Crew Lounge before tackling high-value depositories.",
-      link: "gameplay-mechanics.html",
+        "Grand Theft Auto VI Story Mode launched Nov 19, 2026. Rockstar Games has not announced an official GTA 6 Online release date or weekly bonus rotation yet.",
+      link: "live-intel",
     },
     {
       id: "intel-map-radar",
       category: "map",
-      badge: "MAP UPDATE",
-      title: "Interactive Leonida Radar Updated: 6 Vault Pins, Sewer Conduits & Canal Exits",
-      date: "2026-11-16",
+      badge: "MAP DATABASE",
+      title: "Interactive Leonida Map: 188+ Verified Pins, Safe Codes & Escape Conduits",
+      date: "2026-11-19",
       summary:
-        "Tactical GPS coordinates calibrated across Vice City Downtown, Pelican Valley, Port Gellhorn, and Grassrivers airboat channels.",
-      link: "interactive-map.html",
+        "Browse verified pins across Vice City, Port Gellhorn, Leonida Keys, Grassrivers, Ambrosia, and Mount Kalaga National Park.",
+      link: "map",
     },
     {
       id: "intel-dmca-compliance",
       category: "official",
-      badge: "SAFE HARBOR",
-      title: "100% DMCA-Safe Commentary & Original Tactical Schematics Policy",
-      date: "2026-11-16",
+      badge: "EDITORIAL POLICY",
+      title: "100% Sourced Reporting & Original Tactical Schematics Policy",
+      date: "2026-11-19",
       summary:
-        "gta6heistguide.com uses zero ripped game binaries, leaked build footage, or copyrighted Rockstar logos—keeping your guides and community permanently strike-free.",
-      link: "live-intel.html#dmca-rules",
+        "gta6heistguide.com separates official Rockstar announcements, corroborated gaming press, and unverified community claims without fabricating patch notes or glitches.",
+      link: "live-intel#dmca-rules",
     },
   ];
 

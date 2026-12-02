@@ -13,6 +13,14 @@ const CANONICAL_REDIRECTS = new Map([
   ["/weapons.html", "/weapons"],
   ["/weapons-gear", "/weapons"],
   ["/weapons-gear.html", "/weapons"],
+  ["/guides/weapons-gear", "/weapons"],
+  ["/guides/weapons-gear.html", "/weapons"],
+  ["/guides/live", "/live-intel"],
+  ["/guides/live.html", "/live-intel"],
+  ["/forum", "/"],
+  ["/forum.html", "/"],
+  ["/profile", "/"],
+  ["/profile.html", "/"],
   ["/weapons-bonuses.html", "/weapons-bonuses"],
   ["/lucia-jason-skills.html", "/lucia-jason-skills"],
   ["/map.html", "/map"],
@@ -32,7 +40,8 @@ const CANONICAL_REDIRECTS = new Map([
   ["/live-intel.html", "/live-intel"],
   ["/live.html", "/live"],
   ["/drops.html", "/drops"],
-  ["/giveaways.html", "/giveaways"],
+  ["/giveaways", "/drops"],
+  ["/giveaways.html", "/drops"],
   ["/about.html", "/about"],
   ["/contact.html", "/contact"],
   ["/privacy-policy.html", "/privacy-policy"],
@@ -65,16 +74,18 @@ const CANONICAL_REDIRECTS = new Map([
   ["/settings.html", "/gta-6-settings/"],
   ["/settings-picker", "/gta-6-settings/"],
   ["/settings-picker.html", "/gta-6-settings/"],
-  ["/vice-city-yacht-heist", "/missions/#walk-day-release"],
-  ["/vice-city-yacht-heist.html", "/missions/#walk-day-release"],
-  ["/sinfrontera-bank", "/heists/the-cartel-heist"],
-  ["/sinfrontera-bank.html", "/heists/the-cartel-heist"],
-  ["/leonida-reserve", "/"],
-  ["/leonida-reserve.html", "/"],
-  ["/everglades-smuggler-run", "/gta-6-money-guide/"],
-  ["/everglades-smuggler-run.html", "/gta-6-money-guide/"],
-  ["/ocean-drive-armored-convoy", "/gta-6-money-guide/"],
-  ["/ocean-drive-armored-convoy.html", "/gta-6-money-guide/"],
+  ["/vice-city-yacht-heist", "/missions/day-release"],
+  ["/vice-city-yacht-heist.html", "/missions/day-release"],
+  ["/sinfrontera-bank", "/guides/sinfrontera-national-bank"],
+  ["/sinfrontera-bank.html", "/guides/sinfrontera-national-bank"],
+  ["/compare/sinfrontera-bank", "/guides/sinfrontera-national-bank"],
+  ["/compare/sinfrontera-bank.html", "/guides/sinfrontera-national-bank"],
+  ["/leonida-reserve", "/heists/the-cartel-heist"],
+  ["/leonida-reserve.html", "/heists/the-cartel-heist"],
+  ["/everglades-smuggler-run", "/locations/grassrivers"],
+  ["/everglades-smuggler-run.html", "/locations/grassrivers"],
+  ["/ocean-drive-armored-convoy", "/heists/armored-trucks-gang-ops"],
+  ["/ocean-drive-armored-convoy.html", "/heists/armored-trucks-gang-ops"],
   ["/interactive-map", "/map"],
   ["/interactive-map.html", "/map"],
   ["/leonida-interactive-map", "/map"],
@@ -556,7 +567,12 @@ export async function onRequest(context) {
     return context.next();
   }
 
-  if (GONE_ROUTES.has(url.pathname)) {
+  const normalizedPath =
+    url.pathname.length > 1 && url.pathname.endsWith("/")
+      ? url.pathname.slice(0, -1)
+      : url.pathname;
+
+  if (GONE_ROUTES.has(url.pathname) || GONE_ROUTES.has(normalizedPath)) {
     return new Response("410 Gone — This obsolete comparison page has been permanently retired.", {
       status: 410,
       headers: {
@@ -567,16 +583,31 @@ export async function onRequest(context) {
     });
   }
 
-  const target = CANONICAL_REDIRECTS.get(url.pathname);
-  if (target) {
-    const hashIdx = target.indexOf("#");
-    if (hashIdx !== -1) {
-      url.pathname = target.slice(0, hashIdx);
-      url.hash = target.slice(hashIdx);
-    } else {
-      url.pathname = target;
+  const isProdHost =
+    url.hostname === "gta6heistguide.com" || url.hostname === "www.gta6heistguide.com";
+  const needsHostOrProtoRedirect =
+    isProdHost && (url.hostname !== "www.gta6heistguide.com" || url.protocol !== "https:");
+
+  const target =
+    CANONICAL_REDIRECTS.get(url.pathname) ||
+    (normalizedPath !== url.pathname ? CANONICAL_REDIRECTS.get(normalizedPath) : undefined);
+
+  if (target || needsHostOrProtoRedirect) {
+    const dest = new URL(url.toString());
+    if (isProdHost) {
+      dest.protocol = "https:";
+      dest.hostname = "www.gta6heistguide.com";
     }
-    return Response.redirect(url.toString(), 301);
+    if (target) {
+      const hashIdx = target.indexOf("#");
+      if (hashIdx !== -1) {
+        dest.pathname = target.slice(0, hashIdx);
+        dest.hash = target.slice(hashIdx);
+      } else {
+        dest.pathname = target;
+      }
+    }
+    return Response.redirect(dest.toString(), 301);
   }
 
   return context.next();

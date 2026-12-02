@@ -22,8 +22,11 @@
     <meta name="twitter:image" content="https://www.gta6heistguide.com/assets/images/regions/vice-city.jpg">
     <meta property="og:site_name" content="GTA6HeistGuide.com">
 
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <link rel="stylesheet" href="/assets/style.css?v=20261125_p33">
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 900px)" href="/assets/maps/leonida-map-mobile.webp" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" media="(min-width: 901px)" href="/assets/maps/leonida-map.webp" fetchpriority="high">
 
     <style>
         :root {
@@ -204,7 +207,9 @@
             flex-direction: column;
             z-index: 1100;
             flex-shrink: 0;
-            overflow: hidden;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
             box-sizing: border-box;
             box-shadow: 4px 0 24px rgba(0, 0, 0, 0.6);
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -416,6 +421,47 @@
             overflow-y: auto;
             scrollbar-width: thin;
         }
+        .map-backup-callout {
+            margin-top: 0.18rem;
+            padding: 0.5rem 0.6rem;
+            border-radius: 8px;
+            background: rgba(0, 240, 255, 0.06);
+            border: 1px solid rgba(0, 240, 255, 0.28);
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .map-backup-callout-head {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--neon-cyan, #00f0ff);
+            letter-spacing: 0.03em;
+        }
+        .map-backup-callout-copy {
+            margin: 0;
+            font-size: 0.68rem;
+            line-height: 1.38;
+            color: #cbd5e1;
+        }
+        .map-backup-callout-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+        .btn-backup-cta {
+            flex: 1 1 120px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.69rem;
+            border-color: rgba(0, 240, 255, 0.48);
+            color: var(--neon-cyan, #00f0ff);
+        }
+        .btn-backup-cta.is-import {
+            border-color: rgba(0, 255, 136, 0.48);
+            color: var(--neon-green, #00ff88);
+        }
         .progress-bar-wrap {
             width: 100%;
             height: 6px;
@@ -435,6 +481,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 0.35rem;
             font-size: 0.72rem;
         }
         .stats-count-label {
@@ -444,6 +492,7 @@
         }
         .stats-btn-group {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.4rem;
             align-items: center;
         }
@@ -458,6 +507,17 @@
             cursor: pointer;
             transition: all 0.18s;
             text-decoration: none;
+        }
+        .btn-map-cat-toggle {
+            min-width: 44px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 0 0.65rem;
+            font-size: 0.74rem;
+            border-radius: 6px;
         }
         .btn-mini-action:hover {
             background: rgba(0, 240, 255, 0.2);
@@ -596,12 +656,12 @@
 
         /* Category Filter Accordion / Rows */
         .category-rows-container {
-            padding: 0.42rem 0.85rem;
+            padding: 0.45rem 0.85rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             flex-direction: column;
-            gap: 0.22rem;
-            max-height: clamp(128px, 24vh, 196px);
+            gap: 0.32rem;
+            max-height: clamp(168px, 28vh, 240px);
             flex-shrink: 0;
             overflow-y: auto;
             scrollbar-width: thin;
@@ -610,7 +670,9 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0.26rem 0.46rem;
+            min-height: 44px;
+            padding: 0.12rem 0.4rem;
+            gap: 0.35rem;
             border-radius: 6px;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid transparent;
@@ -624,12 +686,19 @@
         .cat-left-side {
             display: flex;
             align-items: center;
+            flex: 1 1 auto;
+            min-height: 44px;
             gap: 0.45rem;
             font-size: 0.74rem;
             font-weight: 700;
             min-width: 0;
+            margin: 0;
+            cursor: pointer;
         }
         .cat-left-side input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
             accent-color: var(--neon-cyan, #00f0ff);
             cursor: pointer;
         }
@@ -649,13 +718,19 @@
             font-weight: 700;
         }
         .btn-cat-only {
-            padding: 0.1rem 0.32rem;
-            font-size: 0.6rem;
+            min-width: 44px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 0 0.45rem;
+            font-size: 0.68rem;
             font-weight: 800;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.12);
             color: #94a3b8;
-            border-radius: 3px;
+            border-radius: 6px;
             cursor: pointer;
             text-transform: uppercase;
             transition: all 0.15s;
@@ -664,6 +739,18 @@
             background: var(--neon-cyan, #00f0ff);
             color: #040711;
             border-color: var(--neon-cyan, #00f0ff);
+        }
+        .map-sidebar button:focus-visible,
+        .map-sidebar input:focus-visible,
+        .map-sidebar a:focus-visible,
+        .map-sidebar summary:focus-visible,
+        .map-top-toolbar button:focus-visible,
+        .map-top-toolbar a:focus-visible,
+        .mobile-toggle-btn:focus-visible,
+        #mobilePinSheet button:focus-visible,
+        #mobilePinSheet a:focus-visible {
+            outline: 2px solid var(--neon-cyan, #00f0ff);
+            outline-offset: 2px;
         }
 
         /* Locations List View — flex-grows into remaining sidebar height with safe bottom padding */
@@ -1206,7 +1293,7 @@
 </div>
 <nav class="navbar" id="siteNavbar">
     <div class="nav-container">
-        <a href="/" class="brand-logo" aria-label="GTA 6 Heist Guide Home"><img src="/assets/images/logo.webp" alt="GTA 6 Heist Guide" class="brand-logo-img" width="688" height="110" decoding="async" fetchpriority="high"></a>
+        <a href="/" class="brand-logo" aria-label="GTA 6 Heist Guide Home"><img src="/assets/images/logo.webp" alt="GTA 6 Heist Guide" class="brand-logo-img" width="688" height="110" decoding="async"></a>
         <ul class="nav-links">
             <li><a href="/" class="nav-pill">HEISTS</a></li>
             <li><a href="/map" class="nav-pill active">MAP</a></li>
@@ -1295,8 +1382,8 @@
                 <span class="stats-count-label" id="foundCountLabel">Found: 0 / 188 (0%)</span>
                 <div class="stats-btn-group">
                     <button type="button" class="btn-mini-action btn-next-unfound" onclick="flyToNextUnfound()">Next Unfound &rarr;</button>
-                    <button type="button" class="btn-mini-action" onclick="toggleAllCategories(true)">All</button>
-                    <button type="button" class="btn-mini-action" onclick="toggleAllCategories(false)">None</button>
+                    <button type="button" class="btn-mini-action btn-map-cat-toggle" onclick="toggleAllCategories(true)" aria-label="Show all pin categories">All</button>
+                    <button type="button" class="btn-mini-action btn-map-cat-toggle" onclick="toggleAllCategories(false)" aria-label="Hide all pin categories">None</button>
                 </div>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.12rem;">
@@ -1306,7 +1393,15 @@
                 </label>
                 <div style="display:flex; gap:0.35rem;">
                     <button type="button" class="btn-mini-action" onclick="toggleUserPinDropMode()" id="dropPinBtn" style="color:var(--neon-green,#00ff88);">+ Drop Pin</button>
-                    <button type="button" class="btn-mini-action" onclick="openSaveModal()">💾 Backup</button>
+                    <button type="button" class="btn-mini-action" onclick="openSaveModal()">💾 Backup / Transfer</button>
+                </div>
+            </div>
+            <div class="map-backup-callout" id="mapBackupCallout" role="region" aria-label="Backup or Transfer Progress">
+                <div class="map-backup-callout-head">💾 Backup / Transfer Progress</div>
+                <p class="map-backup-callout-copy">Your progress is stored locally in this browser. Export a backup to save or transfer your progress.</p>
+                <div class="map-backup-callout-actions">
+                    <button type="button" id="mapQuickExportBtn" class="btn-mini-action btn-backup-cta" onclick="window.GTA6Progress && window.GTA6Progress.exportJSON()">⬇ Export Backup (.json)</button>
+                    <button type="button" id="mapQuickImportBtn" class="btn-mini-action btn-backup-cta is-import" onclick="document.getElementById('mapUnifiedImportInput').click()">⬆ Import Backup (.json)</button>
                 </div>
             </div>
             <details class="sidebar-tools-drawer" id="mapToolsDrawer">
@@ -1353,6 +1448,7 @@
                 <button type="button" class="region-jump-pill" data-region="Ambrosia" onclick="jumpToRegion('Ambrosia')">🏭 Ambrosia</button>
             </div>
             <div class="map-toolbar-utils">
+                <a href="/" class="map-full-btn" id="mapReturnGuideBtn" style="display:none; text-decoration:none; border-color:rgba(0,255,136,0.55); background:rgba(0,255,136,0.14); color:#d1fae5;" title="Return to walkthrough">&larr; Back to Guide</a>
                 <button type="button" class="hud-btn" id="mapCommunityJumpBtn" onclick="focusCommunityDiscoveriesPanel()" style="padding:0.28rem 0.58rem; font-size:0.7rem; border-color:rgba(255,42,133,0.45); color:#f9a8d4;" title="View Community Discoveries status and submission link">
                     📡 Community
                 </button>
@@ -1428,10 +1524,11 @@
 <div class="modal-overlay" id="saveCodeModal" onclick="if(event.target===this) closeSaveModal()">
     <div class="modal-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3 style="margin:0; font-size:1.05rem; color:#fff;">💾 BACK UP OR RESTORE YOUR MAP PROGRESS</h3>
+            <h3 style="margin:0; font-size:1.05rem; color:#fff;">💾 Backup / Transfer Progress</h3>
             <button type="button" onclick="closeSaveModal()" style="background:none; border:none; color:#cbd5e1; font-size:1.2rem; cursor:pointer;">&times;</button>
         </div>
         <p style="font-size:0.74rem; color:#cbd5e1; margin:0; line-height:1.45;">
+            Your progress is stored locally in this browser. Export a backup to save or transfer your progress.<br>
             <strong>EXPORT (.json):</strong> Downloads a JSON backup of your saved map progress and custom pins.<br>
             <strong>IMPORT (.json):</strong> Restores a previously exported JSON backup and <strong>replaces existing progress</strong> after confirmation (an automatic <strong>pre-import backup</strong> is saved and you can download your current backup before replacing). Personal backup only &mdash; not for importing new GTA VI discoveries.
         </p>
@@ -1450,10 +1547,10 @@
     </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="/assets/js/gta6-progress-store.js"></script>
-<script src="/js/affiliates.js?v=20261125_p33"></script>
-<script src="/site-config.js?v=20261125_p33"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script src="/assets/js/gta6-progress-store.js" defer></script>
+<script src="/js/affiliates.js?v=20261125_p33" defer></script>
+<script src="/site-config.js?v=20261125_p33" defer></script>
 <script src="/assets/main.js" defer></script>
 
 <script>
@@ -1466,11 +1563,31 @@ let mapBounds = null;
 let naturalWidth = 3840;
 let naturalHeight = 5120;
 let fitZoomLevel = -2.5;
+const FULL_MAP_URL = '/assets/maps/leonida-map.webp';
+const MOBILE_MAP_URL = '/assets/maps/leonida-map-mobile.webp';
+const isMobileInitialViewport = Boolean(window.matchMedia && window.matchMedia('(max-width: 900px)').matches);
+let hdUpgradeState = isMobileInitialViewport ? 'idle' : 'loaded'; // 'idle' | 'loading' | 'loaded'
+let isProgrammaticZoom = false;
+let programmaticZoomTimer = null;
+let lastUserZoomIntentAt = 0;
+
+function markUserZoomIntent() {
+    lastUserZoomIntentAt = Date.now();
+    isProgrammaticZoom = false;
+    clearTimeout(programmaticZoomTimer);
+}
+
+function beginProgrammaticZoom() {
+    isProgrammaticZoom = true;
+    clearTimeout(programmaticZoomTimer);
+    programmaticZoomTimer = setTimeout(() => { isProgrammaticZoom = false; }, 1200);
+}
 let isTacticalMode = false;
 let isDevMode = false;
 let isDropMode = false;
 let pendingDropCoords = null;
 let highlightedPinId = null;
+let returnWalkthroughPath = '';
 
 let allPins = [];
 let markersById = {};
@@ -1518,7 +1635,6 @@ function loadFoundPinsFromStore() {
         if (savedFound) foundPinIds = new Set(JSON.parse(savedFound));
     } catch(e) {}
 }
-loadFoundPinsFromStore();
 
 let customUserPins = [];
 function loadCustomPinsFromStore() {
@@ -1531,7 +1647,6 @@ function loadCustomPinsFromStore() {
         if (savedCustom) customUserPins = JSON.parse(savedCustom);
     } catch(e) {}
 }
-loadCustomPinsFromStore();
 
 let hideFoundActive = false;
 let currentSearchQuery = '';
@@ -1572,7 +1687,9 @@ function recomputeZoomBounds(refit) {
     map.setMinZoom(dynamicMinZoom);
     map.setMaxBounds(mapBounds);
     if (refit) {
+        isProgrammaticZoom = true;
         map.fitBounds(mapBounds, { padding: [24, 24], animate: false });
+        isProgrammaticZoom = false;
     }
 }
 
@@ -1590,7 +1707,9 @@ function getPinLatLng(pin) {
     return [y, x];
 }
 
-function initEngine() {
+async function initEngine() {
+    loadFoundPinsFromStore();
+    loadCustomPinsFromStore();
     syncHeaderHeight();
     const mapEl = document.getElementById('leafletMap');
     if (!mapEl) return;
@@ -1612,66 +1731,115 @@ function initEngine() {
 
     map.zoomControl.setPosition('topright');
 
-    const mapImg = new Image();
-    let initialized = false;
-    async function setupMapBounds() {
-        if (initialized) return;
-        initialized = true;
-        const bounds = [[0, 0], [naturalHeight, naturalWidth]];
-        mapBounds = bounds;
-        window._gta6Map = map;
-        window._gta6MapBounds = mapBounds;
-        imageOverlay = L.imageOverlay('/assets/maps/leonida-map.jpg', bounds).addTo(map);
-        map.setMaxBounds(bounds);
+    const bounds = [[0, 0], [naturalHeight, naturalWidth]];
+    mapBounds = bounds;
+    window._gta6Map = map;
+    window._gta6MapBounds = mapBounds;
 
-        map.invalidateSize(false);
-        recomputeZoomBounds(true);
-
-        const updateHudZoom = () => {
-            const hud = document.getElementById('hudCoordsDisplay');
-            if (!hud || !map) return;
-            const scalePct = Math.round(Math.pow(2, map.getZoom()) * 100);
-            hud.textContent = `${naturalWidth}×${naturalHeight} HD • ${scalePct}%`;
-        };
-        map.on('zoomend', updateHudZoom);
-        updateHudZoom();
-
-        if (typeof ResizeObserver === 'function') {
-            const stageEl = document.getElementById('leafletMap');
-            if (stageEl) {
-                const ro = new ResizeObserver(() => {
-                    if (map) map.invalidateSize(false);
-                });
-                ro.observe(stageEl);
-            }
+    let fallbackApplied = false;
+    const initialMapUrl = isMobileInitialViewport ? MOBILE_MAP_URL : FULL_MAP_URL;
+    imageOverlay = L.imageOverlay(initialMapUrl, bounds).addTo(map);
+    const overlayEl = imageOverlay.getElement();
+    if (overlayEl) {
+        overlayEl.setAttribute('fetchpriority', 'high');
+        overlayEl.decoding = 'async';
+    }
+    imageOverlay.on('error', () => {
+        if (hdUpgradeState === 'loading') {
+            hdUpgradeState = 'loaded';
         }
+        if (fallbackApplied) return;
+        fallbackApplied = true;
+        imageOverlay.setUrl('/assets/maps/leonida-map.jpg');
+    });
+    map.setMaxBounds(bounds);
 
-        Object.keys(CATEGORIES).forEach(cat => {
-            markerLayersByCategory[cat] = L.layerGroup().addTo(map);
+    map.invalidateSize(false);
+    recomputeZoomBounds(true);
+
+    const updateHudZoom = () => {
+        const hud = document.getElementById('hudCoordsDisplay');
+        if (!hud || !map) return;
+        const scalePct = Math.round(Math.pow(2, map.getZoom()) * 100);
+        const resLabel = (hdUpgradeState === 'loaded') ? `${naturalWidth}×${naturalHeight} HD` : '1080×1440 Mobile';
+        hud.textContent = `${resLabel} • ${scalePct}%`;
+    };
+
+    const maybeUpgradeToHdMap = () => {
+        if (hdUpgradeState !== 'idle' || !imageOverlay || !map) return;
+        const userInitiated = !isProgrammaticZoom && (Date.now() - lastUserZoomIntentAt <= 3000);
+        const hdThreshold = fitZoomLevel + 0.75;
+        if (!userInitiated || map.getZoom() < hdThreshold) return;
+        hdUpgradeState = 'loading';
+        imageOverlay.once('load', () => {
+            hdUpgradeState = 'loaded';
+            updateHudZoom();
         });
+        imageOverlay.setUrl(FULL_MAP_URL);
+    };
 
-        /* AWAIT pin loading FIRST before resolving ?pin=<id> deep-link */
-        await loadAllPinsData();
-        handleInitialDeepLinks();
+    document.addEventListener('pointerdown', (e) => {
+        if (e.target && e.target.closest && e.target.closest('.leaflet-control-zoom-in, .leaflet-control-zoom-out')) {
+            markUserZoomIntent();
+        }
+    }, true);
+    document.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('.leaflet-control-zoom-in, .leaflet-control-zoom-out')) {
+            markUserZoomIntent();
+        }
+    }, true);
+    document.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest && e.target.closest('.leaflet-control-zoom-in, .leaflet-control-zoom-out')) {
+            markUserZoomIntent();
+        }
+    }, true);
+    mapEl.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length >= 2) markUserZoomIntent();
+    }, { passive: true, capture: true });
+    mapEl.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length >= 2) markUserZoomIntent();
+    }, { passive: true, capture: true });
+    mapEl.addEventListener('wheel', (e) => {
+        if (e.target && e.target.closest && e.target.closest('.leaflet-popup, #mobilePinSheet, #mapSidebar')) return;
+        markUserZoomIntent();
+    }, { passive: true, capture: true });
+    mapEl.addEventListener('dblclick', (e) => {
+        if (e.target && e.target.closest && e.target.closest('.leaflet-control, .leaflet-popup, #mobilePinSheet, #mapSidebar')) return;
+        markUserZoomIntent();
+    }, true);
+    mapEl.addEventListener('keydown', (e) => {
+        if (e.key === '+' || e.key === '=' || e.key === '-') markUserZoomIntent();
+    }, true);
+
+    map.on('zoomend', () => {
+        updateHudZoom();
+        maybeUpgradeToHdMap();
+    });
+    map.on('moveend', () => {
+        if (isProgrammaticZoom) {
+            isProgrammaticZoom = false;
+            clearTimeout(programmaticZoomTimer);
+        }
+    });
+    updateHudZoom();
+
+    if (typeof ResizeObserver === 'function') {
+        const stageEl = document.getElementById('leafletMap');
+        if (stageEl) {
+            const ro = new ResizeObserver(() => {
+                if (map) map.invalidateSize(false);
+            });
+            ro.observe(stageEl);
+        }
     }
 
-    mapImg.onload = function() {
-        naturalWidth = this.naturalWidth || 3840;
-        naturalHeight = this.naturalHeight || 5120;
-        setupMapBounds();
-    };
-    mapImg.onerror = function() {
-        naturalWidth = 3840;
-        naturalHeight = 5120;
-        setupMapBounds();
-    };
-    mapImg.src = '/assets/maps/leonida-map.jpg';
-    if (mapImg.complete && mapImg.naturalWidth > 0) {
-        naturalWidth = mapImg.naturalWidth;
-        naturalHeight = mapImg.naturalHeight;
-        setupMapBounds();
-    }
-    setTimeout(setupMapBounds, 1800);
+    Object.keys(CATEGORIES).forEach(cat => {
+        markerLayersByCategory[cat] = L.layerGroup().addTo(map);
+    });
+
+    /* AWAIT pin loading FIRST before resolving ?pin=<id> deep-link */
+    await loadAllPinsData();
+    handleInitialDeepLinks();
 
     map.on('click', function(e) {
         const yPct = +(e.latlng.lat / naturalHeight).toFixed(4);
@@ -1725,6 +1893,7 @@ function resetFullMap() {
     if (!map || !mapBounds) return;
     setActiveMapToolbarBtn(null);
     recomputeZoomBounds(false);
+    beginProgrammaticZoom();
     map.flyToBounds(mapBounds, { padding: [24, 24], duration: 0.75 });
     showToast('🌎 Full Leonida Map View Restored');
 }
@@ -1745,24 +1914,6 @@ async function loadAllPinsData() {
         }
     } catch(err) { console.warn('Could not load /data/map-pins.json:', err); }
 
-    // Approved community map pins (separate feed; never modify map-pins.json or 188-pin verified totals)
-    try {
-        const cdRes = await fetch('/api/community-discoveries/map-pins');
-        if (cdRes.ok) {
-            const cdData = await cdRes.json();
-            if (cdData && cdData.ok && Array.isArray(cdData.pins)) {
-                cdData.pins.forEach(p => {
-                    if (!p || !p.id || seen.has(p.id)) return;
-                    seen.add(p.id);
-                    allPins.push(Object.assign({}, p, {
-                        is_community: true,
-                        counts_toward_completion: false
-                    }));
-                });
-            }
-        }
-    } catch(err) { /* non-blocking: community feed unavailable */ }
-
     if (customUserPins && customUserPins.length) {
         customUserPins.forEach(p => {
             if (!seen.has(p.id)) { seen.add(p.id); allPins.push(p); }
@@ -1773,7 +1924,37 @@ async function loadAllPinsData() {
     renderCategoryRows();
     renderCommunityDiscoveriesPanel();
     updateChecklistStats();
-    renderFilteredList();
+
+    // Defer off-screen mobile sidebar pin list & optional community feed fetch so initial markers + deep-link render without TBT stall
+    const scheduleIdleWork = (fn) => {
+        if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(fn, { timeout: 1200 });
+        else setTimeout(fn, 0);
+    };
+    scheduleIdleWork(() => { renderFilteredList(); });
+
+    // Approved community map pins (separate feed; never modify map-pins.json or 188-pin verified totals)
+    fetch('/api/community-discoveries/map-pins')
+        .then(cdRes => cdRes.ok ? cdRes.json() : null)
+        .then(cdData => {
+            if (!cdData || !cdData.ok || !Array.isArray(cdData.pins) || !cdData.pins.length) return;
+            let added = 0;
+            cdData.pins.forEach(p => {
+                if (!p || !p.id || seen.has(p.id)) return;
+                seen.add(p.id);
+                allPins.push(Object.assign({}, p, {
+                    is_community: true,
+                    counts_toward_completion: false
+                }));
+                added++;
+            });
+            if (added > 0) {
+                renderAllMarkers();
+                renderCategoryRows();
+                renderCommunityDiscoveriesPanel();
+                renderFilteredList();
+            }
+        })
+        .catch(() => { /* non-blocking: community feed unavailable */ });
 }
 
 function escapeMapHtml(s) {
@@ -1828,6 +2009,10 @@ function createPopupContent(pin) {
                     ${isFound ? '↺ Unfound' : '✓ Found'}
                 </button>`;
 
+    const returnBtnHtml = returnWalkthroughPath
+        ? `<a href="${escapeMapHtml(returnWalkthroughPath)}" class="btn-popup-link" style="background:rgba(0,255,136,0.15); border:1px solid rgba(0,255,136,0.45); color:#86efac;">&larr; Return to Guide</a>`
+        : '';
+
     return `
         ${imgHtml}
         <div class="popup-card">
@@ -1855,6 +2040,7 @@ function createPopupContent(pin) {
                     💬 Discord
                 </button>
                 ${blueprintBtn}
+                ${returnBtnHtml}
             </div>
         </div>
     `;
@@ -2103,6 +2289,10 @@ function flyToPin(pinId, openPopup = true, highlightPulse = false) {
 
     const cat = pin.category || 'vault';
     let layersChanged = false;
+    if (communityOnlyMode && !pin.is_community) {
+        communityOnlyMode = false;
+        layersChanged = true;
+    }
     if (!categoryVisibility[cat]) {
         categoryVisibility[cat] = true;
         layersChanged = true;
@@ -2135,6 +2325,7 @@ function flyToPin(pinId, openPopup = true, highlightPulse = false) {
     const [y, x] = getPinLatLng(pin);
     const targetZoom = Math.max(fitZoomLevel + 2.25, 0.75);
 
+    beginProgrammaticZoom();
     map.flyTo([y, x], targetZoom, { duration: 0.7 });
 
     if (openPopup) {
@@ -2152,7 +2343,11 @@ function flyToPin(pinId, openPopup = true, highlightPulse = false) {
     if (!String(pin.id).startsWith('user-') && window.history && typeof window.history.replaceState === 'function') {
         try {
             const cleanPath = window.location.pathname === '/map.html' ? '/map.html' : '/map';
-            window.history.replaceState(null, '', `${cleanPath}?pin=${encodeURIComponent(pin.id)}`);
+            const curParams = new URLSearchParams(window.location.search);
+            const curPin = curParams.get('pin');
+            if (!(curPin && curPin.toLowerCase() === String(pin.id).toLowerCase())) {
+                window.history.replaceState(null, '', `${cleanPath}#pin=${encodeURIComponent(pin.id)}`);
+            }
         } catch (e) {}
     }
     return true;
@@ -2164,6 +2359,7 @@ function jumpToRegion(regionName) {
     setActiveMapToolbarBtn(regionName);
     const y = conf.yPct * naturalHeight;
     const x = conf.xPct * naturalWidth;
+    beginProgrammaticZoom();
     map.flyTo([y, x], conf.zoom, { duration: 0.75 });
     showToast(`📍 Jumped to ${regionName}`);
 }
@@ -2179,32 +2375,142 @@ function flyToNextUnfound() {
     showToast(`🎯 Flying to: ${target.title}`);
 }
 
-function handleInitialDeepLinks() {
-    const params = new URLSearchParams(window.location.search);
-    const pinParam = params.get('pin') || params.get('id') || params.get('marker');
-    const regionParam = params.get('region');
+function sanitizeFromPath(raw) {
+    if (!raw || typeof raw !== 'string') return '';
+    const trimmed = raw.trim();
+    if (!trimmed || trimmed.length > 160) return '';
+    if (/[\r\n\t\s"'<>\\]/.test(trimmed) || trimmed.startsWith('//') || /^[a-z]+:/i.test(trimmed)) return '';
+    if (!/^\/[a-z0-9/_-]*(#[a-z0-9_-]+)?$/i.test(trimmed)) return '';
+    if (trimmed === '/map' || trimmed === '/map.html' || trimmed.startsWith('/map?') || trimmed.startsWith('/map#')) return '';
+    return trimmed;
+}
 
-    if (pinParam) {
-        const ok = flyToPin(pinParam, true, true);
-        if (ok) {
-            const p = findPinByIdOrAlias(pinParam);
-            if (p) showToast(`📍 Locked Pin: ${p.title}`);
+function getMergedMapParams() {
+    const merged = new URLSearchParams(window.location.search);
+    const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+    if (rawHash) {
+        if (rawHash.includes('=')) {
+            const hp = new URLSearchParams(rawHash);
+            hp.forEach((v, k) => {
+                if (!merged.has(k)) merged.set(k, v);
+            });
+        } else if (!merged.has('pin') && /^[a-z0-9 _-]+$/i.test(rawHash) && findPinByIdOrAlias(rawHash)) {
+            merged.set('pin', rawHash);
         }
-    } else if (regionParam) {
-        const match = Object.keys(REGION_CENTERS).find(r => r.toLowerCase().replace(/[^a-z]/g, '') === regionParam.toLowerCase().replace(/[^a-z]/g, ''));
-        if (match) jumpToRegion(match);
+    }
+    return merged;
+}
+
+function resolveReturnWalkthroughPath(params) {
+    const fromParam = sanitizeFromPath(params.get('from'));
+    if (fromParam) {
+        try { sessionStorage.setItem('gta6_map_return_path', fromParam); } catch (e) {}
+        return fromParam;
+    }
+    if (document.referrer) {
+        try {
+            const ref = new URL(document.referrer);
+            if (ref.origin !== window.location.origin) {
+                try { sessionStorage.removeItem('gta6_map_return_path'); } catch (e) {}
+                return '';
+            }
+            const refClean = sanitizeFromPath(ref.pathname + (ref.hash || ''));
+            if (refClean) {
+                try { sessionStorage.setItem('gta6_map_return_path', refClean); } catch (e) {}
+                return refClean;
+            }
+        } catch (e) {
+            return '';
+        }
+    }
+    try {
+        const stored = sanitizeFromPath(sessionStorage.getItem('gta6_map_return_path') || '');
+        if (stored) return stored;
+    } catch (e) {}
+    return '';
+}
+
+function updateReturnGuideUi(path) {
+    const btn = document.getElementById('mapReturnGuideBtn');
+    if (!btn) return;
+    if (path) {
+        btn.href = path;
+        btn.style.display = 'inline-flex';
+        btn.title = 'Return to ' + path;
+    } else {
+        btn.style.display = 'none';
     }
 }
+
+function handleInitialDeepLinks(isHashChange = false) {
+    const params = getMergedMapParams();
+    returnWalkthroughPath = resolveReturnWalkthroughPath(params);
+    updateReturnGuideUi(returnWalkthroughPath);
+
+    const rawPin = params.get('pin') || params.get('id') || params.get('marker');
+    const rawQuery = params.get('q') || params.get('search');
+    const rawRegion = params.get('region');
+
+    if (isHashChange && !rawQuery && currentSearchQuery) {
+        const input = document.getElementById('mapSearchInput');
+        if (input) input.value = '';
+        handleSearch('');
+    }
+
+    if (rawPin) {
+        const cleanPin = String(rawPin).trim();
+        if (!cleanPin || cleanPin.length > 80 || !/^[a-z0-9 _-]+$/i.test(cleanPin)) {
+            showToast('⚠️ Invalid map pin parameter — showing full Leonida Map');
+            return;
+        }
+        const ok = flyToPin(cleanPin, true, true);
+        if (ok) {
+            const p = findPinByIdOrAlias(cleanPin);
+            if (p) showToast(`📍 Locked Pin: ${p.title}`);
+        }
+    } else if (rawQuery) {
+        const cleanQ = String(rawQuery).replace(/[\x00-\x1f\x7f<>]/g, '').trim().slice(0, 80);
+        if (cleanQ) {
+            const input = document.getElementById('mapSearchInput');
+            if (input) input.value = cleanQ;
+            handleSearch(cleanQ);
+            const matches = getSearchMatches(cleanQ);
+            if (matches.length === 1) {
+                flyToPin(matches[0].id, true, true);
+                showToast(`📍 Locked Pin: ${matches[0].title}`);
+            } else if (matches.length > 1) {
+                showToast(`🔍 Filtered ${matches.length} map pins for "${cleanQ}"`);
+                if (window.innerWidth <= 900) {
+                    const sidebar = document.getElementById('mapSidebar');
+                    if (sidebar) sidebar.classList.add('open');
+                }
+            } else {
+                showToast(`🔍 No matching pins for "${cleanQ}" — showing full Leonida Map`);
+            }
+        }
+    } else if (rawRegion) {
+        const cleanReg = String(rawRegion).trim().slice(0, 40);
+        const match = Object.keys(REGION_CENTERS).find(r => r.toLowerCase().replace(/[^a-z]/g, '') === cleanReg.toLowerCase().replace(/[^a-z]/g, ''));
+        if (match) jumpToRegion(match);
+        else showToast('⚠️ Region not recognized — showing full Leonida Map');
+    } else if (isHashChange) {
+        closeMobilePinSheet();
+        if (map && map.closePopup) map.closePopup();
+    }
+}
+
+window.addEventListener('hashchange', () => {
+    if (map && allPins.length) handleInitialDeepLinks(true);
+});
 
 function getShareablePinUrl(pinId) {
     const origin = (window.location && window.location.origin && /^https?:/i.test(window.location.origin))
         ? window.location.origin
         : 'https://www.gta6heistguide.com';
-    // Cloudflare Pages serves clean /map?pin=<id> directly with HTTP 200 OK (and 308s /map.html?pin=<id> -> /map?pin=<id>)
     const basePath = (window.location && window.location.pathname === '/map.html' && window.location.hostname === 'localhost')
         ? '/map.html'
         : '/map';
-    return `${origin}${basePath}?pin=${encodeURIComponent(pinId)}`;
+    return `${origin}${basePath}#pin=${encodeURIComponent(pinId)}`;
 }
 
 function copyPinDeepLink(pinId) {
@@ -2391,6 +2697,9 @@ function focusCommunityDiscoveriesPanel() {
 function renderCategoryRows() {
     const container = document.getElementById('categoryRowsContainer');
     if (!container) return;
+    const prevFocusId = (document.activeElement && container.contains(document.activeElement))
+        ? document.activeElement.id
+        : '';
     let html = '';
     Object.keys(CATEGORIES).forEach(catKey => {
         const cat = CATEGORIES[catKey];
@@ -2399,19 +2708,25 @@ function renderCategoryRows() {
         const foundInCat = allPins.filter(p => p.category === catKey && foundPinIds.has(p.id)).length;
         html += `
             <div class="cat-filter-row" onclick="handleCategoryRowClick('${catKey}')">
-                <div class="cat-left-side">
-                    <input type="checkbox" id="cat-chk-${catKey}" ${isChecked ? 'checked' : ''} onclick="event.stopPropagation(); setCategoryVisible('${catKey}', this.checked)">
-                    <span style="font-size:1rem;">${cat.icon}</span>
+                <label class="cat-left-side" for="cat-chk-${catKey}" onclick="event.stopPropagation()">
+                    <input type="checkbox" id="cat-chk-${catKey}" ${isChecked ? 'checked' : ''} onchange="setCategoryVisible('${catKey}', this.checked)">
+                    <span class="cat-icon-glyph" aria-hidden="true" style="font-size:1rem;">${cat.icon}</span>
                     <span style="color:${isChecked ? '#fff' : '#94a3b8'};">${cat.name}</span>
-                </div>
+                </label>
                 <div class="cat-right-side">
                     <span class="cat-count-badge" style="border:1px solid ${cat.color}44;">${totalInCat - foundInCat}/${totalInCat}</span>
-                    <button type="button" class="btn-cat-only" onclick="event.stopPropagation(); isolateCategory('${catKey}')">Only</button>
+                    <button type="button" id="cat-only-${catKey}" class="btn-cat-only" aria-label="Show only ${escapeMapHtml(cat.name)}" onclick="event.stopPropagation(); isolateCategory('${catKey}')">Only</button>
                 </div>
             </div>
         `;
     });
     container.innerHTML = html;
+    if (prevFocusId) {
+        const nextFocusEl = document.getElementById(prevFocusId);
+        if (nextFocusEl && typeof nextFocusEl.focus === 'function') {
+            nextFocusEl.focus({ preventScroll: true });
+        }
+    }
 }
 
 function handleCategoryRowClick(catKey) {
@@ -2524,14 +2839,6 @@ function getSearchMatches(query) {
         else other.push(pin);
     });
     return exactTitle.concat(other);
-}
-
-function escapeMapHtml(str) {
-    return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
 }
 
 function selectSearchResult(pinId, fromEnterSubmit) {
@@ -2795,7 +3102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initEngine();
 });
 </script>
-<script src="/assets/js/share-tools.js"></script>
+<script src="/assets/js/share-tools.js" defer></script>
 <script>
 function refreshMapFromStore() {
     loadFoundPinsFromStore();

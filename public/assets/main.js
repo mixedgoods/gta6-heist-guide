@@ -122,7 +122,6 @@ const GTA6 = {
       siteName: 'GTA6HeistGuide.com',
       domain: 'https://www.gta6heistguide.com',
       ownerContactEmail: 'inquiries@gta6heistguide.com',
-      amazonTag: 'gta6heistguid-20',
       exitLagUrl: 'https://www.exitlag.com/refer/10386953',
       g2aUrl: 'https://www.g2a.com/n/reflink-4094b9aab5',
       
@@ -142,22 +141,9 @@ const GTA6 = {
       return Object.assign({}, this.defaults, ext);
     },
 
-    buildAmazonUrl(rawUrl) {
-      const cfg = this.get();
-      try {
-        const u = new URL(rawUrl);
-        if (/(^|\.)amazon\./i.test(u.hostname)) {
-          u.searchParams.set('tag', cfg.amazonTag || this.defaults.amazonTag);
-          return u.toString();
-        }
-      } catch (e) {}
-      return rawUrl;
-    },
-
     detectPartnerFromHref(href) {
       if (!href) return null;
       const low = String(href).toLowerCase();
-      if (low.includes('amazon.com') || low.includes('amzn.to')) return 'amazon';
       if (low.includes('g2a.com')) return 'g2a';
       if (low.includes('exitlag.com')) return 'exitlag';
       if (low.includes('gumroad.com')) return 'gumroad';
@@ -179,11 +165,7 @@ const GTA6 = {
         const rawHref = a.getAttribute('href') || '';
         if (!rawHref) return;
         const low = rawHref.toLowerCase();
-        if (low.includes('amazon.com') || low.includes('amzn.to')) {
-          a.href = this.buildAmazonUrl(rawHref);
-          if (!a.getAttribute('data-aff-partner')) a.setAttribute('data-aff-partner', 'amazon');
-          this.ensureSponsoredRel(a);
-        } else if (low.includes('exitlag.com')) {
+        if (low.includes('exitlag.com')) {
           a.href = cfg.exitLagUrl;
           if (!a.getAttribute('data-aff-partner')) a.setAttribute('data-aff-partner', 'exitlag');
           this.ensureSponsoredRel(a);
@@ -215,17 +197,6 @@ const GTA6 = {
         el.textContent = cfg.ownerContactEmail;
       });
 
-      document.querySelectorAll('.footer-disclaimer, .disclaimer-box').forEach((box) => {
-        box.querySelectorAll('code').forEach((codeEl) => {
-          if (codeEl.textContent.trim() === this.defaults.amazonTag || codeEl.hasAttribute('data-config-amazon-tag')) {
-            codeEl.textContent = cfg.amazonTag;
-          }
-        });
-      });
-
-      document.querySelectorAll('[data-config-amazon-tag]').forEach((el) => {
-        el.textContent = cfg.amazonTag;
-      });
     },
 
     initOptionalScripts() {
@@ -291,6 +262,7 @@ const GTA6 = {
         (this.SiteConfig ? this.SiteConfig.detectPartnerFromHref(href) : null)
       );
       if (!partner) return;
+      if (String(partner).toLowerCase() === 'amazon') return;
       const placement = anchor.getAttribute('data-aff-placement') || 'sitewide';
       const targetUrl = anchor.href || href;
       const payload = {
@@ -310,21 +282,18 @@ const GTA6 = {
       if (cfg.enableAffiliateClickTracking === false) return;
       try {
         if (typeof window.GTA6Track === 'function') {
-          const asinMatch = String(targetUrl).match(/\/dp\/([A-Z0-9]{10})/i);
           const pNorm = payload.partner;
-          const productCategory = pNorm === 'amazon'
-            ? 'amazon_hardware'
-            : pNorm === 'gumroad'
-              ? 'creator_tool'
-              : pNorm === 'exitlag'
-                ? 'network_tool'
-                : pNorm === 'g2a'
-                  ? 'gaming_store'
-                  : 'affiliate_partner';
+          const productCategory = pNorm === 'gumroad'
+            ? 'creator_tool'
+            : pNorm === 'exitlag'
+              ? 'network_tool'
+              : pNorm === 'g2a'
+                ? 'gaming_store'
+                : 'affiliate_partner';
           window.GTA6Track('affiliate_click', {
             destination_category: pNorm,
             product_category: productCategory,
-            product_id: asinMatch ? asinMatch[1].toUpperCase() : pNorm,
+            product_id: pNorm,
             placement: String(placement || 'sitewide').slice(0, 48),
             interaction_type: 'outbound_click',
           });
@@ -475,6 +444,9 @@ const GTA6 = {
   },
 
   async initIntelFeed() {
+    if (!document.querySelector('#weeklyVaultName, #weeklyVaultPayout, #weeklyVaultSummary, #weeklyVaultApproach, #weeklyVaultSpecialist, #intelWeekBadge, #weeklyVaultLink, .intel-filter-btn, #intelFeedContainer, .bonus-badge[data-vault-slug], #vaultGridBonusName, #vaultGridBonusPayout')) {
+      return;
+    }
     let data = null;
     const fetchWithTimeout = async (url, ms = 2000) => {
       if (typeof AbortController === 'undefined') return fetch(url).catch(() => null);
@@ -652,9 +624,9 @@ const GTA6 = {
       alias: 'ViceOperative_99',
       role: 'Mastermind',
       badgeClass: 'badge-mastermind',
-      platform: 'PS5 Pro & PC',
+      platform: 'PS5 / Xbox Series X|S',
       bio: 'Stealth infiltration specialist. Clean vault extraction & zero casualty runs.',
-      avatar: '/assets/avatar-mastermind.png',
+      avatar: '/assets/avatar-mastermind.webp',
       banner: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1200&q=80',
       heistsPlanned: 12,
       totalPayout: '$148,500,000',
@@ -669,7 +641,7 @@ const GTA6 = {
       JSON.parse(localStorage.getItem('gta6_user_profile') || '{}')
     );
     if (merged.avatar && merged.avatar.includes('1566492031773')) {
-      merged.avatar = '/assets/avatar-mastermind.png';
+      merged.avatar = '/assets/avatar-mastermind.webp';
       this.saveProfile(merged);
     }
     return merged;
@@ -715,7 +687,7 @@ const GTA6 = {
     bindText('statPlanned', String((profile.heistsPlanned || 12) + buildsCount));
     bindText('statPayout', profile.totalPayout || '$148.5M');
     bindText('statRep', Number(profile.syndicateRep || 1240).toLocaleString());
-    bindText('statPlatform', profile.platform || 'PS5 Pro & PC');
+    bindText('statPlatform', profile.platform || 'PS5 / Xbox Series X|S');
 
     const vipBadgeBox = document.getElementById('profileVipStatusBox');
     if (vipBadgeBox) {
@@ -885,15 +857,21 @@ const GTA6 = {
         targetEl.value = params.get('target');
       }
       const apEl = document.getElementById('approachSelect');
-      if (apEl && params.has('approach')) apEl.value = params.get('approach');
-      const plEl = document.getElementById('playerCount');
-      if (plEl && params.has('players')) plEl.value = params.get('players');
-      const gEl = document.getElementById('planGunner');
-      if (gEl && params.has('g')) gEl.value = params.get('g');
-      const hEl = document.getElementById('planHacker');
-      if (hEl && params.has('h')) hEl.value = params.get('h');
-      const dEl = document.getElementById('planDriver');
-      if (dEl && params.has('d')) dEl.value = params.get('d');
+      if (apEl && params.has('approach') && apEl.querySelector(`option[value="${params.get('approach')}"]`)) {
+        apEl.value = params.get('approach');
+      }
+      const fenceEl = document.getElementById('fenceSelect');
+      if (fenceEl && params.has('fence') && fenceEl.querySelector(`option[value="${params.get('fence')}"]`)) {
+        fenceEl.value = params.get('fence');
+      }
+      const feeEl = document.getElementById('launderFeeSlider');
+      if (feeEl && params.has('launder')) {
+        feeEl.value = params.get('launder');
+      }
+      const jamEl = document.getElementById('jammerToggle');
+      if (jamEl && params.has('jammer')) {
+        jamEl.checked = params.get('jammer') !== '0';
+      }
 
       if (typeof window.calculatePlanner === 'function') {
         window.calculatePlanner();
@@ -902,35 +880,35 @@ const GTA6 = {
   },
 
   getPlannerBuildUrl() {
-    const t = document.getElementById('targetSelect')?.value || 'leonida-reserve';
+    const t = document.getElementById('targetSelect')?.value || 'cartel-heist';
     const a = document.getElementById('approachSelect')?.value || 'stealth';
-    const p = document.getElementById('playerCount')?.value || '4';
-    const g = document.getElementById('planGunner')?.value || '15';
-    const h = document.getElementById('planHacker')?.value || '10';
-    const d = document.getElementById('planDriver')?.value || '8';
-    return `/heist-planner?target=${encodeURIComponent(t)}&approach=${encodeURIComponent(a)}&players=${encodeURIComponent(p)}&g=${g}&h=${h}&d=${d}`;
+    const f = document.getElementById('fenceSelect')?.value || 'yasmani';
+    const l = document.getElementById('launderFeeSlider')?.value || '5';
+    const j = document.getElementById('jammerToggle')?.checked ? '1' : '0';
+    const isCalc = window.location.pathname.includes('payout-calculator');
+    const base = isCalc ? '/heist-payout-calculator' : '/heist-planner';
+    return `${base}?target=${encodeURIComponent(t)}&approach=${encodeURIComponent(a)}&fence=${encodeURIComponent(f)}&launder=${encodeURIComponent(l)}&jammer=${j}`;
   },
 
   saveCurrentBuild() {
     const sel = document.getElementById('targetSelect');
-    const targetName = sel ? sel.options[sel.selectedIndex].text.split('(')[0].trim() : 'Heist Plan';
+    const targetName = sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].text.split('(')[0].trim() : 'Story Heist Plan';
     const approach = document.getElementById('approachSelect')?.value || 'stealth';
-    const players = document.getElementById('playerCount')?.value || '4';
-    const perPlayer = document.getElementById('perPlayerDisplay')?.innerText || '$0';
+    const netTake = document.getElementById('perPlayerDisplay')?.innerText || document.getElementById('squadPotDisplay')?.innerText || '$0';
     const url = this.getPlannerBuildUrl();
 
     this.Bookmarks.addItem({
       id: 'build-' + Date.now(),
-      title: `${targetName} (${players}P ${approach.toUpperCase()})`,
-      summary: `Per Player Take: ${perPlayer}`,
+      title: `${targetName} (${approach.toUpperCase()})`,
+      summary: `Estimated Net Take-Home: ${netTake}`,
       url,
     });
   },
 
   copyPlannerShareLink() {
     const relUrl = this.getPlannerBuildUrl();
-    const fullUrl = `${window.location.origin}/${relUrl}`;
-    this.copyText(fullUrl, 'Shareable Squad Build Link');
+    const fullUrl = `${window.location.origin}${relUrl}`;
+    this.copyText(fullUrl, 'Shareable Story Mode Plan Link');
   },
 
   bookmarkCurrentPage() {
@@ -952,68 +930,7 @@ const GTA6 = {
   // CLOUD-SYNCED FORUM & LFG FRIEND MATCHMAKER (/api/community + FALLBACK)
   // --------------------------------------------------------------------------
   getDefaultThreads() {
-    return [
-      {
-        id: 'thread-1',
-        author: 'Syndicate Editorial Desk',
-        badge: 'badge-mastermind',
-        badgeName: 'SYNDICATE TACTICAL BRIEFING • PRE-LAUNCH META',
-        avatar: '/assets/avatar-mastermind.png',
-        time: 'Pre-Launch Briefing',
-        title: '[SYNDICATE TACTICAL BRIEFING] Leonida Reserve: Subterranean Sewer Intake & 4-Player Stealth Blueprint',
-        content: 'Pre-launch tactical analysis of the Pelican Valley northern canal intake conduit. Disabling Grid 4 within the 15-second biometric window lets a 4-player squad bypass exterior courtyard cameras and preserve the +5% Stealth Integrity bonus.',
-        votes: 142,
-        tag: 'StealthMeta',
-      },
-      {
-        id: 'thread-2',
-        author: 'Syndicate Editorial Desk',
-        badge: 'badge-hacker',
-        badgeName: 'SYNDICATE TACTICAL BRIEFING • KEYPAD DRILL',
-        avatar: '/assets/avatar-mastermind.png',
-        time: 'Pre-Launch Briefing',
-        title: '[SYNDICATE TACTICAL BRIEFING] Sinfrontera National Bank: Dual-Key Biometric Keypad & Laser Drill Pacing',
-        content: 'Editorial breakdown of high-roller vault security mechanics: keep thermal drill core temperatures below 800C while the Ghost Hacker completes the 15-second frequency node sequence to avoid triggering nerve-gas lockdown.',
-        votes: 89,
-        tag: 'VaultIntel',
-      },
-      {
-        id: 'thread-3',
-        author: 'Syndicate Editorial Desk',
-        badge: 'badge-wheelman',
-        badgeName: 'SYNDICATE TACTICAL BRIEFING • ROLE SPLIT',
-        avatar: '/assets/avatar-mastermind.png',
-        time: 'Pre-Launch Briefing',
-        title: '[SYNDICATE TACTICAL BRIEFING] Port Gellhorn Container Terminal: 4-Player Role Split & Swamp Canal Exfil',
-        content: 'Recommended Day-1 crew composition for Pier 4 freight operations: pair an overhead crane spotter with a high-clearance off-road Wheelman and split 25% evenly across all 4 human operatives to maximize Net $/Hour.',
-        votes: 64,
-        tag: 'CrewRecruit',
-      },
-      {
-        id: 'thread-4',
-        author: 'Syndicate Editorial Desk',
-        badge: 'badge-enforcer',
-        badgeName: 'SYNDICATE TACTICAL BRIEFING • ESCAPE LOGISTICS',
-        avatar: '/assets/avatar-mastermind.png',
-        time: 'Pre-Launch Briefing',
-        title: '[SYNDICATE TACTICAL BRIEFING] Starlet Superyacht Offshore: Sub-Aquatic Scuba Exfiltration vs. Helipad Heat',
-        content: 'Tactical comparison of offshore exfiltration routes: rooftop helicopter extraction triggers immediate 4-star Coast Guard radar locks, whereas diving via the coral dropoff with scuba rebreathers clears coastal heat undetected.',
-        votes: 118,
-        tag: 'EscapeRoute',
-      },
-      {
-        id: 'thread-5',
-        author: 'Syndicate Connection Advisory',
-        badge: 'badge-mastermind',
-        badgeName: 'SYNDICATE CONNECTION & LAG ADVISORY',
-        avatar: '/assets/avatar-mastermind.png',
-        time: 'Verified Connection Note',
-        title: '[SYNDICATE CONNECTION NOTE] Multi-Path Gaming Routing Overview with ExitLag',
-        content: '⚡ Syndicate Connection Note: PC gamers looking to optimize multiplayer traffic routes can explore ExitLag multi-path routing software (https://www.exitlag.com/refer/10386953). Routing performance varies by ISP, game server, and region.',
-        votes: 95,
-        tag: 'StealthMeta',
-      },
-    ];
+    return [];
   },
 
   getDefaultSquads() {
@@ -1021,61 +938,7 @@ const GTA6 = {
   },
 
   getRecommendedSquadTemplates() {
-    return [
-      {
-        id: 'tpl-vcia-takedown',
-        isTemplate: true,
-        templateTitle: '4-Player VCIA Takedown Finale Squad Template',
-        callsign: 'OPEN LAUNCH ARCHETYPE',
-        platform: 'PS5 Pro / Xbox Series X|S',
-        role: 'Mastermind + Ghost Hacker + Wheelman + Enforcer',
-        roleNeeded: '1 Roof Stealth Lead + 1 Tarmac Pilot',
-        targetHeist: 'VCIA Takedown — Airport Finale ($250,000)',
-        micRequired: 'Mic Recommended',
-        cutOffered: '25% / 25% / 25% / 25% Equal Split',
-        contactTag: 'Template Ready — Click below to post your real tag',
-        notes: 'Recommended 4-player Silent Sewer Intake setup. Prioritizes Bearer Bonds + Gold Bars while staying under the 65% sprint weight cap.',
-      },
-      {
-        id: 'tpl-sinfrontera-blitz',
-        isTemplate: true,
-        templateTitle: '2-Player Sinfrontera Bank Blitz Template',
-        callsign: 'OPEN DAY-1 ARCHETYPE',
-        platform: 'PS5 Pro / Xbox Series X|S / PC',
-        role: 'Lucia/Jason Duo Sync (Hacker + Enforcer)',
-        roleNeeded: '1 Fast Keypad Decryptor (50/50 Duo Split)',
-        targetHeist: 'Sinfrontera National Bank ($14.5M)',
-        micRequired: 'Mic Optional (Ping Sync)',
-        cutOffered: '50% / 50% Duo Split',
-        notes: 'Fastest Net $/Hour duo grind: grab ultralight Bearer Bonds & Crypto Drives (6s grab time, 0% sprint penalty) and exit via Ocean Blvd storm drains.',
-      },
-      {
-        id: 'tpl-superyacht-scuba',
-        isTemplate: true,
-        templateTitle: '3-Player Superyacht Scuba Infiltration Template',
-        callsign: 'OPEN DAY-1 ARCHETYPE',
-        platform: 'PS5 Pro / Xbox Series X|S / PC',
-        role: 'Sub-Aquatic Stealth Trio',
-        roleNeeded: '1 Rebreather Pointman + 1 Offshore Boat Pilot',
-        targetHeist: 'Starlet Superyacht Offshore ($11.8M)',
-        micRequired: 'Mic Required',
-        cutOffered: '40% / 30% / 30% Trio Split',
-        notes: 'Nighttime underwater hull breach during the 22:00–04:00 Leonida stealth window. Zero Coast Guard chopper heat.',
-      },
-      {
-        id: 'tpl-grassrivers-bonus',
-        isTemplate: true,
-        templateTitle: 'Day-1 Grassrivers 1.5X Weekly Bonus Duo Template',
-        callsign: 'OPEN DAY-1 ARCHETYPE',
-        platform: 'PS5 Pro / Xbox Series X|S / PC',
-        role: 'Swamp Bush Pilot + Radar Jammer',
-        roleNeeded: '1 Low-Altitude Pilot or Airboat Driver',
-        targetHeist: 'Grassrivers Cartel Airstrip ($9.75M 1.5X Bonus)',
-        micRequired: 'Mic Optional',
-        cutOffered: '50% / 50% Duo Split',
-        notes: 'Built for the featured 1.5X Weekly Bonus target ($9,750,000). Skim below 120ft over the Grassrivers canopy to evade border radar.',
-      },
-    ];
+    return [];
   },
 
   async initForum() {
@@ -1247,7 +1110,7 @@ const GTA6 = {
       <div class="thread-card" id="${t.id}">
         <div class="thread-top">
           <div class="thread-author">
-            <img src="${t.avatar || '/assets/character-lucia.jpg'}" alt="${t.author || 'Syndicate Agent'} avatar" width="32" height="32" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--neon-cyan); object-fit: cover;">
+            <img src="${t.avatar || '/assets/character-lucia.jpg'}" alt="${t.author || 'Syndicate Agent'} avatar" width="32" height="32" loading="lazy" decoding="async" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--neon-cyan); object-fit: cover;">
             <span>${t.author}</span>
             <span class="user-badge ${t.badge}">${t.badgeName || 'Operative'}</span>
           </div>
@@ -1474,10 +1337,10 @@ const GTA6 = {
       // Rotating scene copy every 3.5 seconds
       const sceneIdx = Math.floor(t / 3.5) % 4;
       const scenes = [
-        { k: 'STOP GUESSING CREW CUTS', v: '$250,000 MAX STORY PAYOUT', s: 'INTERACTIVE PAYOUT OPTIMIZER' },
-        { k: 'LIVE CO-OP LFG CREW FINDER', v: 'PS5 PRO • XBOX • PC', s: 'MATCH VERIFIED HEIST SQUADS' },
-        { k: 'WEEKLY AUTO-UPDATING META', v: '1.5X BONUS TARGETS', s: 'THURSDAY RESET & SAFE GUIDES' },
-        { k: '15-SLOT SAVE PLANNER FREE', v: 'GTA6HEISTGUIDE.COM', s: 'BOOKMARK & JOIN THE SYNDICATE' },
+        { k: 'STORY HEIST SAVE CHECKLISTS', v: 'PS5 • XBOX SERIES X|S', s: 'PLAN YOUR STORY MODE RUN' },
+        { k: 'HEIST CREW LOUNGE', v: 'PS5 • XBOX SERIES X|S', s: 'SHARE STORY MODE CHECKLISTS' },
+        { k: 'VERIFIED LEONIDA DISCOVERIES', v: 'EVIDENCE-TIERED GAMEPLAY FINDS', s: 'REVIEWED COMMUNITY SUBMISSIONS' },
+        { k: '15-SLOT STORY SAVE PLANNER', v: 'GTA VI STORY MODE', s: 'TRACK SAVES & VERIFIED FINDS' },
       ];
       const sc = scenes[sceneIdx];
 
@@ -5222,11 +5085,11 @@ CharacterModal: {
     },
 
     downloadCalcCard() {
-      const targetEl = document.getElementById('approachSelect') || document.getElementById('vaultTarget') || document.getElementById('fcVault');
+      const targetEl = document.getElementById('targetSelect') || document.getElementById('fcVault');
       const vaultName = (targetEl && targetEl.selectedOptions && targetEl.selectedOptions[0] ? targetEl.selectedOptions[0].text : 'The Cartel Heist: Sinfrontera Bank').replace(/ *\([^)]*\) */g, '');
-      const netPerHr = document.getElementById('netPerHourDisplay')?.innerText || '$4,280,000/hr';
-      const perPlayer = document.getElementById('perPlayerDisplay')?.innerText || '$4,687,500';
-      const squadPot = document.getElementById('squadPotDisplay')?.innerText || '$18,750,000';
+      const netPerHr = document.getElementById('netPerHourDisplay')?.innerText || '$150,000/hr';
+      const netTake = document.getElementById('perPlayerDisplay')?.innerText || document.getElementById('squadPotDisplay')?.innerText || '$114,000';
+      const afterFees = document.getElementById('squadPotDisplay')?.innerText || '$114,000';
       const gross = document.getElementById('targetPayoutDisplay')?.innerText || '$120,000';
 
       const canvas = document.createElement('canvas');
@@ -5268,22 +5131,22 @@ CharacterModal: {
 
       // Header Pill
       ctx.fillStyle = 'rgba(0, 255, 157, 0.12)';
-      ctx.fillRect(60, 55, 470, 36);
+      ctx.fillRect(60, 55, 500, 36);
       ctx.strokeStyle = 'rgba(0, 255, 157, 0.5)';
       ctx.lineWidth = 1;
-      ctx.strokeRect(60, 55, 470, 36);
+      ctx.strokeRect(60, 55, 500, 36);
       ctx.font = 'bold 14px monospace';
       ctx.fillStyle = '#00ff9d';
-      ctx.fillText('⚡ GTA 6 HEIST SYNDICATE // SQUAD NET PAYOUT DOSSIER', 75, 78);
+      ctx.fillText('⚡ GTA 6 STORY MODE // HEIST PAYOUT SUMMARY', 75, 78);
 
       // Title
-      ctx.font = '900 38px sans-serif';
+      ctx.font = '900 36px sans-serif';
       ctx.fillStyle = '#ffffff';
-      ctx.fillText(vaultName.toUpperCase(), 60, 150);
+      ctx.fillText(vaultName.toUpperCase().slice(0, 42), 60, 150);
 
       ctx.font = '18px monospace';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText(`GROSS: ${gross} // TOTAL SQUAD POT: ${squadPot}`, 60, 185);
+      ctx.fillText(`GROSS: ${gross} // NET TAKE-HOME: ${afterFees}`, 60, 185);
 
       // Net Per Hour Big Box
       ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
@@ -5294,16 +5157,16 @@ CharacterModal: {
 
       ctx.font = 'bold 20px monospace';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText('REALISTIC NET $/HOUR (PREP + FINALE)', 95, 265);
+      ctx.fillText('ESTIMATED NET $/HOUR (SETUP + RUN)', 95, 265);
 
-      ctx.font = '900 86px monospace';
+      ctx.font = '900 72px monospace';
       ctx.fillStyle = '#00f0ff';
       ctx.shadowColor = 'rgba(0, 240, 255, 0.5)';
       ctx.shadowBlur = 25;
       ctx.fillText(netPerHr, 95, 365);
       ctx.shadowBlur = 0;
 
-      // Player Share Box
+      // Net Take Box
       ctx.fillStyle = 'rgba(245, 158, 11, 0.15)';
       ctx.fillRect(640, 260, 460, 140);
       ctx.strokeStyle = '#f59e0b';
@@ -5312,11 +5175,11 @@ CharacterModal: {
 
       ctx.font = 'bold 15px monospace';
       ctx.fillStyle = '#f59e0b';
-      ctx.fillText('PER OPERATIVE TAKE-HOME', 665, 295);
+      ctx.fillText('STORY MODE NET TAKE-HOME', 665, 295);
 
       ctx.font = '900 48px monospace';
       ctx.fillStyle = '#fff';
-      ctx.fillText(perPlayer, 665, 355);
+      ctx.fillText(netTake, 665, 355);
 
       // Prominent Watermark Banner
       ctx.fillStyle = '#0a101f';
@@ -5327,24 +5190,22 @@ CharacterModal: {
 
       ctx.font = '900 28px sans-serif';
       ctx.fillStyle = '#fff';
-      ctx.fillText('BEAT MY SCORE AT', 95, 530);
+      ctx.fillText('PLAN YOUR STORY RUN AT', 95, 530);
 
       ctx.font = '900 28px monospace';
       ctx.fillStyle = '#00ff9d';
       ctx.shadowColor = 'rgba(0, 255, 157, 0.6)';
       ctx.shadowBlur = 12;
-      ctx.fillText('GTA6HEISTGUIDE.COM', 420, 530);
+      ctx.fillText('GTA6HEISTGUIDE.COM', 470, 530);
       ctx.shadowBlur = 0;
 
-      this.downloadCanvas(canvas, 'gta6-heist-payout-split.png');
+      this.downloadCanvas(canvas, 'gta6-story-heist-payout.png');
     },
 
     copyCalcChallenge() {
-      const netPerHr = document.getElementById('netPerHourDisplay')?.innerText || '$4,280,000/hr';
-      const cleanNum = netPerHr.replace(/[^0-9]/g, '');
-      const url = `${window.location.origin}/calculator.html?challenge=${cleanNum}&vault=gold-reserve`;
-      GTA6.copyText(url, 'Challenge Link');
-      GTA6.showToast(`🎯 Challenge Link Copied (${netPerHr})! Share it with your crew.`);
+      const shareUrl = `${window.location.origin}${GTA6.getPlannerBuildUrl()}`;
+      GTA6.copyText(shareUrl, 'Story Mode Heist Plan Link');
+      GTA6.showToast('🔗 Story Mode Heist Plan link copied to clipboard.');
     },
 
     initChallengeBanner() {
@@ -5501,104 +5362,8 @@ CharacterModal: {
   },
 DealRotator: {
       deals: [],
-      buildDeals() {
-        const cfg = GTA6.SiteConfig ? GTA6.SiteConfig.get() : {};
-        const bAmz = (u) => (GTA6.SiteConfig ? GTA6.SiteConfig.buildAmazonUrl(u) : u);
-        return [
-          {
-            id: "gta6-launch",
-            title: "GTA 6 Day-1 Launch Edition",
-            badgeVerified: "✓ OFFICIAL LAUNCH",
-            badgeMerchant: "AMAZON • G2A",
-            stars: "★★★★★",
-            rating: "4.9",
-            ratingCount: "18,500+ buyers",
-            desc: "Official PlayStation 5 & Xbox launch editions and digital keys with Amazon Prime fast shipping or instant key delivery.",
-            priceLabel: "Amazon Affiliate",
-            price: "Live Pricing",
-            pillDiscount: "🔥 LIVE NOW",
-            img: "assets/dualsense-edge-controller.jpg?v=20261118_clean_v1",
-            ctaPrimary: { text: "📦 Check Price on Amazon →", href: bAmz("https://www.amazon.com/s?k=GTA+6+PlayStation+5&tag=gta6heistguid-20"), partner: "amazon", cls: "btn-deal-amazon" },
-            ctaSecondary: { text: "⚡ Browse G2A Marketplace →", href: cfg.g2aUrl || "https://www.g2a.com/n/reflink-4094b9aab5", partner: "g2a", cls: "btn-deal-g2a" }
-          },
-          {
-            id: "dualsense-edge",
-            title: "DualSense Edge Pro",
-            badgeVerified: "✓ SONY OFFICIAL",
-            badgeMerchant: "PRIME ELIGIBLE",
-            stars: "★★★★★",
-            rating: "4.8",
-            ratingCount: "6,200+ ratings",
-            desc: "Remappable rear paddles, interchangeable analog stick caps, and trigger stops engineered for lightning-fast heist shootouts.",
-            priceLabel: "Amazon Affiliate",
-            price: "Live Pricing",
-            pillDiscount: "PRO GEAR",
-            img: "assets/dualsense-edge-controller.jpg?v=20261118_clean_v1",
-            ctaPrimary: { text: "🎮 Check Price on Amazon →", href: bAmz("https://www.amazon.com/dp/B0BS5V7T65?tag=gta6heistguid-20"), partner: "amazon", cls: "btn-deal-amazon" }
-          },
-          {
-            id: "samsung-990",
-            title: "Samsung 990 PRO 2TB",
-            badgeVerified: "✓ PS5 READY",
-            badgeMerchant: "7,450 MB/s",
-            stars: "★★★★★",
-            rating: "4.9",
-            ratingCount: "21,000+ ratings",
-            desc: "Gen4 M.2 NVMe with integrated heatsink. Eliminates open-world texture pop-in during high-speed Vice City chases.",
-            priceLabel: "Amazon Affiliate",
-            price: "Live Pricing",
-            pillDiscount: "PS5 READY",
-            img: "assets/samsung-990-pro.jpg?v=20261118_clean_v1",
-            ctaPrimary: { text: "⚡ Check Price on Amazon →", href: bAmz("https://www.amazon.com/s?k=Samsung+990+PRO+2TB+PCIe+4.0+M.2&tag=gta6heistguid-20"), partner: "amazon", cls: "btn-deal-amazon" }
-          },
-          {
-            id: "wd-black-sn850p",
-            title: "WD_BLACK 2TB SN850P NVMe SSD",
-            badgeVerified: "✓ OFFICIAL PS5 LICENSED",
-            badgeMerchant: "WESTERN DIGITAL",
-            stars: "★★★★★",
-            rating: "4.8",
-            ratingCount: "14,500+ ratings",
-            desc: "Officially licensed PlayStation 5 M.2 expansion drive with pre-installed custom heatsink. Ready for GTA 6 install.",
-            priceLabel: "Amazon Affiliate",
-            price: "Live Pricing",
-            pillDiscount: "PS5 LICENSED",
-            img: "assets/samsung-990-pro.jpg?v=20261118_clean_v1",
-            ctaPrimary: { text: "⚡ Check Price on Amazon →", href: bAmz("https://www.amazon.com/dp/B0C47ZX1WB?tag=gta6heistguid-20"), partner: "amazon", cls: "btn-deal-amazon" }
-          },
-          {
-            id: "steelseries-nova",
-            title: "Arctis Nova Pro Wireless",
-            badgeVerified: "✓ 360° SPATIAL",
-            badgeMerchant: "HEIST COMMS",
-            stars: "★★★★★",
-            rating: "4.8",
-            ratingCount: "9,800+ ratings",
-            desc: "Active noise cancellation and hot-swappable dual battery system. Pinpoint sirens and guard footsteps in 3D audio.",
-            priceLabel: "Amazon Affiliate",
-            price: "Live Pricing",
-            pillDiscount: "ELITE AUDIO",
-            img: "assets/dualsense-edge-controller.jpg?v=20261118_clean_v1",
-            ctaPrimary: { text: "🎧 Check Price on Amazon →", href: bAmz("https://www.amazon.com/s?k=SteelSeries+Arctis+Nova+Pro+Wireless&tag=gta6heistguid-20"), partner: "amazon", cls: "btn-deal-amazon" }
-          },
-          {
-            id: "g2a-gamepass",
-            title: "G2A PSN & Xbox Gift Cards",
-            badgeVerified: "✓ DIGITAL MARKETPLACE",
-            badgeMerchant: "GLOBAL KEYS",
-            stars: "★★★★★",
-            rating: "4.7",
-            ratingCount: "82,000+ reviews",
-            desc: "Browse digital gift cards, console subscriptions, and game keys across verified marketplace sellers.",
-            priceLabel: "G2A Marketplace",
-            price: "Live Listings",
-            pillDiscount: "DIGITAL KEYS",
-            img: "assets/gear/dualsense-edge-cutout.webp",
-            ctaPrimary: { text: "⚡ Browse G2A Marketplace →", href: cfg.g2aUrl || "https://www.g2a.com/n/reflink-4094b9aab5", partner: "g2a", cls: "btn-deal-g2a" }
-          }
-        ];
-      },
-      currentIndex: 0,
+      buildDeals() { return []; },
+            currentIndex: 0,
       timer: null,
       init() {
         const container = document.getElementById('dealSpotlightGrid');
@@ -6276,23 +6041,27 @@ DealRotator: {
         }
       },
       init() {
-        this.poll();
+        const hasSyncTargets = Boolean(document.querySelector(
+          '.live-sync-badge, #liveSyncTimestamp, #syncCharsCount, #syncWeaponsCount, #syncVehiclesCount, #syncMasksCount, #syncPropsCount, .sync-chars-total, .sync-weapons-total, .sync-vehicles-total, .sync-props-total, #vehGrid, #gearGrid, #characterGrid, #propertiesCatalogGrid, #youtubeWireGrid'
+        ));
+        if (!hasSyncTargets) return;
+        const schedulePoll = () => {
+          if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(() => this.poll(), { timeout: 2000 });
+          } else {
+            setTimeout(() => this.poll(), 800);
+          }
+        };
+        if (document.readyState === 'complete') schedulePoll();
+        else window.addEventListener('load', schedulePoll, { once: true });
         setInterval(() => this.poll(), 10 * 60 * 1000);
       }
     },
 
     OwnerDrawer: {
       isOpen: false,
-      getSavedKey() {
-        try { return sessionStorage.getItem('gta6_owner_key') || ''; } catch (e) { return ''; }
-      },
-      saveKey(key) {
-        try {
-          if (key) sessionStorage.setItem('gta6_owner_key', key);
-        } catch (e) {}
-      },
       getLocalClickCounts() {
-        const counts = { amazon: 0, g2a: 0, exitlag: 0, gumroad: 0, getapexlocal: 0 };
+        const counts = { g2a: 0, exitlag: 0, gumroad: 0, getapexlocal: 0 };
         try {
           const arr = JSON.parse(localStorage.getItem('gta6_aff_clicks') || '[]');
           arr.forEach((item) => {
@@ -6305,7 +6074,6 @@ DealRotator: {
       ensureDom() {
         if (document.getElementById('ownerCommandDrawer')) return;
         const wrap = document.createElement('div');
-        const saved = this.getSavedKey();
         wrap.innerHTML = `
           <aside class="bookmarks-drawer" id="ownerCommandDrawer" aria-label="Protected Owner Command Drawer" style="border-left-color:var(--neon-yellow);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border-card); padding-bottom:0.75rem;">
@@ -6315,14 +6083,11 @@ DealRotator: {
               </div>
               <button type="button" class="modal-close-btn" style="position:static;" onclick="GTA6.OwnerDrawer.closeDrawer()" aria-label="Close Owner Drawer">${GTA6.Icons.close(15)}</button>
             </div>
-            <div class="form-group" style="margin-bottom:0.85rem;">
-              <label for="ownerDrawerKeyInput" style="font-size:0.78rem;">Owner Admin Key (Cloudflare D1 Protected)</label>
-              <div style="display:flex; gap:0.45rem;">
-                <input type="password" id="ownerDrawerKeyInput" class="form-input" placeholder="Enter admin key..." value="${saved.replace(/"/g, '&quot;')}" style="flex:1; padding:0.45rem 0.65rem; font-size:0.82rem;">
-                <button type="button" class="btn btn-secondary" onclick="GTA6.OwnerDrawer.refreshAll()" style="padding:0.45rem 0.8rem; font-size:0.78rem; white-space:nowrap;">🔄 Load</button>
-              </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.85rem;">
+              <span style="font-size:0.76rem; color:var(--neon-cyan);">🔒 Cloudflare Access Protected</span>
+              <button type="button" class="btn btn-secondary" onclick="GTA6.OwnerDrawer.refreshAll()" style="padding:0.4rem 0.75rem; font-size:0.76rem; white-space:nowrap;">🔄 Refresh All</button>
             </div>
-            <div id="ownerDrawerStatus" style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.85rem;">Enter admin key &amp; click Load to sync live Cloudflare D1 proof.</div>
+            <div id="ownerDrawerStatus" style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.85rem;">Syncing live Cloudflare D1 proof via Cloudflare Access...</div>
 
             <div class="bookmark-item" style="border-color:rgba(0,240,255,0.35);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem;">
@@ -6350,19 +6115,14 @@ DealRotator: {
         `;
         document.body.appendChild(wrap);
       },
-      openDrawer(presetKey) {
+      openDrawer() {
         this.ensureDom();
-        if (presetKey) {
-          const inp = document.getElementById('ownerDrawerKeyInput');
-          if (inp) inp.value = presetKey;
-          this.saveKey(presetKey);
-        }
         const drawer = document.getElementById('ownerCommandDrawer');
         if (drawer) {
           drawer.classList.add('open');
           this.isOpen = true;
           this.renderLocalFallback();
-          if (this.activeKey()) this.refreshAll();
+          this.refreshAll();
         }
       },
       closeDrawer() {
@@ -6374,18 +6134,11 @@ DealRotator: {
         if (this.isOpen) this.closeDrawer();
         else this.openDrawer();
       },
-      activeKey() {
-        const inp = document.getElementById('ownerDrawerKeyInput');
-        const val = (inp ? inp.value : this.getSavedKey()).trim();
-        if (val) this.saveKey(val);
-        return val;
-      },
       renderLocalFallback() {
         const grid = document.getElementById('ownerPartnerClickGrid');
         if (!grid) return;
         const local = this.getLocalClickCounts();
         const labels = [
-          ['amazon', 'Amazon'],
           ['g2a', 'G2A'],
           ['exitlag', 'ExitLag'],
           ['gumroad', 'Gumroad'],
@@ -6399,18 +6152,13 @@ DealRotator: {
         `).join('');
       },
       async refreshClicks() {
-        const key = this.activeKey();
         const statusEl = document.getElementById('ownerDrawerStatus');
-        if (!key) {
-          if (statusEl) statusEl.innerHTML = '<span style="color:var(--neon-yellow);">Enter your Owner Key above to load Cloudflare D1 click counts.</span>';
-          this.renderLocalFallback();
-          return;
-        }
         try {
-          const res = await fetch('/api/clicks?key=' + encodeURIComponent(key));
-          const data = await res.json();
+          const res = await fetch('/api/cd-admin/affiliate-report', { credentials: 'same-origin' });
+          const data = await res.json().catch(() => ({}));
           if (!res.ok || !data.ok) {
-            if (statusEl) statusEl.innerHTML = `<span style="color:var(--neon-pink);">Auth error: ${data.error || res.status}</span>`;
+            if (statusEl) statusEl.innerHTML = `<span style="color:var(--neon-pink);">Cloudflare Access required (${res.status}): ${data.error || 'Unauthorized.'}</span>`;
+            this.renderLocalFallback();
             return;
           }
           const byP = data.byPartner || {};
@@ -6418,7 +6166,6 @@ DealRotator: {
           const totalEl = document.getElementById('ownerD1TotalClicks');
           if (totalEl) totalEl.textContent = `${Number(data.totalClicks || 0).toLocaleString()} D1 clicks`;
           const labels = [
-            ['amazon', 'Amazon'],
             ['g2a', 'G2A'],
             ['exitlag', 'ExitLag'],
             ['gumroad', 'Gumroad'],
@@ -6448,11 +6195,9 @@ DealRotator: {
         }
       },
       async refreshSubscribers() {
-        const key = this.activeKey();
-        if (!key) return;
         try {
-          const res = await fetch('/api/subscribe?list=1&key=' + encodeURIComponent(key));
-          const data = await res.json();
+          const res = await fetch('/api/cd-admin/subscribers', { credentials: 'same-origin' });
+          const data = await res.json().catch(() => ({}));
           const el = document.getElementById('ownerD1SubCount');
           if (el && res.ok && data.ok) {
             el.textContent = `${Number(data.rawCount || 0).toLocaleString()} subscribers`;
@@ -6463,12 +6208,7 @@ DealRotator: {
         await Promise.all([this.refreshClicks(), this.refreshSubscribers()]);
       },
       exportSubscribersCsv() {
-        const key = this.activeKey();
-        if (!key) {
-          GTA6.showToast('⚠️ Enter your Owner Admin Key first.');
-          return;
-        }
-        window.location.href = '/api/subscribe?export=csv&key=' + encodeURIComponent(key);
+        window.location.href = '/api/cd-admin/subscribers?export=csv';
       },
       init() {
         document.addEventListener('keydown', (e) => {
@@ -6490,31 +6230,56 @@ DealRotator: {
   window.GTA6 = GTA6;
 
   document.addEventListener('DOMContentLoaded', () => {
+    // Record same-origin guide path before navigating to /map so clean hash links keep return navigation without ?from=
+    document.addEventListener('click', (ev) => {
+      try {
+        const anchor = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (!anchor) return;
+        const href = anchor.getAttribute('href');
+        if (!href || href.startsWith('#') || /^(?:mailto|tel|javascript):/i.test(href)) return;
+        const dest = new URL(anchor.href, window.location.origin);
+        if (dest.origin !== window.location.origin) return;
+        if (dest.pathname !== '/map' && dest.pathname !== '/map.html') return;
+        const curPath = window.location.pathname || '/';
+        if (curPath === '/map' || curPath === '/map.html') return;
+        if (/^\/[a-z0-9/_-]*$/i.test(curPath)) {
+          sessionStorage.setItem('gta6_map_return_path', curPath);
+        }
+      } catch (e) {}
+    }, true);
+
     GTA6.SiteConfig.init();
     GTA6.initMobileNav();
-    GTA6.ExitIntent.init();
-    GTA6.initCountdown();
     GTA6.initFAQ();
     GTA6.initChecklists();
     GTA6.Bookmarks.init();
-    GTA6.Auth.init();
-    GTA6.initIntelFeed();
-    GTA6.initForum();
-    GTA6.injectCommunityPulse();
-    if (document.getElementById('profileEditForm')) GTA6.initProfilePage();
-    
-    GTA6.PromoVideo.init();
-    GTA6.CompanionHUD.init();
-    GTA6.MasteryAndStreak.init();
-    GTA6.LiveIntelSync.init();
-    GTA6.DealRotator.init();
-    GTA6.DealTicker.init();
-    GTA6.initAffiliateTracking();
-    GTA6.FlexCard.initChallengeBanner();
-    GTA6.initPwa();
     GTA6.SiteConfig.applyToDom();
-    GTA6.OwnerDrawer.init();
-    if (document.getElementById('squadRollResults')) {
-      GTA6.SquadRoll.spin();
+
+    const runDeferredInitializers = () => {
+      GTA6.ExitIntent.init();
+      GTA6.initCountdown();
+      GTA6.Auth.init();
+      GTA6.initIntelFeed();
+      GTA6.initForum();
+      GTA6.injectCommunityPulse();
+      if (document.getElementById('profileEditForm')) GTA6.initProfilePage();
+      GTA6.PromoVideo.init();
+      GTA6.CompanionHUD.init();
+      GTA6.MasteryAndStreak.init();
+      GTA6.LiveIntelSync.init();
+      GTA6.DealRotator.init();
+      GTA6.DealTicker.init();
+      GTA6.initAffiliateTracking();
+      GTA6.FlexCard.initChallengeBanner();
+      GTA6.initPwa();
+      GTA6.OwnerDrawer.init();
+      if (document.getElementById('squadRollResults')) {
+        GTA6.SquadRoll.spin();
+      }
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(runDeferredInitializers, { timeout: 1200 });
+    } else {
+      setTimeout(runDeferredInitializers, 250);
     }
   });

@@ -11,8 +11,8 @@
   var d = form.elements.discovered_on;
   if (d) d.max = new Date().toISOString().slice(0, 10);
 
-  // Allowlisted query-parameter prefill (?category=...&region=...) — frontend convenience only.
-  // Values are strictly validated against the existing <select> option allowlists; invalid values are ignored.
+  // Allowlisted query-parameter & hash-fragment prefill (?category=... or #category=...&code=...)
+  // Values are strictly validated against allowlists; invalid values are ignored.
   (function applyAllowlistedPrefill() {
     if (typeof URLSearchParams === 'undefined') return;
     var ALLOWED_CATEGORIES = new Set([
@@ -26,20 +26,65 @@
       'Port Gellhorn', 'Lake Leonida', 'Ambrosia', 'Other / not sure'
     ]);
     try {
-      var params = new URLSearchParams(window.location.search || '');
-      var cat = (params.get('category') || '').trim();
+      var searchParams = new URLSearchParams(window.location.search || '');
+      var rawHash = String(window.location.hash || '').replace(/^#/, '').trim();
+      var hashParams = (rawHash && rawHash.indexOf('=') !== -1) ? new URLSearchParams(rawHash) : null;
+      var getParam = function (key) {
+        var sv = searchParams.get(key);
+        if (sv !== null && sv !== '') return String(sv).trim();
+        var hv = hashParams ? hashParams.get(key) : '';
+        return hv ? String(hv).trim() : '';
+      };
+
+      var cat = getParam('category');
       var catEl = form.elements.category;
       if (cat && ALLOWED_CATEGORIES.has(cat) && catEl) {
         catEl.value = cat;
       }
-      var reg = (params.get('region') || '').trim();
+
+      var reg = getParam('region');
       var regEl = form.elements.region;
       if (reg && ALLOWED_REGIONS.has(reg) && regEl) {
         regEl.value = reg;
         var moreEl = document.getElementById('cdMore');
         if (moreEl) moreEl.open = true;
       }
-    } catch (e) { /* ignore malformed query strings */ }
+
+      var rawCode = getParam('code');
+      var validCode = /^[0-9]{4,6}$/.test(rawCode) ? rawCode : '';
+      var fromPage = getParam('from');
+
+      if (cat === 'safe_code' && (validCode || fromPage === 'safe-codes')) {
+        if (validCode) {
+          var titleEl = form.elements.title;
+          if (titleEl && !String(titleEl.value || '').trim()) {
+            titleEl.value = 'Safe code check/report: ' + validCode;
+          }
+          var locEl = form.elements.location_description;
+          if (locEl && !String(locEl.value || '').trim()) {
+            locEl.value = 'Safe Codes Guide entry #safe-' + validCode + ' (/guides/gta-6-safe-codes)';
+          }
+          var moreWrap = document.getElementById('cdMore');
+          if (moreWrap) moreWrap.open = true;
+        }
+        var noticeEl = document.getElementById('cdPrefillNotice');
+        if (!noticeEl) {
+          noticeEl = document.createElement('div');
+          noticeEl.id = 'cdPrefillNotice';
+          noticeEl.className = 'cd-note';
+          noticeEl.setAttribute('role', 'status');
+          var firstFieldset = form.querySelector('fieldset');
+          if (firstFieldset && firstFieldset.parentNode) {
+            firstFieldset.parentNode.insertBefore(noticeEl, firstFieldset);
+          } else {
+            form.insertBefore(noticeEl, form.firstChild);
+          }
+        }
+        noticeEl.textContent = validCode
+          ? 'Context pre-filled from the Safe Codes guide for code ' + validCode + '. Submissions enter the Community Discoveries review queue (human-reviewed before publication) and do not directly auto-edit the Safe Codes table.'
+          : 'Category pre-selected to Safe codes from the Safe Codes guide. All submissions are human-reviewed before publication and do not directly auto-edit the Safe Codes table.';
+      }
+    } catch (e) { /* ignore malformed parameters */ }
   })();
 
   function clearErrors() {

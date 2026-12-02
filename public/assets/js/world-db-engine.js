@@ -32,19 +32,35 @@
   // Verified internal routes allowlist for Related Links (zero broken links)
   var VERIFIED_SITE_ROUTES = new Set([
     '/',
+    '/map',
     '/map.html',
+    '/weapons',
     '/weapons.html',
+    '/weapons-bonuses',
     '/weapons-bonuses.html',
+    '/vehicles',
     '/vehicles.html',
+    '/properties',
     '/properties.html',
+    '/animals',
     '/animals.html',
+    '/radio',
     '/radio.html',
+    '/cheats',
     '/cheats.html',
+    '/secrets',
     '/secrets.html',
+    '/drops',
     '/drops.html',
+    '/settings',
     '/settings.html',
+    '/gta-6-settings/',
     '/heist-planner',
+    '/heist-payout-calculator',
     '/heist-payout-calculator.html',
+    '/port-gellhorn',
+    '/escape-routes',
+    '/guides/gta-6-safe-codes',
     '/gta-6-database/',
     '/gta-6-money-guide/',
     '/gta-6-tips-and-tricks/',
@@ -53,13 +69,21 @@
     '/gta-6-glitches/',
     '/save-planner/',
     '/free/',
+    '/heists/the-cartel-heist',
     '/heists/the-cartel-heist.html',
+    '/heists/vcia-takedown',
     '/heists/vcia-takedown.html',
+    '/heists/shops-and-stickups',
     '/heists/shops-and-stickups.html',
+    '/heists/pawn-shops',
     '/heists/pawn-shops.html',
+    '/heists/jewelry-stores',
     '/heists/jewelry-stores.html',
+    '/heists/small-banks-payday-loans',
     '/heists/small-banks-payday-loans.html',
+    '/heists/large-bank-vaults',
     '/heists/large-bank-vaults.html',
+    '/heists/armored-trucks-gang-ops',
     '/heists/armored-trucks-gang-ops.html'
   ]);
 
@@ -140,10 +164,12 @@
     var cutIdx = qIdx >= 0 && hIdx >= 0 ? Math.min(qIdx, hIdx) : (qIdx >= 0 ? qIdx : hIdx);
     var basePath = cutIdx >= 0 ? s.slice(0, cutIdx) : s;
     if (!VERIFIED_SITE_ROUTES.has(basePath)) return false;
-    if (basePath === '/map.html' && qIdx >= 0) {
-      var params = new URLSearchParams(s.slice(qIdx + 1).split('#')[0]);
-      var p = params.get('pin');
-      if (p && verifiedPinSet && !verifiedPinSet.has(p)) return false;
+    if (basePath === '/map.html' || basePath === '/map') {
+      if (qIdx >= 0) {
+        var params = new URLSearchParams(s.slice(qIdx + 1).split('#')[0]);
+        var p = params.get('pin');
+        if (p && verifiedPinSet && !verifiedPinSet.has(p)) return false;
+      }
     }
     return true;
   }
@@ -168,28 +194,7 @@
         : (categoryKey === 'gun-stores' ? 'gunstores-gear' : 'database');
       return global.GTA6AffiliateCards.getDatabaseHardwareCardHtml('wdb-hardware-card-' + (categoryKey || 'db'), affCtx);
     }
-    var aff = global.GTA6_AFFILIATES || {
-      amazon: {
-        links: {
-          samsung990pro: 'https://www.amazon.com/s?k=Samsung+990+PRO+2TB+PCIe+4.0+M.2&tag=gta6heistguid-20'
-        }
-      }
-    };
-    var url = (aff.amazon && aff.amazon.links && aff.amazon.links.samsung990pro)
-      ? aff.amazon.links.samsung990pro
-      : 'https://www.amazon.com/s?k=Samsung+990+PRO+2TB+PCIe+4.0+M.2&tag=gta6heistguid-20';
-    return (
-      '<aside class="aff-card aff-card--compact aff-accent-green" aria-label="Recommended gaming hardware (affiliate link)">' +
-        '<div class="aff-media aff-media--cover is-compact"><img src="/assets/gear/samsung-990pro.jpg" alt="Samsung 990 PRO 2TB PCIe 4.0 M.2 NVMe SSD" loading="lazy"></div>' +
-        '<div class="aff-compact-body">' +
-          '<div class="aff-meta-row"><span class="aff-partner-pill">Amazon Partner</span><span class="aff-badge-pill">PS5 &amp; PC NVMe SSD</span><span class="aff-disclosure-tag">Affiliate</span></div>' +
-          '<div class="aff-compact-title">Samsung 990 PRO 2TB SSD</div>' +
-          '<div class="aff-compact-benefit">7,450 MB/s read speeds &middot; Ample room for 212 GB+ GTA VI installs</div>' +
-          '<div class="aff-disclosure-inline">' + esc(contextLabel || 'Affiliate link · As an Amazon Associate we earn from qualifying purchases. Prices vary on Amazon.') + '</div>' +
-        '</div>' +
-        '<div class="aff-compact-action"><a href="' + esc(url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-aff-partner="amazon" data-aff-placement="wdb-hardware-fallback" class="aff-cta aff-cta--green">Check Price on Amazon &rarr;</a></div>' +
-      '</aside>'
-    );
+    return '';
   }
 
   function injectStyles() {
@@ -238,7 +243,7 @@
       '.wdb-aff-sep { color: #475569; }',
 
       '.wdb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 0.95rem; }',
-      '.wdb-card { background: linear-gradient(160deg, rgba(13, 19, 34, 0.96), rgba(8, 12, 22, 0.98)); border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; position: relative; }',
+      '.wdb-card { background: linear-gradient(160deg, rgba(13, 19, 34, 0.96), rgba(8, 12, 22, 0.98)); border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; position: relative; scroll-margin-top: 90px; }',
       '.wdb-card:hover { transform: translateY(-3px); border-color: var(--neon-cyan, #00f0ff); box-shadow: 0 10px 26px rgba(0, 240, 255, 0.16); }',
       '.wdb-card.is-owned { border-color: rgba(0, 255, 136, 0.55); }',
       '.wdb-card.is-compared { box-shadow: 0 0 0 2px var(--neon-pink, #ff2a8d), 0 8px 24px rgba(255, 42, 141, 0.22); }',
@@ -646,7 +651,7 @@
     isGunStore: true,
     ownedLabel: 'Visited',
     searchPlaceholder: 'Search Phil\'s Ammu-Nation, Black Eagle, Woodhatch, Vice-Dale, weapon, service...',
-    affiliateContext: 'Affiliate link · As an Amazon Associate we earn from qualifying purchases at no extra cost to you.',
+    affiliateContext: 'Affiliate recommendations appear only when an approved offer is available.',
     primaryFilter: {
       label: 'County',
       getValue: function (it) { return it.county || it.region || 'Vice-Dale County'; },
@@ -1304,8 +1309,10 @@
         var capBar = (it.image && it.imageVerified === true && isRegionalCap && hasText(it.imageCaption))
           ? '<div style="font-size:0.66rem; color:#94a3b8; padding:0.26rem 0.72rem; background:rgba(6,10,20,0.82); border-bottom:1px solid rgba(255,255,255,0.06); line-height:1.3;">' + esc(it.imageCaption) + '</div>'
           : '';
+        var fromPath = (global.location && global.location.pathname && global.location.pathname.indexOf('/') === 0) ? global.location.pathname : ('/' + categoryKey);
+        var fromSuffix = '&from=' + encodeURIComponent(fromPath);
         return (
-          '<article class="wdb-card' + (owned ? ' is-owned' : '') + (compared ? ' is-compared' : '') + '" data-wdb-open="' + esc(it.id) + '" tabindex="0">' +
+          '<article class="wdb-card' + (owned ? ' is-owned' : '') + (compared ? ' is-compared' : '') + '" id="' + esc(it.id) + '" data-wdb-open="' + esc(it.id) + '" tabindex="0">' +
             '<div class="wdb-card-media' + (schema.isRadio ? ' is-radio' : '') + '">' +
               renderMediaHtml(it, false) +
               (topLeft ? '<span class="wdb-badge-tl">' + esc(topLeft) + '</span>' : '') +
@@ -1336,7 +1343,7 @@
                   '<button type="button" class="wdb-act-btn' + (compared ? ' is-cmp' : '') + '" data-wdb-cmp="' + esc(it.id) + '" aria-pressed="' + (compared ? 'true' : 'false') + '" title="Compare up to 3">⚖️ ' + (compared ? 'Added' : 'Compare') + '</button>' +
                 '</div>' +
                 (pinId
-                  ? '<a href="/map?pin=' + encodeURIComponent(pinId) + '" class="wdb-map-pill" data-wdb-map-link>📍 Map Pin</a>'
+                  ? '<a href="/map?pin=' + encodeURIComponent(pinId) + fromSuffix + '" class="wdb-map-pill" data-wdb-map-link>📍 Map Pin</a>'
                   : (schema.isRadio
                     ? '<span class="wdb-card-cta-pill">View Station &rarr;</span>'
                     : '<span class="wdb-card-cta-pill">Details &rarr;</span>')) +
@@ -1460,7 +1467,7 @@
                 '<button type="button" class="wdb-act-btn' + (compared ? ' is-cmp' : '') + '" data-modal-cmp="' + esc(item.id) + '">⚖️ ' + (compared ? 'In Compare' : 'Compare') + '</button>' +
               '</div>' +
               (pinId
-                ? '<a href="/map.html?pin=' + encodeURIComponent(pinId) + '" class="btn-map-ping" style="text-decoration:none;">📍 View on Map &rarr;</a>'
+                ? '<a href="/map?pin=' + encodeURIComponent(pinId) + '&from=' + encodeURIComponent((global.location && global.location.pathname) || ('/' + categoryKey)) + '" class="btn-map-ping" style="text-decoration:none;">📍 View on Map &rarr;</a>'
                 : '') +
             '</div>' +
           '</div>' +
@@ -1863,27 +1870,46 @@
         if (typeof options.onLoaded === 'function') {
           options.onLoaded(data, state.items);
         }
-        // Deep-link ?item=<id> or ?compare=id1,id2,id3
-        try {
-          var urlParams = new URLSearchParams(global.location.search);
-          var deepCompare = urlParams.get('compare');
-          if (deepCompare) {
-            var cmpIds = deepCompare.split(',').map(function (s) { return s.trim(); }).filter(function (id) {
-              return state.items.some(function (x) { return x.id === id; });
-            }).slice(0, 3);
-            if (cmpIds.length >= 2) {
-              state.compareIds = cmpIds;
-              renderCompareTray();
-              renderGrid();
-              openCompareModal();
+        // Deep-link ?item=<id> or #item=<id> or #<id>, plus ?compare=/#compare=
+        function applyWorldDbDeepLink(isHashChange) {
+          try {
+            var urlParams = new URLSearchParams(global.location.search);
+            var rawHash = (global.location && global.location.hash) ? global.location.hash.replace(/^#/, '').trim() : '';
+            var hashParams = rawHash.indexOf('=') !== -1 ? new URLSearchParams(rawHash) : null;
+            var deepCompare = urlParams.get('compare') || (hashParams ? hashParams.get('compare') : null);
+            if (deepCompare) {
+              var cmpIds = deepCompare.split(',').map(function (s) { return s.trim(); }).filter(function (id) {
+                return state.items.some(function (x) { return x.id === id; });
+              }).slice(0, 3);
+              if (cmpIds.length >= 2) {
+                state.compareIds = cmpIds;
+                renderCompareTray();
+                renderGrid();
+                openCompareModal();
+              }
             }
-          }
-          var deepItem = urlParams.get('item');
-          if (deepItem) {
-            var match = state.items.find(function (x) { return x.id === deepItem; });
-            if (match) openDetailModal(match);
-          }
-        } catch (err) {}
+            var deepItem = urlParams.get('item') || (hashParams ? hashParams.get('item') : null);
+            var hashItem = (!deepItem && !hashParams) ? rawHash : '';
+            var targetId = deepItem || hashItem;
+            if (targetId) {
+              var match = state.items.find(function (x) { return x.id === targetId; });
+              if (match) {
+                var cardEl = document.getElementById(match.id);
+                if (cardEl && typeof cardEl.scrollIntoView === 'function') {
+                  cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                openDetailModal(match);
+              }
+            } else if (isHashChange) {
+              closeDetailModal();
+              if (!deepCompare) closeCompareModal();
+            }
+          } catch (err) {}
+        }
+        applyWorldDbDeepLink(false);
+        global.addEventListener('hashchange', function () {
+          applyWorldDbDeepLink(true);
+        });
       })
       .catch(function (err) {
         gridEl.innerHTML = '<div style="grid-column:1/-1; padding:1.5rem; color:#f87171;">Failed to load ' + esc(schema.title) + ' database (' + esc(err.message) + ').</div>';

@@ -27,6 +27,8 @@
     <meta name="twitter:image" content="https://www.gta6heistguide.com/assets/images/intel/intel-vc-launch.jpg">
 
     <link rel="stylesheet" href="/assets/style.css?v=20261125_p331c">
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" imagesrcset="/assets/characters-duo-banner-480.webp 480w, /assets/characters-duo-banner-768.webp 768w" imagesizes="calc(100vw - 32px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" imagesrcset="/assets/characters-duo-banner-800.webp 800w, /assets/characters-duo-banner.webp 1400w" imagesizes="(max-width: 1180px) calc(100vw - 32px), 1108px" fetchpriority="high">
 
     <script type="application/ld+json">
     {
@@ -67,7 +69,7 @@
               "name": "How many big heists are in GTA 6?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "GTA 6 features 2 major story heists: The Cartel Heist (Sinfrontera National Bank in Chapter 3 paying $120,000) and the VCIA Takedown (Vice City Airport Heist in Chapter 4 paying $250,000). Across Leonida's free-roam world, there are also 8 Big Banks (paying up to $205,000), 14 Small Banks, 20 Jewelry Stores across Leonida, 99 Towable ATMs, and 40 Safes."
+                "text": "GTA 6 features 2 major story heists: The Cartel Heist (Sinfrontera National Bank in Chapter 3, reported outcome range ~$100,000 loud to $120,000 baseline / up to $150,000 stealth) and the VCIA Takedown (Vice City Airport Heist in Chapter 4 paying $250,000). Across Leonida's free-roam world, there are also 8 Big Banks (paying up to $205,000), 14 Small Banks, 20 Jewelry Stores across Leonida, 99 Towable ATMs, and 40 Safes."
               }
             },
             {
@@ -195,7 +197,7 @@
 </div>
 <nav class="navbar" id="siteNavbar">
     <div class="nav-container">
-        <a href="/" class="brand-logo" aria-label="GTA 6 Heist Guide Home"><img src="/assets/images/logo.webp" alt="GTA 6 Heist Guide" class="brand-logo-img" width="688" height="110" decoding="async" fetchpriority="high"></a>
+        <a href="/" class="brand-logo" aria-label="GTA 6 Heist Guide Home"><img src="/assets/images/logo.webp" alt="GTA 6 Heist Guide" class="brand-logo-img" width="688" height="110" decoding="async"></a>
         <ul class="nav-links">
             <li><a href="/" class="nav-pill active">HEISTS</a></li>
             <li><a href="/map" class="nav-pill">MAP</a></li>
@@ -258,18 +260,28 @@
 <header class="home-heist-hero">
     <div class="home-hero-grid">
         <div class="home-hero-panel">
-            <img src="/assets/characters-duo-banner.jpg?v=20261120_v6" alt="Grand Theft Auto VI — Jason and Lucia in Vice City" class="home-hero-bg" loading="eager" fetchpriority="high" width="1400" height="680">
+            <picture>
+                <source media="(max-width: 768px)" type="image/webp" srcset="/assets/characters-duo-banner-480.webp 480w, /assets/characters-duo-banner-768.webp 768w" sizes="calc(100vw - 32px)">
+                <source media="(min-width: 769px)" type="image/webp" srcset="/assets/characters-duo-banner-800.webp 800w, /assets/characters-duo-banner.webp 1400w" sizes="(max-width: 1180px) calc(100vw - 32px), 1108px">
+                <img src="/assets/characters-duo-banner.jpg?v=20261120_v6" alt="Grand Theft Auto VI — Jason and Lucia in Vice City" class="home-hero-bg" loading="eager" fetchpriority="high" decoding="async" width="1400" height="680">
+            </picture>
             <div class="home-hero-scrim" aria-hidden="true"></div>
             <div class="home-hero-content">
                 <div class="home-hero-kicker">
                     <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--neon-green); box-shadow:0 0 8px var(--neon-green); flex-shrink:0;"></span>
-                    FREE GTA VI RESOURCE &bull; <span id="homeDataUpdatedBadge" style="color:#fff;">DATA VERIFIED NOV 2026</span> &bull; NO LOGIN REQUIRED
+                    FREE GTA VI RESOURCE &bull; <span id="homeDataUpdatedBadge" style="color:#fff;">STORY MODE LAUNCH DATABASE</span> &bull; NO LOGIN REQUIRED
                 </div>
-                <h1 class="home-hero-title">
+
+
+                
+                    
+                    
+                    
+                    <h1 class="home-hero-title">
                     VERIFIED HEISTS. <span class="hero-accent-pink">LEONIDA MAP.</span> <span class="hero-accent-cyan">WORLD DATABASE.</span>
                 </h1>
                 <p class="home-hero-desc">
-                    Your visual Grand Theft Auto VI companion for story heists, interactive Leonida Map (<span data-pin-count-plus>174+</span> pins), verified safe codes (<code>7700</code>, <code>0420</code>), 15-slot Save Planner, and complete Vehicles, Weapons, Properties &amp; Wildlife databases.
+                    Your visual Grand Theft Auto VI companion for story heists, interactive Leonida Map (<span data-pin-count>188</span> pins), verified safe codes (<code>7700</code>, <code>0420</code>), 15-slot Save Planner, and complete Vehicles, Weapons, Properties &amp; Wildlife databases.
                 </p>
                 <div class="home-hero-actions">
                     <a href="/map" class="btn btn-primary">🗺️ Interactive Leonida Map &rarr;</a>
@@ -317,7 +329,7 @@
             <!-- HEIST 1: The Cartel Heist -->
             <a href="/heists/the-cartel-heist" class="card vault-card-redesign" style="border-color:rgba(255,42,133,0.45); text-decoration:none; color:inherit; display:flex; flex-direction:column;">
                 <div class="vault-card-img-wrap" style="aspect-ratio:16/9;">
-                    <img src="/assets/images/heists/cartel-heist.jpg" alt="The Cartel Heist — Sinfrontera National Bank Official Rockstar Screenshot" loading="lazy" width="3840" height="2160">
+                    <picture><source type="image/webp" srcset="/assets/images/heists/cartel-heist-800.webp 800w, /assets/images/heists/cartel-heist-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/heists/cartel-heist.jpg" alt="The Cartel Heist — Sinfrontera National Bank Official Rockstar Screenshot" loading="lazy" decoding="async" width="3840" height="2160" fetchpriority="low"></picture>
                     <div class="vault-card-img-overlay"></div>
                 </div>
                 <div class="vault-card-top">
@@ -336,7 +348,7 @@
             <!-- HEIST 2: VCIA Takedown -->
             <a href="/heists/vcia-takedown" class="card vault-card-redesign" style="border-color:rgba(0,240,255,0.45); text-decoration:none; color:inherit; display:flex; flex-direction:column;">
                 <div class="vault-card-img-wrap" style="aspect-ratio:16/9;">
-                    <img src="/assets/images/heists/vcia-takedown.jpg" alt="VCIA Takedown — Vice City International Airport Official Rockstar Screenshot" loading="lazy" width="3840" height="2160">
+                    <picture><source type="image/webp" srcset="/assets/images/heists/vcia-takedown-800.webp 800w, /assets/images/heists/vcia-takedown-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/heists/vcia-takedown.jpg" alt="VCIA Takedown — Vice City International Airport Official Rockstar Screenshot" loading="lazy" decoding="async" width="3840" height="2160" fetchpriority="low"></picture>
                     <div class="vault-card-img-overlay"></div>
                 </div>
                 <div class="vault-card-top">
@@ -355,7 +367,7 @@
             <!-- HEIST 3: Shops & Stick-ups -->
             <a href="/heists/shops-and-stickups" class="card vault-card-redesign" style="border-color:rgba(0,255,136,0.4); text-decoration:none; color:inherit; display:flex; flex-direction:column;">
                 <div class="vault-card-img-wrap" style="aspect-ratio:16/9;">
-                    <img src="/assets/images/heists/shops.jpg" alt="GTA 6 Shops and Stick-ups Official Rockstar Screenshot" loading="lazy" width="3840" height="2160">
+                    <picture><source type="image/webp" srcset="/assets/images/heists/shops-800.webp 800w, /assets/images/heists/shops-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/heists/shops.jpg" alt="GTA 6 Shops and Stick-ups Official Rockstar Screenshot" loading="lazy" decoding="async" width="3840" height="2160" fetchpriority="low"></picture>
                     <div class="vault-card-img-overlay"></div>
                 </div>
                 <div class="vault-card-top">
@@ -374,7 +386,7 @@
             <!-- HEIST 4: Pawn Shops -->
             <a href="/heists/pawn-shops" class="card vault-card-redesign" style="border-color:rgba(255,170,0,0.4); text-decoration:none; color:inherit; display:flex; flex-direction:column;">
                 <div class="vault-card-img-wrap" style="aspect-ratio:16/9;">
-                    <img src="/assets/images/heists/pawn-shops.jpg" alt="GTA 6 Pawn Shops Robbery Official Rockstar Screenshot" loading="lazy" width="3840" height="2160">
+                    <picture><source type="image/webp" srcset="/assets/images/heists/pawn-shops-800.webp 800w, /assets/images/heists/pawn-shops-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/heists/pawn-shops.jpg" alt="GTA 6 Pawn Shops Robbery Official Rockstar Screenshot" loading="lazy" decoding="async" width="3840" height="2160" fetchpriority="low"></picture>
                     <div class="vault-card-img-overlay"></div>
                 </div>
                 <div class="vault-card-top">
@@ -393,7 +405,7 @@
             <!-- HEIST 5: Jewelry Stores -->
             <a href="/heists/jewelry-stores" class="card vault-card-redesign" style="border-color:rgba(192,132,252,0.45); text-decoration:none; color:inherit; display:flex; flex-direction:column;">
                 <div class="vault-card-img-wrap" style="aspect-ratio:16/9;">
-                    <img src="/assets/images/heists/jewelry-stores.jpg" alt="GTA 6 Jewelry Stores Robbery Official Rockstar Screenshot" loading="lazy" width="3840" height="2160">
+                    <picture><source type="image/webp" srcset="/assets/images/heists/jewelry-stores-800.webp 800w, /assets/images/heists/jewelry-stores-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/heists/jewelry-stores.jpg" alt="GTA 6 Jewelry Stores Robbery Official Rockstar Screenshot" loading="lazy" decoding="async" width="3840" height="2160" fetchpriority="low"></picture>
                     <div class="vault-card-img-overlay"></div>
                 </div>
                 <div class="vault-card-top">
@@ -412,7 +424,7 @@
             <!-- HEIST 6: Small Banks & Payday Loans -->
             <a href="/heists/small-banks-payday-loans" class="card vault-card-redesign" style="border-color:rgba(255,230,0,0.45); text-decoration:none; color:inherit; display:flex; flex-direction:column;">
                 <div class="vault-card-img-wrap" style="aspect-ratio:16/9;">
-                    <img src="/assets/images/heists/small-banks.jpg" alt="GTA 6 Small Banks and Payday Loans Official Rockstar Screenshot" loading="lazy" width="3840" height="2160">
+                    <picture><source type="image/webp" srcset="/assets/images/heists/small-banks-800.webp 800w, /assets/images/heists/small-banks-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/heists/small-banks.jpg" alt="GTA 6 Small Banks and Payday Loans Official Rockstar Screenshot" loading="lazy" decoding="async" width="3840" height="2160" fetchpriority="low"></picture>
                     <div class="vault-card-img-overlay"></div>
                 </div>
                 <div class="vault-card-top">
@@ -431,7 +443,7 @@
             <!-- HEIST 7: Large Bank Vaults -->
             <a href="/heists/large-bank-vaults" class="card vault-card-redesign" style="border-color:rgba(255,42,133,0.45); text-decoration:none; color:inherit; display:flex; flex-direction:column;">
                 <div class="vault-card-img-wrap" style="aspect-ratio:16/9;">
-                    <img src="/assets/images/heists/large-bank-vaults.jpg" alt="GTA 6 Large Bank Vaults Official Rockstar Screenshot" loading="lazy" width="3840" height="2160">
+                    <picture><source type="image/webp" srcset="/assets/images/heists/large-bank-vaults-800.webp 800w, /assets/images/heists/large-bank-vaults-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/heists/large-bank-vaults.jpg" alt="GTA 6 Large Bank Vaults Official Rockstar Screenshot" loading="lazy" decoding="async" width="3840" height="2160" fetchpriority="low"></picture>
                     <div class="vault-card-img-overlay"></div>
                 </div>
                 <div class="vault-card-top">
@@ -450,7 +462,7 @@
             <!-- HEIST 8: Armored Trucks & Gang Ops -->
             <a href="/heists/armored-trucks-gang-ops" class="card vault-card-redesign" style="border-color:rgba(0,240,255,0.4); text-decoration:none; color:inherit; display:flex; flex-direction:column;">
                 <div class="vault-card-img-wrap" style="aspect-ratio:16/9;">
-                    <img src="/assets/images/heists/armored-trucks.jpg" alt="GTA 6 Armored Trucks and Gang Ops Official Rockstar Screenshot" loading="lazy" width="3840" height="2160">
+                    <picture><source type="image/webp" srcset="/assets/images/heists/armored-trucks-800.webp 800w, /assets/images/heists/armored-trucks-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/heists/armored-trucks.jpg" alt="GTA 6 Armored Trucks and Gang Ops Official Rockstar Screenshot" loading="lazy" decoding="async" width="3840" height="2160" fetchpriority="low"></picture>
                     <div class="vault-card-img-overlay"></div>
                 </div>
                 <div class="vault-card-top">
@@ -492,7 +504,7 @@
                         <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:0.6rem 0.75rem; font-family:var(--font-mono); color:var(--text-muted);">01</td><td style="padding:0.6rem 0.75rem; font-weight:700; color:#fff;">Rob Vicki's Boss</td><td style="padding:0.6rem 0.75rem;">Ch. 1</td><td style="padding:0.6rem 0.75rem; color:var(--neon-yellow);">Early Story Job</td><td style="padding:0.6rem 0.75rem; text-align:right; font-family:var(--font-mono); font-weight:800; color:var(--neon-green);">$10,000</td><td style="padding:0.6rem 0.75rem; color:#94a3b8; font-size:0.8rem;">First coordinated robbery score introducing physical cash grab mechanics.</td></tr>
                         <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:0.6rem 0.75rem; font-family:var(--font-mono); color:var(--text-muted);">02</td><td style="padding:0.6rem 0.75rem; font-weight:700; color:#fff;">Twist Wrist, Smash, Grab</td><td style="padding:0.6rem 0.75rem;">Ch. 1</td><td style="padding:0.6rem 0.75rem; color:var(--neon-yellow);">Convenience Store Hit</td><td style="padding:0.6rem 0.75rem; text-align:right; font-family:var(--font-mono); font-weight:800; color:var(--neon-green);">$2,000</td><td style="padding:0.6rem 0.75rem; color:#94a3b8; font-size:0.8rem;">Fast till sweep tutorial for crowd control and quick getaway.</td></tr>
                         <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:0.6rem 0.75rem; font-family:var(--font-mono); color:var(--text-muted);">03</td><td style="padding:0.6rem 0.75rem; font-weight:700; color:#fff;">Credit Check / Fleeca</td><td style="padding:0.6rem 0.75rem;">Ch. 2</td><td style="padding:0.6rem 0.75rem; color:var(--neon-cyan);">Small Bank Heist</td><td style="padding:0.6rem 0.75rem; text-align:right; font-family:var(--font-mono); font-weight:800; color:var(--neon-green);">$31,860</td><td style="padding:0.6rem 0.75rem; color:#94a3b8; font-size:0.8rem;">Local Fleeca branch; unlocks Small Banks &amp; Dye Pack Jammer.</td></tr>
-                        <tr style="border-bottom:1px solid rgba(255,255,255,0.06); background:rgba(255,42,133,0.07);"><td style="padding:0.6rem 0.75rem; font-family:var(--font-mono); color:var(--neon-pink); font-weight:900;">04</td><td style="padding:0.6rem 0.75rem; font-weight:900; color:var(--neon-pink);">The Cartel Heist (Sinfrontera)</td><td style="padding:0.6rem 0.75rem;">Ch. 3</td><td style="padding:0.6rem 0.75rem; color:var(--neon-pink); font-weight:800;">MAJOR STORY HEIST</td><td style="padding:0.6rem 0.75rem; text-align:right; font-family:var(--font-mono); font-weight:900; color:var(--neon-pink);">$120,000</td><td style="padding:0.6rem 0.75rem; color:#fff; font-size:0.8rem;">Raul Bautista 5 setups + 10-step Sinfrontera National Bank vault job ($120,000 payout). Unlocks <em>Break the Bank</em>.</td></tr>
+                        <tr style="border-bottom:1px solid rgba(255,255,255,0.06); background:rgba(255,42,133,0.07);"><td style="padding:0.6rem 0.75rem; font-family:var(--font-mono); color:var(--neon-pink); font-weight:900;">04</td><td style="padding:0.6rem 0.75rem; font-weight:900; color:var(--neon-pink);">The Cartel Heist (Sinfrontera)</td><td style="padding:0.6rem 0.75rem;">Ch. 3</td><td style="padding:0.6rem 0.75rem; color:var(--neon-pink); font-weight:800;">MAJOR STORY HEIST</td><td style="padding:0.6rem 0.75rem; text-align:right; font-family:var(--font-mono); font-weight:900; color:var(--neon-pink);">$100K&ndash;$150K*</td><td style="padding:0.6rem 0.75rem; color:#fff; font-size:0.8rem;">Raul Bautista 5 setups + 10-step Sinfrontera vault job (~$100K loud / $120K PowerPyx baseline / up to $150K stealth). Unlocks <em>Break the Bank</em>.</td></tr>
                         <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:0.6rem 0.75rem; font-family:var(--font-mono); color:var(--text-muted);">05</td><td style="padding:0.6rem 0.75rem; font-weight:700; color:#fff;">Yasmani's Jewelry Jobs</td><td style="padding:0.6rem 0.75rem;">Ch. 3</td><td style="padding:0.6rem 0.75rem; color:var(--neon-cyan);">Fencing Syndicate Job</td><td style="padding:0.6rem 0.75rem; text-align:right; font-family:var(--font-mono); font-weight:800; color:var(--neon-green);">$20,000</td><td style="padding:0.6rem 0.75rem; color:#94a3b8; font-size:0.8rem;">Unlocks all 20 Jewelry Stores across Leonida &amp; Yasmani's 5% fence cut.</td></tr>
                         <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:0.6rem 0.75rem; font-family:var(--font-mono); color:var(--text-muted);">06</td><td style="padding:0.6rem 0.75rem; font-weight:700; color:#fff;">Mall Jewelry Heist</td><td style="padding:0.6rem 0.75rem;">Ch. 3</td><td style="padding:0.6rem 0.75rem; color:var(--neon-cyan);">Commercial Robbery</td><td style="padding:0.6rem 0.75rem; text-align:right; font-family:var(--font-mono); font-weight:800; color:var(--neon-green);">$12,000</td><td style="padding:0.6rem 0.75rem; color:#94a3b8; font-size:0.8rem;">Multi-case glass smash with guard pacification and fast escape.</td></tr>
                         <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:0.6rem 0.75rem; font-family:var(--font-mono); color:var(--text-muted);">07</td><td style="padding:0.6rem 0.75rem; font-weight:700; color:#fff;">Fresh Evidence</td><td style="padding:0.6rem 0.75rem;">Ch. 4</td><td style="padding:0.6rem 0.75rem; color:#c084fc;">Evidence Locker Raid</td><td style="padding:0.6rem 0.75rem; text-align:right; font-family:var(--font-mono); font-weight:800; color:var(--neon-green);">$10,000</td><td style="padding:0.6rem 0.75rem; color:#94a3b8; font-size:0.8rem;">Police precinct lockup breach and contraband extraction.</td></tr>
@@ -525,17 +537,17 @@
         <div class="home-db-6grid">
             <a href="/properties" class="home-db-card">
                 <div class="home-db-thumb">
-                    <picture><source type="image/webp" srcset="/assets/images/properties/gtavi-keys-safehouse-exterior-800.webp 800w, /assets/images/properties/gtavi-keys-safehouse-exterior-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/properties/gtavi-keys-safehouse-exterior.jpg" alt="Key Lento stilted safehouse exterior with vehicles in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async"></picture>
+                    <picture><source type="image/webp" srcset="/assets/images/properties/gtavi-keys-safehouse-exterior-800.webp 800w, /assets/images/properties/gtavi-keys-safehouse-exterior-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/properties/gtavi-keys-safehouse-exterior.jpg" alt="Key Lento stilted safehouse exterior with vehicles in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async" fetchpriority="low"></picture>
                     <span class="home-db-count-pill" id="homeDbCountProperties">27 ENTRIES</span>
                 </div>
                 <div style="padding:0.8rem 0.9rem;">
                     <strong style="color:#fff; font-size:0.96rem; display:block; margin-bottom:0.2rem;">🏠 Properties &amp; Fences</strong>
-                    <span style="color:#94a3b8; font-size:0.76rem; line-height:1.4; display:block;">4 Safehouses, 13 Garages &amp; 7 fence contacts (5 goods fences + 2 vehicle buyers)</span>
+                    <span style="color:#94a3b8; font-size:0.76rem; line-height:1.4; display:block;">4 Safehouses, 13 Garages, 7 Fence Contacts (5 goods + 2 vehicle buyers), 1 Family Savings &amp; 2 Unverified Leads</span>
                 </div>
             </a>
             <a href="/animals" class="home-db-card">
                 <div class="home-db-thumb">
-                    <picture><source type="image/webp" srcset="/assets/images/animals/gtavi-american-alligator-grassrivers-closeup-800.webp 800w, /assets/images/animals/gtavi-american-alligator-grassrivers-closeup-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/animals/gtavi-american-alligator-grassrivers-closeup.jpg" alt="Close-up of an American Alligator on a Grassrivers airboat deck in Grand Theft Auto VI" width="1600" height="900" loading="eager" decoding="async" style="object-position:50% 60%;"></picture>
+                    <picture><source type="image/webp" srcset="/assets/images/animals/gtavi-american-alligator-grassrivers-closeup-800.webp 800w, /assets/images/animals/gtavi-american-alligator-grassrivers-closeup-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/animals/gtavi-american-alligator-grassrivers-closeup.jpg" alt="Close-up of an American Alligator on a Grassrivers airboat deck in Grand Theft Auto VI" width="1600" height="900" loading="lazy" decoding="async" style="object-position:50% 60%;" fetchpriority="low"></picture>
                     <span class="home-db-count-pill" id="homeDbCountAnimals">49 CATALOGUED &middot; 7 VERIFIED GTA VI</span>
                 </div>
                 <div style="padding:0.8rem 0.9rem;">
@@ -545,7 +557,7 @@
             </a>
             <a href="/vehicles" class="home-db-card">
                 <div class="home-db-thumb">
-                    <picture><source type="image/avif" srcset="/assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city-800.avif 800w, /assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city-1600.avif 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><source type="image/webp" srcset="/assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city-800.webp 800w, /assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city-1200.webp 1200w, /assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city.jpg" alt="White Grotti Cheetah Classic with twin red racing stripes parked outside Pegassi Residences South Tower in Vice City in Grand Theft Auto VI" width="1600" height="900" loading="eager" decoding="async"></picture>
+                    <picture><source type="image/avif" srcset="/assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city-800.avif 800w, /assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city-1600.avif 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><source type="image/webp" srcset="/assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city-800.webp 800w, /assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city-1200.webp 1200w, /assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city.jpg" alt="White Grotti Cheetah Classic with twin red racing stripes parked outside Pegassi Residences South Tower in Vice City in Grand Theft Auto VI" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low"></picture>
                     <span class="home-db-count-pill" id="homeDbCountVehicles">33 VEHICLES</span>
                 </div>
                 <div style="padding:0.8rem 0.9rem;">
@@ -555,7 +567,7 @@
             </a>
             <a href="/weapons" class="home-db-card">
                 <div class="home-db-thumb">
-                    <picture><source type="image/webp" srcset="/assets/images/weapons/gtavi-service-carbine-night-800.webp 800w, /assets/images/weapons/gtavi-service-carbine-night-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/weapons/gtavi-service-carbine-night.jpg" alt="Jason Duval aiming a scoped carbine rifle over Vice City at night in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async" style="object-position:45% 55%;"></picture>
+                    <picture><source type="image/webp" srcset="/assets/images/weapons/gtavi-service-carbine-night-800.webp 800w, /assets/images/weapons/gtavi-service-carbine-night-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/weapons/gtavi-service-carbine-night.jpg" alt="Jason Duval aiming a scoped carbine rifle over Vice City at night in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async" style="object-position:45% 55%;" fetchpriority="low"></picture>
                     <span class="home-db-count-pill" id="homeDbCountWeapons">25 WEAPONS</span>
                 </div>
                 <div style="padding:0.8rem 0.9rem;">
@@ -565,7 +577,7 @@
             </a>
             <a href="/weapons-bonuses" class="home-db-card">
                 <div class="home-db-thumb">
-                    <picture><source type="image/webp" srcset="/assets/images/gun-stores/gtavi-gellhorn-pawn-exterior-800.webp 800w, /assets/images/gun-stores/gtavi-gellhorn-pawn-exterior-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/gun-stores/gtavi-gellhorn-pawn-exterior.jpg" alt="Port Gellhorn Pawn and Cash storefront exterior in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async" style="object-position:50% 40%;"></picture>
+                    <picture><source type="image/webp" srcset="/assets/images/gun-stores/gtavi-gellhorn-pawn-exterior-800.webp 800w, /assets/images/gun-stores/gtavi-gellhorn-pawn-exterior-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/gun-stores/gtavi-gellhorn-pawn-exterior.jpg" alt="Port Gellhorn Pawn and Cash storefront exterior in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async" style="object-position:50% 40%;" fetchpriority="low"></picture>
                     <span class="home-db-count-pill" id="homeDbCountGunStores">24 GUN STORES</span>
                 </div>
                 <div style="padding:0.8rem 0.9rem;">
@@ -575,7 +587,7 @@
             </a>
             <a href="/radio" class="home-db-card">
                 <div class="home-db-thumb">
-                    <img src="/assets/images/properties/drequan-studio.jpg" alt="GTA 6 Radio Stations and Tracklists" loading="lazy" width="3840" height="2160">
+                    <picture><source type="image/webp" srcset="/assets/images/properties/drequan-studio-800.webp 800w, /assets/images/properties/drequan-studio-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/properties/drequan-studio.jpg" alt="GTA 6 Radio Stations and Tracklists" loading="lazy" decoding="async" width="3840" height="2160" fetchpriority="low"></picture>
                     <span class="home-db-count-pill" id="homeDbCountRadio">23 STATIONS</span>
                 </div>
                 <div style="padding:0.8rem 0.9rem;">
@@ -614,7 +626,7 @@
                         <span class="verify-badge verify-community">Net $/Hr</span>
                     </div>
                     <h3 style="color:#fff; font-size:1rem; margin:0 0 0.22rem;">Heist Payout Calculator</h3>
-                    <p style="color:#94a3b8; font-size:0.77rem; margin:0;">Simulate real take-home cuts across Cartel ($120K), VCIA ($250K), and all 22 banks.</p>
+                    <p style="color:#94a3b8; font-size:0.77rem; margin:0;">Simulate real take-home cuts across Cartel ($100K&ndash;$150K*), VCIA ($250K), and all 22 banks.</p>
                 </div>
                 <span style="color:var(--neon-cyan); font-size:0.75rem; font-weight:800; margin-top:0.55rem;">Launch Calculator &rarr;</span>
             </a>
@@ -636,7 +648,7 @@
                         <span class="verify-badge verify-confirmed" id="homeToolPins">0 Found</span>
                     </div>
                     <h3 style="color:#fff; font-size:1rem; margin:0 0 0.22rem;">Interactive Map Checklist</h3>
-                    <p style="color:#94a3b8; font-size:0.77rem; margin:0;">HD 3840&times;5120 Leonida map with <span data-pin-count-plus>174+</span> pins, Night Tactical filter &amp; custom pins.</p>
+                    <p style="color:#94a3b8; font-size:0.77rem; margin:0;">HD 3840&times;5120 Leonida map with <span data-pin-count>188</span> pins, Night Tactical filter &amp; custom pins.</p>
                 </div>
                 <span style="color:var(--neon-cyan); font-size:0.75rem; font-weight:800; margin-top:0.55rem;">Open Leonida Map &rarr;</span>
             </a>
@@ -700,7 +712,7 @@
             <div>
                 <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.2rem;">
                     <span class="verify-badge verify-confirmed" id="homeDiscoveriesBadge">📡 VERIFIED DISCOVERIES</span>
-                    <span id="homeDiscoveriesDate" style="font-family:var(--font-mono); font-size:0.74rem; color:#94a3b8;">Latest: 2026-11-21</span>
+                    <span id="homeDiscoveriesDate" style="font-family:var(--font-mono); font-size:0.74rem; color:#94a3b8;">Source-dated entries</span>
                 </div>
                 <h2 id="homeDiscoveriesHeading" style="font-size:1.3rem; margin:0;">Latest Verified Discoveries</h2>
             </div>
@@ -771,7 +783,7 @@
         <div class="home-db-6grid">
             <a href="/locations/vice-city" class="home-db-card">
                 <div class="home-db-thumb">
-                    <img src="/assets/images/regions/vice-city.jpg" alt="Vice City skyline and coastal avenue in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async">
+                    <picture><source type="image/webp" srcset="/assets/images/regions/vice-city-800.webp 800w, /assets/images/regions/vice-city-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/regions/vice-city.jpg" alt="Vice City skyline and coastal avenue in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async" fetchpriority="low"></picture>
                     <span class="home-db-count-pill">VICE CITY</span>
                 </div>
                 <div style="padding:0.7rem 0.85rem;">
@@ -781,7 +793,7 @@
             </a>
             <a href="/locations/leonida-keys" class="home-db-card">
                 <div class="home-db-thumb">
-                    <img src="/assets/images/regions/leonida-keys.jpg" alt="Leonida Keys tropical islands and overseas highway in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async">
+                    <picture><source type="image/webp" srcset="/assets/images/regions/leonida-keys-800.webp 800w, /assets/images/regions/leonida-keys-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/regions/leonida-keys.jpg" alt="Leonida Keys tropical islands and overseas highway in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async" fetchpriority="low"></picture>
                     <span class="home-db-count-pill">LEONIDA KEYS</span>
                 </div>
                 <div style="padding:0.7rem 0.85rem;">
@@ -791,7 +803,7 @@
             </a>
             <a href="/port-gellhorn" class="home-db-card">
                 <div class="home-db-thumb">
-                    <img src="/assets/images/regions/port-gellhorn.jpg" alt="Port Gellhorn waterfront and commercial strip in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async">
+                    <picture><source type="image/webp" srcset="/assets/images/regions/port-gellhorn-800.webp 800w, /assets/images/regions/port-gellhorn-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/regions/port-gellhorn.jpg" alt="Port Gellhorn waterfront and commercial strip in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async" fetchpriority="low"></picture>
                     <span class="home-db-count-pill">PORT GELLHORN</span>
                 </div>
                 <div style="padding:0.7rem 0.85rem;">
@@ -801,7 +813,7 @@
             </a>
             <a href="/locations/grassrivers" class="home-db-card">
                 <div class="home-db-thumb">
-                    <img src="/assets/images/regions/grassrivers.jpg" alt="Grassrivers wetlands and airboat waterways in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async">
+                    <picture><source type="image/webp" srcset="/assets/images/regions/grassrivers-800.webp 800w, /assets/images/regions/grassrivers-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/regions/grassrivers.jpg" alt="Grassrivers wetlands and airboat waterways in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async" fetchpriority="low"></picture>
                     <span class="home-db-count-pill">GRASSRIVERS</span>
                 </div>
                 <div style="padding:0.7rem 0.85rem;">
@@ -811,7 +823,7 @@
             </a>
             <a href="/locations/ambrosia" class="home-db-card">
                 <div class="home-db-thumb">
-                    <img src="/assets/images/properties/gtavi-ambrosia-refinery-dusk.jpg" alt="Ambrosia industrial refinery and highway in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async">
+                    <picture><source type="image/webp" srcset="/assets/images/properties/gtavi-ambrosia-refinery-dusk-800.webp 800w, /assets/images/properties/gtavi-ambrosia-refinery-dusk-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/properties/gtavi-ambrosia-refinery-dusk.jpg" alt="Ambrosia industrial refinery and highway in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async" fetchpriority="low"></picture>
                     <span class="home-db-count-pill">AMBROSIA</span>
                 </div>
                 <div style="padding:0.7rem 0.85rem;">
@@ -821,7 +833,7 @@
             </a>
             <a href="/locations/mount-kalaga" class="home-db-card">
                 <div class="home-db-thumb">
-                    <img src="/assets/images/regions/mount-kalaga.jpg" alt="Mount Kalaga National Park wilderness and ridges in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async">
+                    <picture><source type="image/webp" srcset="/assets/images/regions/mount-kalaga-800.webp 800w, /assets/images/regions/mount-kalaga-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px"><img src="/assets/images/regions/mount-kalaga.jpg" alt="Mount Kalaga National Park wilderness and ridges in Grand Theft Auto VI" loading="lazy" width="1600" height="900" decoding="async" fetchpriority="low"></picture>
                     <span class="home-db-count-pill">MOUNT KALAGA</span>
                 </div>
                 <div style="padding:0.7rem 0.85rem;">
@@ -853,7 +865,7 @@
             </div>
             <div class="faq-item">
                 <div class="faq-question">How many big heists are in GTA 6? <span>+</span></div>
-                <div class="faq-answer">GTA 6 features <strong>2 major story heists</strong>: <em>The Cartel Heist: Sinfrontera National Bank</em> (Chapter 3 paying <strong>$120,000</strong>) and the <em>VCIA Takedown: Vice City Airport Heist</em> (Chapter 4 finale paying <strong>$250,000</strong>). Across Leonida's free-roam world, there are also <strong>8 Big Banks</strong> (paying up to $205,000), <strong>14 Small Banks</strong>, <strong>20 Jewelry Stores across Leonida</strong>, <strong>99 Towable ATMs</strong>, and <strong>40 Safes</strong>.</div>
+                <div class="faq-answer">GTA 6 features <strong>2 major story heists</strong>: <em>The Cartel Heist: Sinfrontera National Bank</em> (Chapter 3, third-party reported range <strong>~$100K loud / $120K baseline / up to $150K stealth</strong>) and the <em>VCIA Takedown: Vice City Airport Heist</em> (Chapter 4 finale paying <strong>$250,000</strong>). Across Leonida's free-roam world, there are also <strong>8 Big Banks</strong> (paying up to $205,000), <strong>14 Small Banks</strong>, <strong>20 Jewelry Stores across Leonida</strong>, <strong>99 Towable ATMs</strong>, and <strong>40 Safes</strong>.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-question">Does GTA 6 have 60 FPS or GTA 6 Online at launch? <span>+</span></div>
@@ -890,7 +902,7 @@
         <div class="footer-top-brand">
             <div>
                 <a href="/" class="footer-brand-logo" aria-label="GTA 6 Heist Guide Home">
-                    <img src="/assets/images/logo.webp" alt="GTA 6 Heist Guide" class="footer-brand-logo-img" width="688" height="110" loading="eager" decoding="async">
+                    <img src="/assets/images/logo.webp" alt="GTA 6 Heist Guide" class="footer-brand-logo-img" width="688" height="110" loading="lazy" decoding="async" fetchpriority="low">
                 </a>
                 <p style="color:#64748b; font-size:0.85rem; margin:0.55rem 0 0; max-width:480px; line-height:1.5;">
                     The comprehensive Grand Theft Auto VI heist guide, interactive Leonida Map, 15-slot Save Planner, and live World Database.
@@ -977,9 +989,9 @@
         </div>
     </div>
 </footer>
-<script src="/assets/js/gta6-progress-store.js"></script>
-<script src="/js/affiliates.js?v=20261130_awin1"></script>
-<script src="/site-config.js?v=20261125_p331c"></script>
+<script src="/assets/js/gta6-progress-store.js" defer></script>
+<script src="/js/affiliates.js?v=20261130_awin1" defer></script>
+<script src="/site-config.js?v=20261125_p331c" defer></script>
 <script src="/assets/main.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -999,32 +1011,95 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('gta6-progress-updated', syncHomeBadges);
   }
 
-  // Hydrate exact live World Database counts from /data/*.json (never invented)
-  var dbFeeds = [
-    { id: 'homeDbCountProperties', url: '/data/properties.json?v=20261124_p26', suffix: 'ENTRIES' },
-    { id: 'homeDbCountAnimals', url: '/data/animals.json?v=20261124_p26', format: function(data) {
-      var verifiedShots = data.items.filter(function(item) {
-        return item.gta6PresenceConfirmed === true && item.isRealWorldReference !== true;
-      }).length;
-      return data.items.length + ' CATALOGUED \u00b7 ' + verifiedShots + ' VERIFIED GTA VI';
-    } },
-    { id: 'homeDbCountVehicles', url: '/data/vehicles.json?v=20261124_p26', suffix: 'VEHICLES' },
-    { id: 'homeDbCountWeapons', url: '/data/weapons.json?v=20261124_p26', suffix: 'WEAPONS' },
-    { id: 'homeDbCountGunStores', url: '/data/gun-stores.json?v=20261124_p26', suffix: 'GUN STORES' },
-    { id: 'homeDbCountRadio', url: '/data/radio.json?v=20261124_p26', suffix: 'STATIONS' }
-  ];
-  dbFeeds.forEach(function(feed) {
-    var el = document.getElementById(feed.id);
-    if (!el) return;
-    fetch(feed.url)
-      .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(data) {
-        if (data && Array.isArray(data.items) && data.items.length) {
-          el.textContent = feed.format ? feed.format(data) : data.items.length + ' ' + feed.suffix;
-        }
-      })
-      .catch(function() {});
-  });
+  // Defer below-the-fold World DB counts & Discoveries hydration until after load/idle so mobile FCP/LCP stays prioritized
+  function runBelowFoldHydration() {
+    var dbFeeds = [
+      { id: 'homeDbCountProperties', url: '/data/properties.json?v=20261124_p26', suffix: 'ENTRIES' },
+      { id: 'homeDbCountAnimals', url: '/data/animals.json?v=20261124_p26', format: function(data) {
+        var verifiedShots = data.items.filter(function(item) {
+          return item.gta6PresenceConfirmed === true && item.isRealWorldReference !== true;
+        }).length;
+        return data.items.length + ' CATALOGUED \u00b7 ' + verifiedShots + ' VERIFIED GTA VI';
+      } },
+      { id: 'homeDbCountVehicles', url: '/data/vehicles.json?v=20261124_p26', suffix: 'VEHICLES' },
+      { id: 'homeDbCountWeapons', url: '/data/weapons.json?v=20261124_p26', suffix: 'WEAPONS' },
+      { id: 'homeDbCountGunStores', url: '/data/gun-stores.json?v=20261124_p26', suffix: 'GUN STORES' },
+      { id: 'homeDbCountRadio', url: '/data/radio.json?v=20261124_p26', suffix: 'STATIONS' }
+    ];
+    dbFeeds.forEach(function(feed) {
+      var el = document.getElementById(feed.id);
+      if (!el) return;
+      fetch(feed.url)
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (data && Array.isArray(data.items) && data.items.length) {
+            el.textContent = feed.format ? feed.format(data) : data.items.length + ' ' + feed.suffix;
+          }
+        })
+        .catch(function() {});
+    });
+
+    var discGrid = document.getElementById('homeDiscoveriesGrid');
+    if (discGrid) {
+      function escH(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function discBadgeCls(st) {
+        var low = String(st || '').toLowerCase();
+        if (low.indexOf('confirm') !== -1) return 'verify-confirmed';
+        if (low.indexOf('community') !== -1) return 'verify-community';
+        if (low.indexOf('test') !== -1) return 'verify-testing';
+        return 'verify-unverified';
+      }
+      var catColors = ['var(--neon-cyan)', 'var(--neon-green)', 'var(--neon-yellow)', 'var(--neon-pink)'];
+      fetch('/data/discoveries.json?v=20261124')
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (!data || !Array.isArray(data.items) || !data.items.length) return;
+          var dates = data.items.map(function(i) { return String(i.date || ''); }).filter(Boolean).sort();
+          var latestItemDate = dates.length ? dates[dates.length - 1] : (data.updated || '');
+          var todayIso = new Date().toISOString().slice(0, 10);
+          var dateEl = document.getElementById('homeDiscoveriesDate');
+          var headingEl = document.getElementById('homeDiscoveriesHeading');
+          if (dateEl && latestItemDate) dateEl.textContent = 'Logged through ' + latestItemDate;
+          if (headingEl) headingEl.textContent = (latestItemDate === todayIso) ? 'New Discoveries Today' : 'Latest Verified Discoveries';
+          var featured = data.items.filter(function(i) { return i.featuredToday; });
+          var topItems = (featured.length >= 4 ? featured : data.items).slice(0, 4);
+          discGrid.innerHTML = topItems.map(function(item, idx) {
+            var st = item.verificationStatus || item.badge || 'Confirmed';
+            var desc = item.description || item.summary || '';
+            var href = item.readMoreUrl || item.link || '/gta-6-discoveries/';
+            var accent = catColors[idx % catColors.length];
+            return '<article class="home-disc-card">' +
+              '<div>' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; margin-bottom:0.4rem;">' +
+                  '<span class="verify-badge ' + discBadgeCls(st) + '">' + escH(st) + '</span>' +
+                  '<span style="font-family:var(--font-mono); font-size:0.68rem; color:#94a3b8;">' + escH(item.date) + '</span>' +
+                '</div>' +
+                '<div style="font-size:0.7rem; color:' + accent + '; font-weight:800; margin-bottom:0.2rem;">' + escH(item.category) + '</div>' +
+                '<h3 style="color:#fff; font-size:0.94rem; margin:0 0 0.35rem; line-height:1.3;">' + escH(item.title) + '</h3>' +
+                '<p style="color:#94a3b8; font-size:0.77rem; margin:0; line-height:1.45;">' + escH(desc) + '</p>' +
+              '</div>' +
+              '<a href="' + escH(href) + '" style="color:' + accent + '; font-size:0.76rem; font-weight:800; text-decoration:none; margin-top:0.6rem;">Read More &rarr;</a>' +
+            '</article>';
+          }).join('');
+        })
+        .catch(function() {});
+    }
+  }
+
+  function scheduleBelowFoldHydration() {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(runBelowFoldHydration, { timeout: 1500 });
+    } else {
+      setTimeout(runBelowFoldHydration, 300);
+    }
+  }
+  if (document.readyState === 'complete') {
+    scheduleBelowFoldHydration();
+  } else {
+    window.addEventListener('load', scheduleBelowFoldHydration, { once: true });
+  }
 
   // Hydrate browser-local "Continue Where You Left Off" bar (zero cookies, zero login)
   (function() {
@@ -1048,57 +1123,6 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     } catch (e) {}
   })();
-
-  // Hydrate LATEST VERIFIED DISCOVERIES cleanly from /data/discoveries.json (data-driven date, never fabricated)
-  var discGrid = document.getElementById('homeDiscoveriesGrid');
-  if (discGrid) {
-    function escH(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-    function discBadgeCls(st) {
-      var low = String(st || '').toLowerCase();
-      if (low.indexOf('confirm') !== -1) return 'verify-confirmed';
-      if (low.indexOf('community') !== -1) return 'verify-community';
-      if (low.indexOf('test') !== -1) return 'verify-testing';
-      return 'verify-unverified';
-    }
-    var catColors = ['var(--neon-cyan)', 'var(--neon-green)', 'var(--neon-yellow)', 'var(--neon-pink)'];
-    fetch('/data/discoveries.json?v=20261124')
-      .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(data) {
-        if (!data || !Array.isArray(data.items) || !data.items.length) return;
-        var dates = data.items.map(function(i) { return String(i.date || ''); }).filter(Boolean).sort();
-        var latestItemDate = dates.length ? dates[dates.length - 1] : (data.updated || '');
-        var todayIso = new Date().toISOString().slice(0, 10);
-        var dateEl = document.getElementById('homeDiscoveriesDate');
-        var headingEl = document.getElementById('homeDiscoveriesHeading');
-        var heroUpdated = document.getElementById('homeDataUpdatedBadge');
-        if (dateEl && latestItemDate) dateEl.textContent = 'Latest: ' + latestItemDate;
-        if (headingEl) headingEl.textContent = (latestItemDate === todayIso) ? 'New Discoveries Today' : 'Latest Verified Discoveries';
-        if (heroUpdated && latestItemDate) heroUpdated.textContent = 'UPDATED ' + latestItemDate;
-        var featured = data.items.filter(function(i) { return i.featuredToday; });
-        var topItems = (featured.length >= 4 ? featured : data.items).slice(0, 4);
-        discGrid.innerHTML = topItems.map(function(item, idx) {
-          var st = item.verificationStatus || item.badge || 'Confirmed';
-          var desc = item.description || item.summary || '';
-          var href = item.readMoreUrl || item.link || '/gta-6-discoveries/';
-          var accent = catColors[idx % catColors.length];
-          return '<article class="home-disc-card">' +
-            '<div>' +
-              '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; margin-bottom:0.4rem;">' +
-                '<span class="verify-badge ' + discBadgeCls(st) + '">' + escH(st) + '</span>' +
-                '<span style="font-family:var(--font-mono); font-size:0.68rem; color:#94a3b8;">' + escH(item.date) + '</span>' +
-              '</div>' +
-              '<div style="font-size:0.7rem; color:' + accent + '; font-weight:800; margin-bottom:0.2rem;">' + escH(item.category) + '</div>' +
-              '<h3 style="color:#fff; font-size:0.94rem; margin:0 0 0.35rem; line-height:1.3;">' + escH(item.title) + '</h3>' +
-              '<p style="color:#94a3b8; font-size:0.77rem; margin:0; line-height:1.45;">' + escH(desc) + '</p>' +
-            '</div>' +
-            '<a href="' + escH(href) + '" style="color:' + accent + '; font-size:0.76rem; font-weight:800; text-decoration:none; margin-top:0.6rem;">Read More &rarr;</a>' +
-          '</article>';
-        }).join('');
-      })
-      .catch(function() {});
-  }
 });
 </script>
 <script src="/assets/js/site-status.js" defer></script>

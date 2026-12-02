@@ -10,7 +10,7 @@
  * 5. Robots meta directives / accidental noindex + max-image-preview:large + robots.txt
  * 6. Valid public/image-sitemap.xml, existing local image files, and HTML <img> alt tags
  * 7. Broken internal links (excluding intentionally non-indexable utility/search pages)
- * 8. Monetization & quality guardrails (ZERO whop.com, ZERO G FUEL, 4 Amazon cards on homepage)
+ * 8. Monetization & quality guardrails (ZERO whop.com, ZERO G FUEL, ZERO active Amazon monetization)
  *
  * Output strictly separated into:
  * - FATAL ERRORS (exit code 1 — blocks deployment)
@@ -381,11 +381,35 @@ function runAudit() {
     }
   }
 
-  // 5. Homepage monetization & structure guardrail: 4 unboxed Amazon cards visible
+  // 5. Sitewide guardrail: no active Amazon affiliate links or disclosures.
   const homeHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'index.html'), 'utf-8');
-  const amazonTagMatches = homeHtml.match(/gta6heistguid-20/g) || [];
-  if (amazonTagMatches.length < 4) {
-    fatal.push(`[GUARDRAIL] Expected 4+ Amazon affiliate references on homepage, found ${amazonTagMatches.length}`);
+  const htmlFiles = [];
+  const walkAllHtml = (directory) => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const fullPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) walkAllHtml(fullPath);
+      else if (entry.isFile() && entry.name.endsWith('.html')) htmlFiles.push(fullPath);
+    }
+  };
+  walkAllHtml(PUBLIC_DIR);
+  const activeAmazonPlacements = [];
+  for (const htmlFile of htmlFiles) {
+    const html = fs.readFileSync(htmlFile, 'utf-8');
+    if (/As an Amazon Associate|\bdata-amazon-link\b|\bdata-aff-partner\s*=\s*['"]amazon['"]/i.test(html)) {
+      activeAmazonPlacements.push(path.relative(PUBLIC_DIR, htmlFile));
+    }
+    for (const anchor of html.matchAll(/<a\b[^>]*>/gi)) {
+      const tag = anchor[0];
+      const href = tag.match(/\bhref\s*=\s*['"]([^'"]+)['"]/i)?.[1] || '';
+      const rel = tag.match(/\brel\s*=\s*['"]([^'"]+)['"]/i)?.[1] || '';
+      if (/(?:amazon\.|amzn\.to)/i.test(href) &&
+          (/[?&]tag=/i.test(href) || /\bsponsored\b/i.test(rel))) {
+        activeAmazonPlacements.push(path.relative(PUBLIC_DIR, htmlFile));
+      }
+    }
+  }
+  if (activeAmazonPlacements.length) {
+    fatal.push(`[GUARDRAIL] Active Amazon monetization remains in: ${[...new Set(activeAmazonPlacements)].join(', ')}`);
   }
 
   info.push(`Primary HTML pages audited: ${checkedPrimaryPages}`);

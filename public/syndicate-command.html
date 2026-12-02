@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="robots" content="noindex, follow">
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="noindex, nofollow" name="robots"/>
+<meta name="robots" content="noindex, nofollow"/>
 <title>Syndicate Owner Email &amp; Marketing Command Center | GTA 6 Heist Guide</title>
 <link href="/assets/style.css?v=20261125_p33" rel="stylesheet"/>
 <script>
         async function loadSubscribers() {
-            const key = document.getElementById('adminKeyInput').value.trim();
             const status = document.getElementById('cmdStatus');
             const tbody = document.getElementById('subscribersTbody');
-            status.innerText = 'Querying Real-Time Database database...';
+            status.innerText = 'Querying Real-Time Database (Cloudflare Access)...';
             try {
-                const res = await fetch('/api/subscribe?list=1&key=' + encodeURIComponent(key));
-                const data = await res.json();
+                const res = await fetch('/api/cd-admin/subscribers', { credentials: 'same-origin' });
+                const data = await res.json().catch(() => ({}));
                 if (!res.ok || !data.ok) {
-                    status.innerHTML = '<span style="color:var(--neon-pink);">Failed or unauthorized: ' + (data.error || res.status) + '</span>';
+                    status.innerHTML = '<span style="color:var(--neon-pink);">Cloudflare Access required (' + res.status + '): ' + (data.error || 'Unauthorized.') + '</span>';
                     return;
                 }
                 document.getElementById('rawSubCount').innerText = data.rawCount;
@@ -42,21 +40,19 @@
         }
 
         function downloadCsv() {
-            const key = document.getElementById('adminKeyInput').value.trim();
-            window.location.href = '/api/subscribe?export=csv&key=' + encodeURIComponent(key);
+            window.location.href = '/api/cd-admin/subscribers?export=csv';
         }
 
         async function loadAffiliateClicks() {
-            const key = document.getElementById('adminKeyInput').value.trim();
             const status = document.getElementById('clickProofStatus');
             const grid = document.getElementById('cmdPartnerClicksGrid');
             const tbody = document.getElementById('cmdRecentClicksTbody');
-            if (status) status.innerText = 'Loading D1 affiliate click proof...';
+            if (status) status.innerText = 'Loading D1 affiliate click proof (Cloudflare Access)...';
             try {
-                const res = await fetch('/api/clicks?key=' + encodeURIComponent(key));
-                const data = await res.json();
+                const res = await fetch('/api/cd-admin/affiliate-report', { credentials: 'same-origin' });
+                const data = await res.json().catch(() => ({}));
                 if (!res.ok || !data.ok) {
-                    if (status) status.innerHTML = '<span style="color:var(--neon-pink);">Failed or unauthorized: ' + (data.error || res.status) + '</span>';
+                    if (status) status.innerHTML = '<span style="color:var(--neon-pink);">Cloudflare Access required (' + res.status + '): ' + (data.error || 'Unauthorized.') + '</span>';
                     return;
                 }
                 const byP = data.byPartner || {};
@@ -64,9 +60,7 @@
                 const totalEl = document.getElementById('cmdTotalClicksCount');
                 if (totalEl) totalEl.innerText = Number(data.totalClicks || 0).toLocaleString();
                 const labels = [
-                    ['amazon', 'Amazon'],
                     ['g2a', 'G2A'],
-                    
                     ['exitlag', 'ExitLag'],
                     ['whop', 'Whop'],
                     ['getapexlocal', 'GetApexLocal'],
@@ -97,12 +91,11 @@
         }
 
         async function loadContactInquiries() {
-            const key = document.getElementById('adminKeyInput').value.trim();
             const tbody = document.getElementById('cmdInquiriesTbody');
             if (!tbody) return;
             try {
-                const res = await fetch('/api/contact?key=' + encodeURIComponent(key));
-                const data = await res.json();
+                const res = await fetch('/api/cd-admin/contact-inquiries', { credentials: 'same-origin' });
+                const data = await res.json().catch(() => ({}));
                 if (!res.ok || !data.ok) return;
                 tbody.innerHTML = (data.inquiries || []).map(q => `
                     <tr>
@@ -250,14 +243,11 @@
 <p style="color:var(--text-muted); margin-bottom:1.5rem;">
             Every player who unlocks the free VIP Blueprint Pack or Mastermind badge saves straight to your Real-Time Database database. Export CSV anytime for Brevo, Mailchimp, Beehiiv, or Resend email blasts!
         </p>
-<div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end; margin-bottom:1.5rem;">
-<div class="form-group" style="margin-bottom:0; flex:1 1 240px;">
-<label>Admin Access Key (Default: syndicateadmin)</label>
-<input class="form-input" id="adminKeyInput" type="text" value="syndicateadmin"/>
-</div>
+<div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center; margin-bottom:1.5rem;">
+<span class="user-badge badge-hacker" style="margin:0;">🔒 Protected by Cloudflare Access (/api/cd-admin/*)</span>
 <button class="btn btn-secondary" onclick="loadAllOwnerData()" type="button">🔄 Load All D1 Records</button>
 <button class="btn btn-primary" onclick="downloadCsv()" type="button">📥 Export VIP Email Subscribers (.CSV)</button>
-<button class="btn btn-amber" onclick="GTA6.OwnerDrawer.openDrawer(document.getElementById('adminKeyInput').value.trim())" type="button">🎛️ Open Owner Command Drawer</button>
+<button class="btn btn-amber" onclick="GTA6.OwnerDrawer.openDrawer()" type="button">🎛️ Open Owner Command Drawer</button>
 </div>
 <div id="cmdStatus" style="margin-bottom:1rem; font-size:0.9rem; color:var(--neon-cyan);"></div>
 <div class="profile-stats-row" style="margin-bottom:1.5rem;">
@@ -362,8 +352,8 @@
 </section>
 <!-- PRE-WRITTEN EMAIL BLAST TEMPLATES -->
 <section class="tool-box">
-<h2 style="color:var(--neon-cyan); margin-bottom:0.5rem;">Ready-to-Send Monetized Email Newsletter Templates</h2>
-<p style="color:var(--text-muted); margin-bottom:1.5rem;">Copy these high-converting sequences to monetize your list with <strong>CutFlow Pro (50% commission)</strong>, <strong>G2A Keys</strong>, <strong>ExitLag</strong>, and <strong>Amazon Gear</strong>.</p>
+<h2 style="color:var(--neon-cyan); margin-bottom:0.5rem;">Ready-to-Send Partner Newsletter Templates</h2>
+<p style="color:var(--text-muted); margin-bottom:1.5rem;">Copy these sequences to share <strong>CutFlow Pro</strong>, <strong>G2A Keys</strong>, and <strong>ExitLag</strong> with your audience.</p>
 <div class="grid" style="grid-template-columns:1fr; gap:1.5rem;">
 <div class="card">
 <h3 class="card-title">Template 1: Creator Tools Blast (CutFlow Pro + ClipBounty — $24.50-$89.50/sale)</h3>
@@ -381,8 +371,8 @@ gta6heistguide.com Syndicate</textarea>
 <button class="btn btn-secondary" onclick="GTA6.copyText(document.getElementById('emailTpl1').value, 'Email Template 1')" style="margin-top:0.75rem;" type="button">📋 Copy Creator Email Blast</button>
 </div>
 <div class="card">
-<h3 class="card-title">Template 2: Launch Week Security &amp; Discount Keys &amp; Gear (G2A, ExitLag &amp; Amazon)</h3>
-<textarea class="form-textarea" id="emailTpl2" readonly="" rows="9">Subject: [WEEKLY META] Protect your Online lobbies + Save on GTA 6 Keys &amp; SSDs
+<h3 class="card-title">Template 2: Launch Week Security &amp; Discount Keys (G2A and ExitLag)</h3>
+<textarea class="form-textarea" id="emailTpl2" readonly="" rows="9">Subject: [WEEKLY META] Protect your Online lobbies + Compare GTA 6 Keys
 
 What's up Syndicate,
 
@@ -391,9 +381,8 @@ Before Friday heist squads drop into Leonida, run through this 60-second prep ch
 1) Lock Your Heist Squad Cut Split: https://www.gta6heistguide.com/heist-planner
 2) Compare Pre-Order Keys Before Prices Jump:
    - G2A Verified Reflink: https://www.g2a.com/n/reflink-4094b9aab5
-3) Upgrade Storage (Gen4 7,450 MB/s NVMe + Pro Controllers):
-   - Samsung 990 PRO SSD &amp; DualSense Edge: https://www.gta6heistguide.com/affiliates-gear.html
-4) Prevent Peer-to-Peer Lobby DDoS Drops: Check our recommended Low-Ping Gaming VPN setup on our Gear portal!
+3) Review console and PC hardware specifications: https://www.gta6heistguide.com/gta-6-settings/
+4) Prevent Peer-to-Peer Lobby DDoS Drops: Review low-ping routing options for supported PC games.
 
 Open the Interactive Leonida Map: https://www.gta6heistguide.com/interactive-map</textarea>
 <button class="btn btn-secondary" onclick="GTA6.copyText(document.getElementById('emailTpl2').value, 'Email Template 2')" style="margin-top:0.75rem;" type="button">📋 Copy Affiliate Weekly Blast</button>

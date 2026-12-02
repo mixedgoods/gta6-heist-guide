@@ -3,6 +3,7 @@
 // Cloudflare Access is tested with a locally generated RSA key and a stubbed JWKS fetch. Turnstile is stubbed.
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -761,5 +762,6 @@ globalThis.fetch = realFetch;
 const pass = results.filter((r) => r.result === "PASS").length, fail = results.length - pass;
 for (const r of results) console.log(`${r.result}  ${r.id}  ${r.name}${r.detail ? "  -> " + r.detail : ""}`);
 console.log(`\n${pass}/${results.length} passed, ${fail} failed`);
-fs.writeFileSync(path.join(here, "last-run.json"), JSON.stringify({ at: new Date().toISOString(), results }, null, 2));
+const reportPath = process.env.CD_TEST_REPORT_PATH || path.join(os.tmpdir(), "gta6hg-community-discoveries-last-run.json");
+fs.writeFileSync(reportPath, JSON.stringify({ at: new Date().toISOString(), results }, null, 2));
 process.exit(fail ? 1 : 0);

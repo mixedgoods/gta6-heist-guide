@@ -170,8 +170,8 @@ for (const htmlFile of htmlFiles) {
   const html = fs.readFileSync(htmlFile, "utf8");
   slotCount += (html.match(/data-aff-slot="/g) || []).length;
 }
-assert.equal(slotCount, 38, "all 38 dynamic affiliate slots must remain mounted (Filmora slots removed per owner request)");
-assert.equal(slots.length, 38, "test DOM must represent all 38 dynamic slots");
+assert.equal(slotCount, 30, "all 30 dynamic affiliate slots must remain mounted (Filmora and empty gaming-gear slots removed)");
+assert.equal(slots.length, 30, "test DOM must represent all 30 dynamic slots");
 for (const pageSlots of slotGroups) {
   currentSlots = pageSlots;
   cards.mountAll();

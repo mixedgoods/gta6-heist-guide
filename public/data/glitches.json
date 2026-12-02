@@ -1,8 +1,8 @@
 {
   "feed_title": "GTA 6 Verified Launch Glitches, Money Loops & Walkthrough Videos",
-  "last_synced": "2026-11-21T16:56:49.649Z",
-  "pinned_count": 6,
-  "total_count": 27,
+  "last_synced": "2026-12-01T00:00:00.000Z",
+  "pinned_count": 7,
+  "total_count": 28,
   "items": [
     {
       "id": "glitch-apollo-red-barn",
@@ -258,6 +258,44 @@
           "status": "Unverified",
           "version": "Build 01.002.001",
           "note": "Logged as Unverified while awaiting independent in-game confirmation."
+        }
+      ]
+    },
+    {
+      "id": "glitch-stash-bag-duplication",
+      "pinned": true,
+      "type": "glitch",
+      "title": "7. Crouched Stash-Bag Duplication Glitch (Third-Party Reported)",
+      "badge": "⚪ UNVERIFIED • THIRD-PARTY REPORTED (PATCH 1.003.000)",
+      "meta": "Story Mode Stash Bag + Fence Cashout (~$60K–$100K+ Reported Cap)",
+      "summary": "Third-party outlets (GamesRadar, PC Gamer, GTABoom, ComicBook) report a crouched weapon-wheel Circle/B Stash Bag drop glitch on Patch 1.003.000. Remains strictly Unverified until independently tested on the current game patch.",
+      "steps": [
+        "THIRD-PARTY REPORTED ONLY — NOT TESTED IN-HOUSE ON CURRENT PATCH. Lock an isolated manual save (Slot #15) before testing anything.",
+        "Per GamesRadar, PC Gamer & ComicBook reports (Patch 1.003.000): crouch while holding a loaded Stash Bag, open the weapon wheel, and tap Circle (PS5) or B (Xbox) to drop without moving the left analog stick.",
+        "Third-party guides note carrying stacked loot to an unlocked Stolen-Goods Fence for payout (reported ~$60K–$100K+ cap depending on patch state), though reproducibility on newer patches is unconfirmed."
+      ],
+      "url": "/gta-6-glitches/#glitch-stash-bag-duplication",
+      "trackerUrl": "/gta-6-glitches/#glitch-stash-bag-duplication",
+      "pinId": "fence-yasmani",
+      "source": "Third-Party Reported: GamesRadar, PC Gamer, GTABoom",
+      "date": "2026-12-01",
+      "timestamp": "2026-12-01T00:00:00.000Z",
+      "status": "Unverified",
+      "platformSpecific": false,
+      "platform": "PS5 & Xbox Series X|S (Not tested in-house)",
+      "gameVersion": "Reported Patch 1.003.000 (Current patch unverified)",
+      "lastTestedDate": "Unverified (Pending current-patch test)",
+      "sourceEvidence": {
+        "label": "Third-Party Reporting — Unverified on Current Patch",
+        "url": "https://www.gta6heistguide.com/gta-6-glitches/#glitch-stash-bag-duplication",
+        "summary": "Documented from GamesRadar, PC Gamer, GTABoom, and ComicBook Patch 1.003.000 coverage. Kept strictly Unverified until independently playtested on the current patch."
+      },
+      "statusHistory": [
+        {
+          "date": "2026-12-01",
+          "status": "Unverified",
+          "version": "Patch 1.003.000 (Third-Party Report)",
+          "note": "Added from third-party competitor reports; status remains strictly Unverified pending independent current-patch verification."
         }
       ]
     },

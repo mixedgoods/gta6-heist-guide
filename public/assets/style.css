@@ -2119,25 +2119,6 @@ html, body {
   font-weight: 800;
   font-family: var(--font-mono);
 }
-.btn-deal-amazon {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #000 !important;
-  font-weight: 900;
-  border: none;
-  border-radius: 6px;
-  padding: 0.6rem 1rem;
-  font-size: 0.82rem;
-  text-align: center;
-  text-decoration: none;
-  display: block;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
-}
-.btn-deal-amazon:hover {
-  background: linear-gradient(135deg, #fbbf24, #f59e0b);
-  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
-  transform: translateY(-1px);
-}
 .btn-deal-g2a {
   background: linear-gradient(135deg, #0284c7, #0369a1);
   color: #fff !important;
@@ -3526,7 +3507,6 @@ body.has-ticker .bookmarks-fab {
 .syndicate-aff-bar a[data-aff-partner="g2a"] { color: var(--neon-yellow); }
 .syndicate-aff-bar a[data-aff-partner="exitlag"] { color: var(--neon-green); }
 .syndicate-aff-bar a[data-aff-partner="gumroad"] { color: var(--neon-cyan); }
-.syndicate-aff-bar a[data-aff-partner="amazon"] { color: #fbbf24; }
 .syndicate-aff-bar .aff-sep {
   color: rgba(255, 255, 255, 0.25);
   user-select: none;
@@ -3747,33 +3727,6 @@ body.has-ticker .bookmarks-fab {
 .navbar .brand-logo:hover .brand-logo-img {
   transform: scale(1.02);
   filter: drop-shadow(0 0 10px rgba(255, 42, 141, 0.65)) drop-shadow(0 0 18px rgba(0, 240, 255, 0.5));
-}
-.navbar .brand-logo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    transparent 38%,
-    rgba(255, 255, 255, 0.55) 48%,
-    rgba(0, 240, 255, 0.35) 52%,
-    transparent 62%,
-    transparent 100%
-  );
-  background-size: 260% 100%;
-  background-position: 100% 0;
-  opacity: 0;
-  -webkit-mask-image: url('/assets/images/logo.webp');
-  mask-image: url('/assets/images/logo.webp');
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  animation: logoLightSweep 6s ease-in-out infinite;
 }
 
 /* =========================================================================
@@ -4087,7 +4040,7 @@ body.has-ticker .bookmarks-fab {
 }
 
 /* =========================================================================
-   SYNDICATE v3.4 — BALANCED 6-TAB SINGLE-ROW NAV, DROPDOWNS, 4-CARD AMAZON GRID,
+   SYNDICATE v3.4 — BALANCED 6-TAB SINGLE-ROW NAV, DROPDOWNS, 4-CARD FEATURE GRID,
    UNIFIED PROGRESS TOOLBAR & RESET MODAL, VERIFICATION BADGES
    ========================================================================= */
 .navbar .nav-dropdown {
@@ -4310,23 +4263,6 @@ body.has-ticker .bookmarks-fab {
   .navbar .nav-links.open .nav-dropdown.is-open > .nav-dropdown-menu {
     display: flex !important;
     flex-direction: column !important;
-  }
-}
-
-/* UNBOXED 4-CARD AMAZON PRO HARDWARE GRID */
-.amazon-gear-4grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-@media (max-width: 1024px) {
-  .amazon-gear-4grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 560px) {
-  .amazon-gear-4grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -4829,6 +4765,18 @@ footer .footer-disclaimer code {
   background: #0a0f1d;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   flex-shrink: 0;
+}
+.aff-media--awin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+.aff-media--awin img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .aff-media--cover img {
   width: 100%;
@@ -5460,7 +5408,7 @@ footer .footer-disclaimer code {
   z-index: 2;
 }
 
-/* Transparent Dark Product Stage for Amazon Hardware Gallery */
+/* Transparent dark stage for licensed product photography */
 .gear-studio-stage {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -5805,6 +5753,8 @@ footer .footer-disclaimer code {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
     background: rgba(255, 255, 255, 0.05) !important;
     border: 1px solid rgba(0, 240, 255, 0.3) !important;
     color: #f1f5f9 !important;
@@ -5840,6 +5790,10 @@ footer .footer-brand-logo:hover .footer-brand-logo-img {
 }
 
 /* 2. SHARED NATIVE AFFILIATE & CLEAN DARK PRODUCT-INFO CARDS (v23) */
+[data-aff-slot][hidden] {
+  display: none !important;
+}
+
 .aff-card {
   background: linear-gradient(160deg, rgba(13, 18, 32, 0.97), rgba(8, 11, 21, 0.99));
   border: 1px solid rgba(148, 163, 184, 0.18);
@@ -6039,7 +5993,7 @@ footer .footer-brand-logo:hover .footer-brand-logo-img {
   padding-bottom: 0.14rem;
 }
 
-/* Compact vertical proportions for Standard 2-Card & 4-Card Amazon Tiles */
+/* Compact vertical proportions for standard affiliate tiles */
 .aff-card--standard .aff-media {
   aspect-ratio: 16 / 7.5;
   max-height: 168px;
@@ -6445,7 +6399,7 @@ footer .footer-brand-logo:hover .footer-brand-logo-img {
 
 
 
-/* === AMAZON AFFILIATE & PRODUCT CARD SYSTEM EXPANSION (TASK 3 & 4) === */
+/* === MERCHANT-NEUTRAL AFFILIATE & PRODUCT CARD STYLES === */
 .aff-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -6514,18 +6468,6 @@ footer .footer-brand-logo:hover .footer-brand-logo-img {
   margin-right: 0.25rem;
 }
 
-.aff-cta--amazon {
-  background: linear-gradient(135deg, #ff9900, #e67a00);
-  color: #0b0f19 !important;
-  font-weight: 900;
-  text-shadow: none;
-  box-shadow: 0 4px 14px rgba(255, 153, 0, 0.28);
-}
-.aff-cta--amazon:hover {
-  background: linear-gradient(135deg, #ffac33, #ff9900);
-  box-shadow: 0 6px 20px rgba(255, 153, 0, 0.45);
-  transform: translateY(-1px);
-}
 .aff-disclosure-tag--sponsored {
   background: rgba(255, 153, 0, 0.12);
   border-color: rgba(255, 153, 0, 0.35);
@@ -6764,24 +6706,6 @@ footer .footer-brand-logo:hover .footer-brand-logo-img {
   font-weight: 900;
   margin-right: 0.2rem;
 }
-.aff-price-note {
-  font-size: 0.69rem;
-  line-height: 1.35;
-  color: #94a3b8;
-  text-align: center;
-  margin-bottom: 0.12rem;
-}
-.aff-cta--amazon {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
-  color: #0b0f19 !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.01em;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
-}
-.aff-cta--amazon:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.42);
-}
 .aff-hub-inline-link {
   color: var(--neon-cyan);
   font-weight: 800;
@@ -6822,5 +6746,16 @@ footer .footer-brand-logo:hover .footer-brand-logo-img {
     max-height: 190px;
     border-right: none;
     border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    background-attachment: scroll;
+  }
+  .navbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(9, 7, 16, 0.98);
   }
 }

@@ -1,8 +1,8 @@
 {
   "_note": "Single source of truth for the site-wide verification timestamp and build labels. Counts (map pins, property records) are derived at runtime from map-pins.json and properties.json by assets/js/site-status.js. Update lastVerified only after actually re-checking the site data.",
-  "lastVerified": "2026-11-23",
-  "lastVerifiedLabel": "November 23, 2026",
-  "lastVerifiedShort": "Nov 23, 2026",
+  "lastVerified": "2026-12-01",
+  "lastVerifiedLabel": "December 1, 2026",
+  "lastVerifiedShort": "Dec 1, 2026",
   "storyModeStatus": "Story Mode: LIVE · GTA 6 Online: No official release date announced",
   "platforms": "PlayStation 5 and Xbox Series X|S",
   "build": {
@@ -14,5 +14,7 @@
       "classification": "INDEPENDENTLY REPORTED (single reported source; no official Rockstar patch notes published as of the verification date)",
       "adoptedAsCurrent": false
     }
-  }
+  },
+  "lastCheckSucceeded": true,
+  "lastCheckedUtc": "2026-12-01T13:55:20Z"
 }

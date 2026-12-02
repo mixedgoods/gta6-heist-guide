@@ -242,7 +242,7 @@
             <div style="flex:1 1 560px;">
                 <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap; margin-bottom:0.45rem;">
                     <span class="user-badge" style="background:rgba(0,255,136,0.16); border:1px solid var(--neon-green); color:var(--neon-green); font-size:0.72rem; font-weight:900;">
-                        🟢 LIVE · <span data-launch-day-num>VERIFIED NOV 23, 2026</span>
+                        🟢 6-HOUR MONITOR · <span data-launch-day-num>CHECKING FEED</span>
                     </span>
                     <span id="liveBuildBadge" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--neon-cyan); font-weight:800;">Build 01.002.001 &bull; PS5 &amp; Xbox Series X|S</span>
                 </div>
@@ -273,9 +273,9 @@
     <!-- AUTO-HYDRATED LIVE LAUNCH TELEMETRY KPIS -->
     <section class="intel-status-grid" aria-label="Verified Launch Counters">
         <div class="intel-kpi">
-            <div class="intel-kpi-lbl">Last Verified</div>
-            <div class="intel-kpi-val" style="color:var(--neon-green); font-size:0.95rem;" data-launch-day-num>VERIFIED NOV 23, 2026</div>
-            <div style="font-size:0.72rem; color:#94a3b8; margin-top:0.15rem;">Story Mode Active</div>
+            <div class="intel-kpi-lbl">Last Checked</div>
+            <div class="intel-kpi-val" style="color:var(--neon-green); font-size:0.95rem;" id="kpiLastChecked" data-launch-day-num>LIVE CHECK PENDING</div>
+            <div style="font-size:0.72rem; color:#94a3b8; margin-top:0.15rem;">6-Hour Rockstar &amp; Press Monitor</div>
         </div>
         <div class="intel-kpi">
             <div class="intel-kpi-lbl">GTA 6 Online</div>
@@ -284,25 +284,26 @@
         </div>
         <div class="intel-kpi">
             <div class="intel-kpi-lbl">Verified Map Pins</div>
-            <div class="intel-kpi-val" style="color:var(--neon-cyan);" id="kpiMapPins" data-pin-count>174</div>
+            <div class="intel-kpi-val" style="color:var(--neon-cyan);" id="kpiMapPins" data-pin-count>188</div>
             <div style="font-size:0.72rem; color:#94a3b8; margin-top:0.15rem;">Heists, Props &amp; Wildlife</div>
         </div>
         <div class="intel-kpi">
             <div class="intel-kpi-lbl">Cheats &amp; Glitches</div>
             <div class="intel-kpi-val" style="color:var(--neon-pink);" id="kpiCheatsGlitches"><span data-cheat-count>61</span> + 5</div>
-            <div style="font-size:0.72rem; color:#94a3b8; margin-top:0.15rem;">Counts as of last verification</div>
+            <div style="font-size:0.72rem; color:#94a3b8; margin-top:0.15rem;">Tracked Story Mode entries</div>
         </div>
     </section>
 
     <!-- VERIFIED LAUNCH DISPATCHES (POPOUT CARDS) -->
     <section aria-label="Verified GTA 6 Dispatches">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.65rem;">
-            <h2 style="color:#fff; font-size:1.3rem; margin:0;">📡 Verified Launch Dispatches &amp; Patch Intel</h2>
-            <span id="liveFeedTimestamp" style="font-family:var(--font-mono); font-size:0.74rem; color:#94a3b8;">Syncing live-feed.json...</span>
+            <h2 style="color:#fff; font-size:1.3rem; margin:0;">📡 GTA 6 News Wire &amp; Launch Dispatches</h2>
+            <span id="liveFeedTimestamp" style="font-family:var(--font-mono); font-size:0.74rem; color:#94a3b8;">Checking feed status...</span>
         </div>
 
         <div class="intel-filter-row" id="intelFilterRow">
-            <button type="button" class="intel-pill active" data-cat="ALL">All Dispatches (6)</button>
+            <button type="button" class="intel-pill active" data-cat="ALL">All Dispatches</button>
+            <button type="button" class="intel-pill" data-cat="PRESS_ALL">Rockstar &amp; Gaming Press</button>
             <button type="button" class="intel-pill" data-cat="Glitches & Cash">Glitches &amp; Cash</button>
             <button type="button" class="intel-pill" data-cat="Patches & Tech">Patches &amp; Tech</button>
             <button type="button" class="intel-pill" data-cat="Economy & Safes">Economy &amp; Safes</button>
@@ -325,7 +326,7 @@
     <span class="aff-sep">|</span>
     <a href="https://apexlocallabs.gumroad.com/l/cutflow-pro" target="_blank" rel="sponsored nofollow noopener noreferrer" data-aff-partner="gumroad">CutFlow Pro</a>
   </div>
-  <div class="syndicate-aff-bar-sub">⚡ Playing on PS5 or Xbox Series X? Pair your console with <a href="https://www.amazon.com/dp/B0C47ZX1WB?tag=gta6heistguid-20" target="_blank" rel="sponsored nofollow noopener" data-aff-partner="amazon">Samsung 990 PRO 2TB SSD</a> or <a href="https://www.amazon.com/dp/B0BDGMNF6V?tag=gta6heistguid-20" target="_blank" rel="sponsored nofollow noopener" data-aff-partner="amazon">PULSE Elite 3D Headset (Amazon)</a></div>
+
 </div>
     </div>
 
@@ -339,14 +340,14 @@
                 <p style="color:#94a3b8; font-size:0.8rem; margin:0;">Lock clean story saves on Slots 1–14 and isolate glitches on Slot 15.</p>
             </a>
             <a href="/cheats#glitches" class="card" style="text-decoration:none; color:inherit; border-color:rgba(255,184,0,0.35); margin:0;">
-                <div style="font-size:0.72rem; color:var(--neon-yellow); font-family:var(--font-mono); font-weight:800;">NOV 20–21 VERIFIED</div>
+                <div style="font-size:0.72rem; color:var(--neon-yellow); font-family:var(--font-mono); font-weight:800;">STORY MODE TRACKER</div>
                 <h3 style="color:#fff; font-size:1rem; margin:0.25rem 0;">⚡ <span data-cheat-count>61</span> Cheats &amp; 5 Glitches</h3>
                 <p style="color:#94a3b8; font-size:0.8rem; margin:0;">Phone dialer cheats + Apollo Aggregates Red Barn ~$55K money loop.</p>
             </a>
             <a href="/properties" class="card" style="text-decoration:none; color:inherit; border-color:rgba(0,240,255,0.35); margin:0;">
                 <div style="font-size:0.72rem; color:var(--neon-cyan); font-family:var(--font-mono); font-weight:800;">27 DATABASE RECORDS</div>
                 <h3 style="color:#fff; font-size:1rem; margin:0.25rem 0;">🏠 Properties &amp; Fences</h3>
-                <p style="color:#94a3b8; font-size:0.8rem; margin:0;">4 safehouses, 13 garages, and 7 fence contacts (5 goods fences + 2 vehicle buyers).</p>
+                <p style="color:#94a3b8; font-size:0.8rem; margin:0;">4 safehouses, 13 garages, 7 fence contacts (5 goods + 2 vehicle buyers), 1 family savings, and 2 unverified leads.</p>
             </a>
             <a href="/radio" class="card" style="text-decoration:none; color:inherit; border-color:rgba(255,42,141,0.35); margin:0;">
                 <div style="font-size:0.72rem; color:var(--neon-pink); font-family:var(--font-mono); font-weight:800;">23 STATIONS + 34 TRACKS</div>
@@ -362,7 +363,7 @@
 <h3 style="color:var(--neon-cyan); font-size:1.05rem; margin:1.1rem 0 0.45rem;">How to use the dispatch feed</h3>
 <ul style="color:#cbd5e1; line-height:1.7; padding-left:1.2rem; margin:0 0 0.85rem;"><li>Use the category buttons to filter dispatches: Glitches &amp; Cash, Patches &amp; Tech, Economy &amp; Safes, Story Progression, Cheats &amp; Exploits, and Radio &amp; Drops.</li><li>Open any dispatch card for the full details and a direct jump to its pin on the interactive map where one exists.</li><li>Check the build number at the top before trying an exploit: a newer patch can change or remove it.</li></ul>
 <h3 style="color:var(--neon-cyan); font-size:1.05rem; margin:1.1rem 0 0.45rem;">Where to go next</h3>
-<ul style="color:#cbd5e1; line-height:1.7; padding-left:1.2rem; margin:0 0 0.85rem;"><li><a href="/gta-6-glitches/" style="color:var(--neon-cyan); font-weight:700;">Glitch &amp; patch status tracker</a> &mdash; every tracked glitch with its status, platform and build.</li><li><a href="/cheats" style="color:var(--neon-cyan); font-weight:700;">Cheats</a> &mdash; phone-dialer codes and their verification state.</li><li><a href="/guides/gta-6-safe-codes" style="color:var(--neon-cyan); font-weight:700;">Safe codes guide</a> &mdash; every verified safe and keypad code.</li><li><a href="/gta-6-troubleshooting/" style="color:var(--neon-cyan); font-weight:700;">Troubleshooting center</a> &mdash; fixes for crashes, downloads and performance.</li><li><a href="/drops" style="color:var(--neon-cyan); font-weight:700;">Twitch drops</a> and <a href="/giveaways" style="color:var(--neon-cyan); font-weight:700;">giveaway tracker</a> &mdash; reward campaigns tied to launch.</li><li><a href="/live" style="color:var(--neon-cyan); font-weight:700;">Live companion HUD</a> &mdash; the in-session companion view.</li><li><a href="/map" style="color:var(--neon-cyan); font-weight:700;">Interactive Leonida map</a> &mdash; every verified pin referenced in the feed.</li></ul>
+<ul style="color:#cbd5e1; line-height:1.7; padding-left:1.2rem; margin:0 0 0.85rem;"><li><a href="/gta-6-glitches/" style="color:var(--neon-cyan); font-weight:700;">Glitch &amp; patch status tracker</a> &mdash; every tracked glitch with its status, platform and build.</li><li><a href="/cheats" style="color:var(--neon-cyan); font-weight:700;">Cheats</a> &mdash; phone-dialer codes and their verification state.</li><li><a href="/guides/gta-6-safe-codes" style="color:var(--neon-cyan); font-weight:700;">Safe codes guide</a> &mdash; every verified safe and keypad code.</li><li><a href="/gta-6-troubleshooting/" style="color:var(--neon-cyan); font-weight:700;">Troubleshooting center</a> &mdash; fixes for crashes, downloads and performance.</li><li><a href="/drops" style="color:var(--neon-cyan); font-weight:700;">Twitch drops &amp; giveaway tracker</a> &mdash; reward campaigns tied to launch.</li><li><a href="/live" style="color:var(--neon-cyan); font-weight:700;">Live companion HUD</a> &mdash; the in-session companion view.</li><li><a href="/map" style="color:var(--neon-cyan); font-weight:700;">Interactive Leonida map</a> &mdash; every verified pin referenced in the feed.</li></ul>
 <p style="color:#cbd5e1; line-height:1.65; margin:0 0 0.85rem;">How we verify claims is described on the <a href="/about" style="color:var(--neon-cyan); font-weight:700;">About page</a>. To report a correction or a new find, use the <a href="/contact" style="color:var(--neon-cyan); font-weight:700;">contact page</a> or the <a href="/community-discoveries/submit/" style="color:var(--neon-cyan); font-weight:700;">discovery submission form</a>.</p>
 </section>
 <!--/p22:live-intel-guide-->
@@ -426,7 +427,7 @@
                 <ul class="footer-col-links">
                     <li><a href="/map" style="color:var(--neon-cyan); font-weight:700;">🗺️ Interactive Leonida Map</a></li>
                     <li><a href="/properties">🏠 Properties, Garages &amp; Fences</a></li>
-                    <li><a href="/animals">🐊 Animals Compendium (170+)</a></li>
+                    <li><a href="/animals">🐊 Animals Compendium (49 / 255)</a></li>
                     <li><a href="/gta-6-money-guide/">💰 Cash Guide &amp; Safe Codes</a></li>
                     <li><a href="/live-intel">📡 Live Launch Intel</a></li>
                 </ul>
@@ -473,7 +474,7 @@
 
         <div class="footer-disclaimer">
             <p style="margin:0;">
-                <strong>LEGAL &amp; FTC DISCLOSURE:</strong> gta6heistguide.com is an independent fan commentary, editorial guide, and interactive utility portal. Grand Theft Auto, GTA VI, Rockstar Games, and Vice City are registered trademarks of Take-Two Interactive Software, Inc. This site is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. As an Amazon Associate I earn from qualifying purchases. As an Amazon Associate (tag: <code>gta6heistguid-20</code>), G2A, ExitLag, and Gumroad (CutFlow Pro) partner, this site earns commissions on qualifying purchases at no extra cost to you. &copy; 2026 gta6heistguide.com. All rights reserved.
+                <strong>LEGAL &amp; FTC DISCLOSURE:</strong> gta6heistguide.com is an independent fan commentary, editorial guide, and interactive utility portal. Grand Theft Auto, GTA VI, Rockstar Games, and Vice City are registered trademarks of Take-Two Interactive Software, Inc. This site is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. Some outbound partner links may earn commissions on qualifying purchases at no extra cost to you. &copy; 2026 gta6heistguide.com. All rights reserved.
             </p>
         </div>
     </div>
@@ -490,16 +491,32 @@
   const backdrop = document.getElementById('intelModalBackdrop');
   const closeBtn = document.getElementById('intelModalClose');
 
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
   function openModal(item) {
     document.getElementById('intelModalImg').src = item.image || '/assets/images/intel/intel-vc-launch.jpg';
     document.getElementById('intelModalImg').alt = item.title;
-    document.getElementById('intelModalBadge').textContent = item.badge || 'VERIFIED';
-    document.getElementById('intelModalCat').textContent = item.category;
-    document.getElementById('intelModalDate').textContent = '📅 ' + (item.date || '2026-11-21');
+    document.getElementById('intelModalBadge').textContent = item.badge || 'DISPATCH';
+    document.getElementById('intelModalCat').textContent = item.classification ? (item.category + ' · ' + item.classification) : item.category;
+    document.getElementById('intelModalDate').textContent = item.date ? ('📅 ' + item.date + (item.freshness === 'Archived' ? ' (Archived)' : '')) : 'Reference Guide';
     document.getElementById('intelModalTitle').textContent = item.title;
     document.getElementById('intelModalDetails').textContent = item.details || item.summary;
     document.getElementById('intelModalAff').innerHTML = window.getSyndicateAffBarHtml ? window.getSyndicateAffBarHtml() : '';
-    document.getElementById('intelModalGuideBtn').href = item.guideLink || '/';
+    var guideBtn = document.getElementById('intelModalGuideBtn');
+    var dest = item.guideLink || '/';
+    guideBtn.href = dest;
+    if (/^https?:\/\//i.test(dest)) {
+      guideBtn.target = '_blank';
+      guideBtn.rel = 'noopener noreferrer';
+      guideBtn.textContent = '📰 Read Source (' + (item.source || 'External') + ') ↗';
+    } else {
+      guideBtn.removeAttribute('target');
+      guideBtn.removeAttribute('rel');
+      guideBtn.textContent = '📖 Full Guide →';
+    }
     document.getElementById('intelModalMapBtn').href = '/map?pin=' + encodeURIComponent(item.pinId || 'intel-launch-vc');
     backdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -514,27 +531,38 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop.classList.contains('open')) closeModal(); });
 
   function render() {
-    const list = activeCat === 'ALL' ? dispatches : dispatches.filter(d => d.category === activeCat);
-    grid.innerHTML = list.map(d => `
-      <article class="intel-card" data-id="${d.id}">
+    const list = activeCat === 'ALL'
+      ? dispatches
+      : activeCat === 'PRESS_ALL'
+        ? dispatches.filter(d => !d.pinned)
+        : dispatches.filter(d => d.category === activeCat);
+    grid.innerHTML = list.map(d => {
+      const safeImg = escHtml(d.image || '/assets/images/intel/intel-vc-launch.jpg');
+      const safeTitle = escHtml(d.title);
+      const safeBadge = escHtml(d.badge || 'DISPATCH');
+      const safeCat = escHtml(d.category);
+      const dateStr = escHtml(d.date || '') + (d.freshness === 'Archived' ? ' · Archived' : '');
+      const safeSummary = escHtml(d.summary);
+      return `
+      <article class="intel-card" data-id="${escHtml(d.id)}">
         <div class="intel-card-img">
-          <img src="${d.image || '/assets/images/intel/intel-vc-launch.jpg'}" alt="${d.title}" loading="lazy">
-          <span class="intel-card-badge">${d.badge}</span>
+          <img src="${safeImg}" alt="${safeTitle}" width="1600" height="900" decoding="async">
+          <span class="intel-card-badge">${safeBadge}</span>
         </div>
         <div class="intel-card-body">
-          <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#94a3b8; font-family:var(--font-mono);">
-            <span style="color:var(--neon-cyan); font-weight:700;">${d.category}</span>
-            <span>${d.date}</span>
+          <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#94a3b8; font-family:var(--font-mono); gap:0.4rem;">
+            <span style="color:var(--neon-cyan); font-weight:700;">${safeCat}</span>
+            <span>${dateStr}</span>
           </div>
-          <h3 style="color:#fff; font-size:1.02rem; margin:0; line-height:1.3;">${d.title}</h3>
-          <p style="color:#cbd5e1; font-size:0.81rem; line-height:1.45; margin:0;">${d.summary}</p>
+          <h3 style="color:#fff; font-size:1.02rem; margin:0; line-height:1.3;">${safeTitle}</h3>
+          <p style="color:#cbd5e1; font-size:0.81rem; line-height:1.45; margin:0;">${safeSummary}</p>
           <div style="margin-top:auto; padding-top:0.55rem; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; font-family:var(--font-mono);">
             <span style="color:var(--neon-green); font-weight:800;">Open Dispatch &rarr;</span>
             <a href="/map?pin=${encodeURIComponent(d.pinId || 'intel-launch-vc')}" onclick="event.stopPropagation()" target="_blank" rel="noopener" style="color:var(--neon-cyan); text-decoration:none; font-weight:800;">📍 Map Pin</a>
           </div>
         </div>
-      </article>
-    `).join('');
+      </article>`;
+    }).join('');
 
     grid.querySelectorAll('.intel-card').forEach(card => {
       card.addEventListener('click', () => {
@@ -553,14 +581,20 @@
     });
   });
 
-  fetch('/data/live-feed.json?v=45')
+  fetch('/data/live-feed.json?v=46', { cache: 'no-cache' })
     .then(r => r.json())
     .then(data => {
       dispatches = data.dispatches || [];
       if (data.build_version) document.getElementById('liveBuildBadge').textContent = 'Build ' + data.build_version;
-      if (data.updated_utc) document.getElementById('liveFeedTimestamp').textContent = 'Verified Feed: ' + data.updated_utc.slice(0, 10);
+      var tsEl = document.getElementById('liveFeedTimestamp');
+      if (data.lastCheckSucceeded && data.lastCheckedLabel) {
+        tsEl.textContent = 'Last checked: ' + data.lastCheckedLabel;
+      } else {
+        tsEl.textContent = 'Check pending';
+      }
+      var allBtn = document.querySelector('#intelFilterRow .intel-pill[data-cat="ALL"]');
+      if (allBtn) allBtn.textContent = 'All Dispatches (' + dispatches.length + ')';
       if (data.counts) {
-        /* map pin count is derived from map-pins.json by site-status.js */
         if (data.counts.cheats_verified) document.getElementById('kpiCheatsGlitches').textContent = data.counts.cheats_verified + ' + ' + (data.counts.glitches_verified || 5);
       }
       render();

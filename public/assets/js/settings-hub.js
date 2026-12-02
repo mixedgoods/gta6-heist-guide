@@ -5,7 +5,7 @@
 //   2. Console Settings & HDR Checklist (PS5 & Xbox, synced to gta6hg_progress_v1)
 //   3. Capture Card Selector (3-layer FPS reality + honest latency/artifact trade-offs)
 //   4. PC Specifications Saver (local-only profile; official PC specs unannounced)
-//   5. Amazon-Compliant Hardware Comparison Filter (ZERO hardcoded prices)
+//   5. Hardware Comparison Filter (ZERO hardcoded prices)
 // ==========================================================================
 (function (global) {
   'use strict';
@@ -577,7 +577,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 5. AMAZON-COMPLIANT HARDWARE COMPARISON FILTER (ZERO HARDCODED PRICES)
+  // 5. HARDWARE COMPARISON FILTER (ZERO HARDCODED PRICES)
   // ------------------------------------------------------------------------
   var activeHwCat = 'all';
   var activeHwPlatform = 'all';

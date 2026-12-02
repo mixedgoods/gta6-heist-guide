@@ -1,11 +1,11 @@
-﻿name: GTA 6 Consolidated Content Monitoring & Database Sync ($0/Month)
+﻿name: GTA 6 6-Hour News Monitor & Content Sync ($0/Month)
 
 on:
   schedule:
-    # Runs once daily at 06:00 UTC on GitHub's free tier ($0/month)
+    # Runs every 6 hours (00:00, 06:00, 12:00, 18:00 UTC) on GitHub's free tier ($0/month)
     # Intentionally does NOT trigger on `push` so state-only [CF-Pages-Skip] pushes
     # (scripts/state/indexnow-state.json) can never trigger a sync loop.
-    - cron: '0 6 * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
