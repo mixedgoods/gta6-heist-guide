@@ -355,20 +355,14 @@ const GTA6 = {
     const launchTarget = Date.parse('2026-11-19T00:00:00Z'); // Nov 19, 2026 00:00 UTC
     const launchEl = document.getElementById('countdownTimer');
     const weeklyEl = document.getElementById('weeklyResetTimer');
+    if (!launchEl && !weeklyEl) return;
 
     const update = () => {
       const now = Date.now();
       const diff = launchTarget - now;
-      const launchDay = Math.max(1, Math.floor((now - launchTarget) / 86400000) + 1);
       const liveBannerText = 'Story Mode: LIVE · GTA 6 Online: No official release date announced';
       if (launchEl) {
         launchEl.innerText = diff <= 0 ? liveBannerText : this.formatDiff(diff);
-      }
-      if (diff <= 0) {
-        document.querySelectorAll('.launch-mode-label, [data-launch-banner], #launchDayBanner').forEach((el) => {
-          el.innerText = liveBannerText;
-        });
-        // Launch-day counter removed: pages show a real last-verified date via assets/js/site-status.js
       }
       if (weeklyEl) {
         const nextReset = this.getNextThursdayUTC(new Date(now));

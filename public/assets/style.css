@@ -5265,20 +5265,43 @@ footer .footer-disclaimer code {
   gap: 0.65rem;
 }
 .home-hero-kicker {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.42rem;
+  display: inline-block;
+  align-self: flex-start;
   width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
   background: rgba(7, 11, 22, 0.92);
   border: 1px solid rgba(0, 255, 136, 0.55);
   border-radius: 999px;
-  padding: 0.24rem 0.72rem;
+  padding: 0.34rem 0.92rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 800;
+  line-height: 1.45;
   letter-spacing: 0.04em;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
   color: #5bffb5;
+}
+.home-hero-kicker-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--neon-green);
+  box-shadow: 0 0 8px var(--neon-green);
+  vertical-align: middle;
+  margin-right: 0.42rem;
+  transform: translateY(-1px);
+}
+@media (max-width: 768px) {
+  .home-hero-kicker {
+    border-radius: 14px;
+    padding: 0.48rem 0.9rem;
+    font-size: 0.67rem;
+    line-height: 1.48;
+  }
 }
 .home-hero-title {
   margin: 0;
@@ -6758,4 +6781,10 @@ footer .footer-brand-logo:hover .footer-brand-logo-img {
     -webkit-backdrop-filter: none;
     background: rgba(9, 7, 16, 0.98);
   }
+}
+
+/* Remove bulky green top Story Mode announcement banner globally */
+.countdown-strip,
+#siteTopStrip {
+  display: none !important;
 }
