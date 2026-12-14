@@ -73,6 +73,11 @@ Allow: /llms.txt
 User-agent: Applebot
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+
 User-agent: DuckDuckBot
 Allow: /
 
