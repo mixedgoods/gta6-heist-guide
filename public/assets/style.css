@@ -6788,3 +6788,74 @@ footer .footer-brand-logo:hover .footer-brand-logo-img {
 #siteTopStrip {
   display: none !important;
 }
+
+/* Accessibility & Tabular Numbers */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--neon-cyan, #00f0ff);
+  color: #050811;
+  font-weight: 800;
+  padding: 10px 16px;
+  z-index: 9999;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+:focus-visible {
+  outline: 2px solid var(--neon-cyan, #00f0ff);
+  outline-offset: 2px;
+}
+table th,
+table td,
+.stat-num,
+.payout-num,
+.intel-kpi-val,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 768px) {
+  .btn,
+  .home-hero-actions .btn,
+  .section-header .btn,
+  .home-hero-chip,
+  #p26ClearRecentBtn,
+  #p26ContinueLinks a,
+  .navbar .mobile-drawer-actions .btn-launch-rewards,
+  .navbar .mobile-drawer-actions .btn-pwa-top {
+    min-height: 44px !important;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbar .nav-links > li > a,
+  .navbar .nav-links .nav-pill,
+  .navbar .nav-links .nav-dropdown-btn {
+    min-height: 44px !important;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .footer-col-links a,
+  footer .footer-secondary-strip a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .navbar .brand-logo,
+  footer .footer-brand-logo {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}

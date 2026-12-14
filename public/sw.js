@@ -1,5 +1,5 @@
 // GTA 6 Heist Guide & Companion HUD - Service Worker
-const CACHE_NAME = 'gta6-heist-cache-v33';
+const CACHE_NAME = 'gta6-heist-cache-v34';
 const PRECACHE_URLS = [
   '/',
   '/map',
@@ -43,7 +43,7 @@ const PRECACHE_URLS = [
   '/assets/js/settings-hub.js',
   '/js/progress-store.js',
   '/js/affiliates.js?v=20261122_v23',
-  '/assets/style.css?v=20261122_v23',
+  '/assets/style.css?v=20261214a',
   '/assets/main.js',
   '/assets/images/logo.webp',
   '/favicon.svg',
@@ -97,7 +97,7 @@ self.addEventListener('fetch', (event) => {
           if (networkResponse && networkResponse.redirected && networkResponse.url) {
             return Response.redirect(networkResponse.url, 302);
           }
-          if (networkResponse && networkResponse.status === 200) {
+          if (networkResponse && networkResponse.status === 200 && !networkResponse.redirected) {
             const clone = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(event.request, clone);
@@ -122,7 +122,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
+        if (networkResponse && networkResponse.status === 200 && !networkResponse.redirected) {
           const clone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, clone);

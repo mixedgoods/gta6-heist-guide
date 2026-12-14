@@ -24,7 +24,7 @@
 
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <link rel="stylesheet" href="/assets/style.css?v=20261202_ui1">
+    <link rel="stylesheet" href="/assets/style.css?v=20261214a">
     <link rel="preload" as="image" type="image/webp" media="(max-width: 900px)" href="/assets/maps/leonida-map-mobile.webp" fetchpriority="high">
     <link rel="preload" as="image" type="image/webp" media="(min-width: 901px)" href="/assets/maps/leonida-map.webp" fetchpriority="high">
 
@@ -1283,8 +1283,12 @@
   ]
 }
 </script>
+    <link rel="alternate" type="application/rss+xml" title="GTA 6 Heist Guide RSS Feed" href="https://www.gta6heistguide.com/feed.xml">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="AI &amp; LLM Context">
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full AI &amp; LLM Documentation">
 </head>
 <body>
+<a class="skip-link" href="#leafletMap">Skip to main content</a>
 
 <nav class="navbar" id="siteNavbar">
     <div class="nav-container">
@@ -1456,7 +1460,7 @@
             </div>
         </div>
 
-        <main id="leafletMap">
+        <main id="leafletMap" tabindex="-1">
             <button type="button" class="mobile-toggle-btn" onclick="toggleMobileDrawer()">
                 ☰ Pins &amp; Filters (<span id="mobileCountBadge">188</span>)
             </button>
