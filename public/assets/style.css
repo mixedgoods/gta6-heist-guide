@@ -5374,14 +5374,28 @@ footer .footer-disclaimer code {
 }
 @media (max-width: 640px) {
   .home-hero-panel {
-    min-height: 360px;
+    min-height: 310px;
   }
   .home-hero-content {
-    padding: 1.15rem 1.05rem 1.1rem;
+    padding: 1rem 0.95rem 0.95rem;
+  }
+  .home-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
   }
   .home-hero-actions .btn {
-    flex: 1 1 100%;
+    padding: 0.48rem 0.45rem;
+    font-size: 0.69rem;
+    line-height: 1.2;
     justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
+  .home-hero-actions .btn:first-child {
+    grid-column: 1 / -1;
+    font-size: 0.82rem;
+    padding: 0.62rem 0.9rem;
   }
 }
 
