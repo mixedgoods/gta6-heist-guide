@@ -36,6 +36,44 @@ body {
   overflow-x: hidden;
 }
 
+/* Base dark-mode link contrast (zero-specificity so component classes always win) */
+:where(a, a:visited) {
+  color: #38bdf8;
+  text-underline-offset: 3px;
+}
+:where(a:hover, a:focus-visible) {
+  color: #a5f3fc;
+}
+#related-p22 ul {
+  list-style: none;
+  padding-left: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+#related-p22 li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+#related-p22 li::before {
+  content: "\2192";
+  color: var(--neon-cyan);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+#related-p22 a,
+#related-p22 a:visited {
+  color: #67e8f9;
+  font-weight: 700;
+  text-decoration: none;
+}
+#related-p22 a:hover,
+#related-p22 a:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
 /* NAVIGATION - TACTICAL AAA HUD TABS */
 .navbar {
   position: sticky;

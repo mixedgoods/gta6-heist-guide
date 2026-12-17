@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  var VER = '20261217e';
+  var VER = '20261217g';
   var AMAZON_TAG = (global.SITE_CONFIG && global.SITE_CONFIG.amazonTag) || 'gta6heistguid-20';
   var DATA_URL = '/data/gear-showcase.json?v=' + VER;
   var loadedAssets = {};
@@ -152,7 +152,7 @@
         '<a ' + attrs + ' class="' + cls + '" aria-label="' + esc(item.cta + ' — ' + item.title) + '">' +
           '<img src="' + esc(item.image) + '" alt="' + esc(item.imageAlt || item.title) + '"' +
             ' width="' + esc(item.imageWidth || 800) + '" height="' + esc(item.imageHeight || 500) + '"' +
-            ' loading="lazy" decoding="async">' +
+            ' loading="eager" decoding="async">' +
           ribbon + pChip +
         '</a>'
       );
@@ -190,10 +190,8 @@
           '<a href="' + esc(item.photoCredit.source) + '" target="_blank" rel="noopener noreferrer">' + esc(item.photoCredit.creator) + '</a> · ' +
           '<a href="' + esc(item.photoCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(item.photoCredit.license) + '</a>' +
         '</div>';
-    } else if (item.mediaType === 'artwork') {
-      creditHtml = '<div class="lg-photo-credit">Category Artwork · Click card to view live product photos</div>';
     } else if (item.mediaType === 'photo') {
-      creditHtml = '<div class="lg-photo-credit">Official Partner Preview · ' + esc(item.partnerLabel) + '</div>';
+      creditHtml = '<div class="lg-photo-credit">Verified Partner Photo · ' + esc(item.partnerLabel) + '</div>';
     }
     return (
       '<article class="lg-card lg-card--' + accent + '" id="item-' + esc(item.id) + '" data-lg-tilt="1" data-lg-cat="' + esc(item.categoryKey) + '">' +

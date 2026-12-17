@@ -12,8 +12,8 @@
 (function (global) {
   'use strict';
 
-  var VER = '20261217e';
-  var DATA_URL = '/data/gear-showcase.json?v=20261217b';
+  var VER = '20261217g';
+  var DATA_URL = '/data/gear-showcase.json?v=20261217g';
   var AMAZON_TAG = (global.SITE_CONFIG && global.SITE_CONFIG.amazonTag) || 'gta6heistguid-20';
   var loadedAssets = {};
   var cachedCatalog = null;
@@ -162,17 +162,17 @@
 
     var poolIds;
     if (/vehicle|getaway|trunk|watkins|garage|driving|car|supercar/.test(text)) {
-      poolIds = ['diecast-models-wholesale', 'dualsense-white', 'gfuel-energy', 'xbox-carbon-black', 'wd-black-sn850p', 'amazon-prime-video-addons'];
+      poolIds = ['diecast-models-wholesale', 'dualsense-white', 'xbox-carbon-black', 'gfuel-energy', 'samsung-990-pro-4tb', 'tessan-power-tower'];
     } else if (/map|location|escape|propert|animal|collectible|flamingo|shipyard|portal|keys|kalaga|gellhorn/.test(text)) {
-      poolIds = ['fopo-portable-monitor', 'gfuel-energy', 'dualsense-white', 'samsung-990-pro-4tb', 'yuplay-game-keys', 'poster-master-art'];
+      poolIds = ['fopo-portable-monitor', 'fopo-s11-dual', 'gfuel-energy', 'dualsense-white', 'samsung-990-pro-4tb', 'yuplay-game-keys'];
     } else if (/radio|audio|soundtrack|headset|mic|clip|creator|video|stream|live/.test(text)) {
-      poolIds = ['elevenlabs-voice', 'blue-yeti-blackout', 'wondershare-filmora', 'sony-mdr-7506', 'poster-master-art', 'cutflow-pro'];
+      poolIds = ['elevenlabs-voice', 'elgato-stream-deck-plus', 'blue-yeti-blackout', 'sony-mdr-7506', 'koss-porta-pro', 'cutflow-pro'];
     } else if (/setting|fps|storage|ssd|save-planner|100-completion|hardware|hdr|vrr/.test(text)) {
-      poolIds = ['wd-black-sn850p', 'samsung-990-pro-4tb', 'fopo-portable-monitor', 'tessan-power-tower', 'powera-ps5-dock', 'gfuel-energy'];
+      poolIds = ['samsung-990-pro-4tb', 'fopo-portable-monitor', 'tessan-power-tower', 'tessan-power-tower-14', 'dualsense-white', 'gfuel-energy'];
     } else if (/weapon|gun|heist|mission|cheat|safe-code|money|bank|vault|cartel|vcia|payout|wanted/.test(text)) {
-      poolIds = ['gfuel-energy', 'dualsense-white', 'wd-black-sn850p', 'amazon-prime-video-addons', 'yuplay-game-keys', 'kontrolfreek-heist'];
+      poolIds = ['gfuel-energy', 'gfuel-bahama-mama', 'dualsense-white', 'xbox-carbon-black', 'yuplay-game-keys', 'sony-mdr-7506'];
     } else {
-      poolIds = ['dualsense-white', 'fopo-portable-monitor', 'gfuel-energy', 'wd-black-sn850p', 'amazon-prime-video-addons', 'elevenlabs-voice', 'yuplay-game-keys'];
+      poolIds = ['dualsense-white', 'fopo-portable-monitor', 'gfuel-energy', 'samsung-990-pro-4tb', 'elevenlabs-voice', 'diecast-models-wholesale', 'yuplay-game-keys'];
     }
 
     var picked = pick(poolIds);
@@ -194,8 +194,13 @@
       return '<li>' + esc(s) + '</li>';
     }).join('');
     var plat = (item.platforms || []).join(' · ');
+    var b = String(item.brand || '').trim();
+    var p = String(item.partnerLabel || '').trim();
+    var headText = (b && p && b.toLowerCase() !== p.toLowerCase())
+      ? (esc(b) + ' &middot; ' + esc(p))
+      : esc(b || p || 'Partner Pick');
     return (
-      '<div class="lpr-tip-head">' + esc(item.brand) + ' &middot; ' + esc(item.partnerLabel) + '</div>' +
+      '<div class="lpr-tip-head">' + headText + '</div>' +
       '<div>' + esc(item.whyPick || item.shortDesc || '') + '</div>' +
       (item.compat ? '<div style="margin-top:0.32rem;color:#93c5fd;font-weight:700;">Fit: ' + esc(item.compat) + '</div>' : (plat ? '<div style="margin-top:0.32rem;color:#93c5fd;font-weight:700;">Fits: ' + esc(plat) + '</div>' : '')) +
       (specs ? '<ul class="lpr-tip-list">' + specs + '</ul>' : '')
@@ -218,10 +223,20 @@
           content: buildTippyHtml(item),
           allowHTML: true,
           interactive: true,
+          appendTo: function () { return document.body; },
+          zIndex: 9999,
           theme: 'leonida',
           placement: 'top',
+          offset: [0, 10],
           maxWidth: 310,
-          trigger: 'mouseenter focus click'
+          trigger: 'mouseenter focus click',
+          hideOnClick: true,
+          popperOptions: {
+            modifiers: [
+              { name: 'preventOverflow', options: { boundary: 'viewport', padding: 12 } },
+              { name: 'flip', options: { fallbackPlacements: ['bottom', 'right', 'left'] } }
+            ]
+          }
         });
       }
     });
@@ -295,7 +310,7 @@
             '<a class="lpr-cta ' + th.cta + '" href="' + esc(href) + '" target="_blank" rel="sponsored nofollow noopener" data-aff-partner="' + esc(item.partner) + '" data-aff-product="' + esc(item.id) + '" data-aff-placement="' + esc(slotId) + '" data-lpr-cta="1">' + esc(item.cta || item.ctaLabel || 'View Offer') + ' &rarr;</a>' +
             '<div class="lpr-action-subrow">' +
               '<button type="button" class="lpr-cycle-btn" data-lpr-next="1" aria-label="Show next partner pick">Next Pick (' + (index + 1) + '/' + total + ') &rsaquo;</button>' +
-              '<a class="lpr-all-link" href="/gaming-gear/">All 44 &rarr;</a>' +
+              '<a class="lpr-all-link" href="/gaming-gear/">All Gear &rarr;</a>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -412,7 +427,7 @@
               '<button type="button" class="lpr-map-close" id="lprMapCloseBtn" aria-label="Close setup drawer">&times;</button>' +
             '</div>' +
             '<div class="lpr-map-list">' + rows + '</div>' +
-            '<div class="lpr-map-foot">Paid partner links &middot; As an Amazon Associate I earn from qualifying purchases. <a href="/gaming-gear/" style="color:#67e8f9;">All 44 picks &rarr;</a></div>' +
+            '<div class="lpr-map-foot">Paid partner links &middot; As an Amazon Associate I earn from qualifying purchases. <a href="/gaming-gear/" style="color:#67e8f9;">All gear &rarr;</a></div>' +
           '</div>';
 
         dock.querySelector('#lprMapCloseBtn').addEventListener('click', function () {
