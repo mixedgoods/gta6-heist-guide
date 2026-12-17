@@ -22,9 +22,8 @@
     <meta name="twitter:image" content="https://www.gta6heistguide.com/assets/images/regions/vice-city.jpg">
     <meta property="og:site_name" content="GTA6HeistGuide.com">
 
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261216a">
+    <link rel="stylesheet" href="/assets/vendor/leaflet.min.css?v=20261217a" />
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261217a">
     <link rel="preload" as="image" type="image/webp" media="(max-width: 900px)" href="/assets/maps/leonida-map-mobile.webp" fetchpriority="high">
     <link rel="preload" as="image" type="image/webp" media="(min-width: 901px)" href="/assets/maps/leonida-map.webp" fetchpriority="high">
 
@@ -1454,6 +1453,9 @@
                 <button type="button" class="hud-btn" id="mapStyleToggleBtn" onclick="toggleMapStyle()" style="padding:0.28rem 0.58rem; font-size:0.7rem;">
                     <span id="styleIcon">🗺️</span> <span id="styleLabel">Atlas Day</span>
                 </button>
+                <button type="button" class="hud-btn" id="mapFullscreenBtn" onclick="toggleMapFullscreen()" style="padding:0.28rem 0.58rem; font-size:0.7rem;" title="Toggle fullscreen Leonida map">
+                    <span id="fsIcon">⛶</span> <span id="fsLabel">Fullscreen</span>
+                </button>
                 <div class="hud-status-badge" id="hudCoordsDisplay">
                     3840&times;5120 HD
                 </div>
@@ -1546,10 +1548,11 @@
     </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script src="/assets/vendor/leaflet.min.js?v=20261217a" defer></script>
+<script src="/assets/vendor/fuse.min.js?v=20261217a" defer></script>
 <script src="/assets/js/gta6-progress-store.min.js?v=20261216a" defer></script>
-<script src="/site-config.js?v=20261125_p33" defer></script>
-<script src="/assets/main.min.js?v=20261216a" defer></script>
+<script src="/site-config.js?v=20261217a" defer></script>
+<script src="/assets/main.min.js?v=20261217a" defer></script>
 
 <script>
 /* ==========================================================================
@@ -1857,6 +1860,26 @@ async function initEngine() {
         }
     });
 }
+
+function toggleMapFullscreen() {
+    const el = document.getElementById('mapAppContainer') || document.documentElement;
+    if (!document.fullscreenElement) {
+        if (el.requestFullscreen) {
+            el.requestFullscreen().then(() => {
+                setTimeout(() => { if (map) map.invalidateSize(false); }, 180);
+            }).catch(() => {});
+        }
+    } else if (document.exitFullscreen) {
+        document.exitFullscreen().then(() => {
+            setTimeout(() => { if (map) map.invalidateSize(false); }, 180);
+        }).catch(() => {});
+    }
+}
+document.addEventListener('fullscreenchange', () => {
+    const lbl = document.getElementById('fsLabel');
+    if (lbl) lbl.innerText = document.fullscreenElement ? 'Exit Full' : 'Fullscreen';
+    setTimeout(() => { syncHeaderHeight(); if (map) map.invalidateSize(false); }, 150);
+});
 
 function toggleMapStyle() {
     isTacticalMode = !isTacticalMode;
@@ -2825,6 +2848,7 @@ function matchesPinSearch(pin, query) {
     return tokens.every(tok => hay.includes(tok));
 }
 
+let mapFuseIndex = null;
 function getSearchMatches(query) {
     const normQuery = normalizeSearchStr(query);
     if (!normQuery) return [];
@@ -2836,7 +2860,25 @@ function getSearchMatches(query) {
         if (normalizeSearchStr(pin.title).includes(normQuery)) exactTitle.push(pin);
         else other.push(pin);
     });
-    return exactTitle.concat(other);
+    const combined = exactTitle.concat(other);
+    if (combined.length >= 3 || !window.Fuse || !allPins.length) return combined;
+    if (!mapFuseIndex || mapFuseIndex._count !== allPins.length) {
+        mapFuseIndex = new window.Fuse(allPins, {
+            keys: ['title', 'region', 'category', 'payout', 'description'],
+            threshold: 0.36,
+            ignoreLocation: true
+        });
+        mapFuseIndex._count = allPins.length;
+    }
+    const seen = new Set(combined.map(p => p.id));
+    mapFuseIndex.search(query, { limit: 15 }).forEach(res => {
+        const pin = res.item;
+        if (!pin || seen.has(pin.id)) return;
+        if (hideFoundActive && foundPinIds.has(pin.id)) return;
+        seen.add(pin.id);
+        combined.push(pin);
+    });
+    return combined;
 }
 
 function selectSearchResult(pinId, fromEnterSubmit) {

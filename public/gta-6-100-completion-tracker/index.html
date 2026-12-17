@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="Track all 35 GTA 6 completion requirements and 55 trophies. Save your progress, track collectibles, vehicles, animals, stunts and challenges with our interactive checklist.">
     <meta name="twitter:image" content="https://www.gta6heistguide.com/assets/images/intel/intel-vc-launch.jpg">
 
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261216a">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261217a">
 
     <script type="application/ld+json">
 {
@@ -607,6 +607,14 @@
     <!-- SHARED SAVE & BACKUP TOOLBAR MOUNTED FROM gta6-progress-store.js -->
     <div id="completionTrackerToolbar" style="margin-bottom:1.2rem;"></div>
 
+    <section class="lg-chart-card" aria-label="100% Completion Visual Progress Ring" style="margin:0 0 1.25rem;">
+        <div class="lg-chart-head">
+            <h2 class="lg-chart-title">Live 100% Completion Visual Breakdown</h2>
+            <span style="font-size:0.74rem; color:#94a3b8; font-weight:700;">Powered by Chart.js &middot; Auto-syncs with localStorage</span>
+        </div>
+        <div class="lg-chart-wrap" style="height:230px;"><canvas id="completionDoughnutChart"></canvas></div>
+    </section>
+
     <!-- MAIN SUMMARY TELEMETRY DASHBOARD (6 CARDS) -->
     <section aria-label="100% Completion and Trophy Telemetry Summary" class="ct-dashboard-grid">
         <!-- 1. OVERALL GAME COMPLETION -->
@@ -1140,6 +1148,8 @@
   </div>
 </section>
 
+    <section data-lg-showcase="heist-money" data-lg-mode="strip" data-lg-count="3" data-lg-eyebrow="100% MARATHON LOADOUT" data-lg-title="PS5 &amp; Xbox Gear Built for Long 100% Completion Runs" data-lg-sub="Spare controllers, dual charging docks, NVMe storage, and verified digital card deals." data-lg-placement="completion-tracker-strip"></section>
+
     <section class="tool-box" id="related-p22" aria-labelledby="rel-p22-h" style="margin:2rem auto 0; max-width:1100px;">
         <h2 id="rel-p22-h" style="font-size:1.25rem; margin:0 0 0.6rem;">Related GTA 6 Guides</h2>
         <ul style="line-height:1.8; padding-left:1.2rem; margin:0;"><li data-p22="/animals/osprey"><a href="/animals#an-osprey">Osprey in GTA 6: Verification Status, Birds Compendium &amp; Reference</a> &mdash; Is the Osprey in GTA 6's Birds Compendium?</li><li data-p22="/guides/ammu-nation-shooting-range"><a href="/guides/ammu-nation-shooting-range">GTA 6 Shooting Ranges: Rodgers Ranch &amp; Griffin (42 Gold Medals)</a></li><li data-p22="/guides/cocaine-flamingos-locations"><a href="/guides/cocaine-flamingos-locations">GTA 6 Cocaine Flamingos Guide: 125 Total, 50 Cheat &amp; 100% Completion</a></li></ul>
@@ -1236,7 +1246,7 @@
 
 <script src="/assets/js/gta6-progress-store.min.js?v=20261216a"></script>
 <script src="/site-config.js"></script>
-<script src="/assets/main.min.js?v=20261216a" defer></script>
+<script src="/assets/main.min.js?v=20261217a" defer></script>
 <script>
 (function () {
   'use strict';

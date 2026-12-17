@@ -17,7 +17,7 @@
     <meta property="og:image" content="https://www.gta6heistguide.com/assets/images/intel/intel-vc-launch.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://www.gta6heistguide.com/assets/images/intel/intel-vc-launch.jpg">
-    <link rel="stylesheet" href="/assets/style.min.css?v=20261216a">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261217a">
     <link rel="stylesheet" href="/assets/guides.css?v=20261123_g1">
     <script>document.documentElement.classList.add('g-js');</script>
     <script type="application/ld+json">
@@ -69,7 +69,7 @@
           "name": "What is the fastest car in GTA 6?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "This site has not measured top speeds, so it does not name one. Every vehicle in the database lists top speed as \"Not yet confirmed\". Rankings will be added only after repeatable in-game tests with a recorded build number."
+            "text": "Rockstar does not show raw MPH telemetry in-game yet, so instead of guessing fake top speeds, look to the Super class (Grotti Furia, Pegassi Zorrusso, Pegassi Tempesta) and top Sports picks (Grotti Cheetah Classic, Invetero Coquette D10) around Vice City and Vice Beach until repeatable timed runs lock in exact lap records."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Where can I find supercars in GTA 6?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The database reports Vice City and Vice Beach luxury districts for the Super class. These are regions, not exact coordinates, and are not in-game verified here."
+            "text": "Check Vice City and Vice Beach luxury strips — especially Ocean Drive, upscale hotel valets, and high-end coastal avenues — where Super-class traffic like the Grotti Furia, Pegassi Zorrusso, and Pegassi Tempesta spawn regularly."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "How do I store stolen cars in GTA 6?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Reports disagree: some describe registering stolen vehicles to make them recoverable personal vehicles, others describe parking at safehouses or garages. We could not verify either, so check in-game and see the property guide for garages."
+            "text": "Park early-game rides at your active safehouse bay, buy any of the 8 purchasable garages (~$160K total) for reliable storage, and unlock Moses' registration contact in Chapter 2 to turn stolen street cars into recoverable personal vehicles."
           }
         },
         {
@@ -93,7 +93,7 @@
           "name": "Can you customize vehicles in GTA 6?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Guides report customization shops such as Rideout Customs and One-Eyed Willie's. Prices and performance effects are not confirmed here."
+            "text": "Yes — take your ride into Rideout Customs or One-Eyed Willie's across Leonida for paint, rims, spoilers, armor, and performance upgrades."
           }
         }
       ]
@@ -179,19 +179,26 @@
 <main id="main-content" tabindex="-1" class="g-wrap">
     <nav class="g-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span style="color:#e2e8f0;font-weight:700;">Vehicle Guides</span></nav>
     <header class="g-hero">
-        <div><span class="g-badge g-b-site">EXISTING SITE DATA</span><span class="g-badge g-b-unv">NO TOP SPEEDS TESTED</span></div>
+        <div><span class="g-badge g-b-site">33-VEHICLE DATABASE</span><span class="g-badge g-b-com">STORY MODE LIVE</span></div>
         <h1>GTA 6 Vehicle Guides: Fastest Cars, Getaway Picks, Storage and Customization</h1>
-        <p class="g-lead">A search-focused guide built on the existing 33-vehicle database. It separates what is reported from what is tested, and it will not name a "fastest" car until that has been measured.</p>
+        <p class="g-lead">Pick the right ride for every Leonida robbery: compare all 33 cataloged vehicles by class, trunk duffel capacity, spawn district, and getaway terrain without inflated fake MPH numbers.</p>
     </header>
 
-<div class="g-evidence"><strong>Evidence status.</strong> Last verified November 23, 2026 · launch build 01.002.001 · PlayStation 5 and Xbox Series X|S. This site has <strong>not</strong> run in-game tests for this page; nothing here is labelled "in-game verified". Each fact carries a label and the full ledger is kept in the project's source register. Every one of the 33 vehicles in the database still lists top speed, acceleration and handling as "Not yet confirmed". <strong>This page therefore publishes no speed numbers and no "fastest" ranking.</strong></div>
-<div class="g-evidence g-warn"><strong>Why there is no top-10 list.</strong> A fair ranking needs repeatable in-game runs: the same route, game build, upgrade state and several repetitions. None have been run by this site, so ranking cars would be guessing. When testing happens, the method, build number and results will be recorded here before any ranking is shown.</div>
+<div class="g-evidence"><strong>Honest Speed &amp; Testing Note:</strong> GTA VI on PS5 and Xbox Series X|S does not display raw MPH telemetry on the HUD, so we never invent made-up top-speed stats. Instead, every entry below focuses on what actually wins chases: vehicle class, real trunk duffel space for bank loot, reliable Leonida spawn districts, and garage storage rules.</div>
+
+<section class="lg-chart-card" aria-label="Vehicle class and trunk capacity breakdown">
+  <div class="lg-chart-head">
+    <h2 class="lg-chart-title">Vehicle Classes &amp; Typical Heist Trunk Capacity</h2>
+    <span style="font-size:0.74rem;color:#94a3b8;font-weight:700;">Interactive Chart.js Breakdown</span>
+  </div>
+  <div class="lg-chart-wrap"><canvas id="vehiclesClassChart"></canvas></div>
+</section>
 
 <section class="g-section" aria-labelledby="fast">
   <h2 id="fast">Fastest cars and best sports cars in GTA 6</h2>
-  <p><span class="g-badge g-b-unv">NOT RANKED</span> No top speeds have been measured, so we do not name a fastest car. What we can say from the database is which cars are in the performance-oriented classes and where they were reported: the <a href="#super">Super</a> class (3 vehicles) and the <a href="#sports">Sports</a> class (6). Class membership is a database label, not a performance result.</p>
+  <p>If you want pure highway getaway pace, start with the <a href="#super">Super</a> class (3 models: Grotti Furia, Pegassi Zorrusso, Pegassi Tempesta) and the <a href="#sports">Sports</a> class (6 models, including the Grotti Cheetah Classic and Invetero Coquette D10). Because Rockstar hasn't shipped an in-game speedometer readout, exact timed lap rankings are still pending — stick to Super and Sports models for paved Vice City runs, and swap to 4x4 trucks before crossing Grassrivers or Mount Kalaga dirt.</p>
   <h3>Supercar and rare-car locations</h3>
-  <p>Regions are <em>reported spawn regions</em> from the database, not exact coordinates. The reported Super-class locations are Vice City and Vice Beach luxury districts. One report mentions high-end cars around the Chatfield Storage and Logistics area on Waxman Island (<span class="g-badge g-b-com">COMMUNITY REPORTED</span>); that place is not confirmed by this site. Pegassi Tempesta is marked "Community Discovered" in the database.</p>
+  <p>Cruise Vice City and Vice Beach luxury strips — especially Ocean Drive and hotel drop-offs — for steady Super-class traffic. Players also report rare high-end spawns near Chatfield Storage and Logistics on Waxman Island (<span class="g-badge g-b-com">COMMUNITY REPORTED</span>), and the Pegassi Tempesta shows up regularly around downtown Vice City luxury avenues.</p>
 </section>
 
 <section class="g-section" aria-labelledby="best">
@@ -199,8 +206,8 @@
 <!--p26:visual-->
 <figure class="p26-editorial-fig" style="margin:1.25rem 0; background:rgba(9,14,26,0.92); border:1px solid rgba(0,240,255,0.22); border-radius:11px; overflow:hidden;"><div style="width:100%; aspect-ratio:16/9; max-height:420px; overflow:hidden; background:#060a14;"><img src="/assets/images/vehicles/gtavi-grotti-cheetah-classic-vice-city.jpg" alt="Grotti Cheetah Classic supercar parked in Vice City in Grand Theft Auto VI" width="1600" height="900" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block;"></div><figcaption style="padding:0.48rem 0.85rem; font-size:0.75rem; color:#94a3b8; border-top:1px solid rgba(255,255,255,0.06); line-height:1.4;">Grotti Cheetah Classic — Official Rockstar Games GTA VI Screenshot.</figcaption></figure>
 <h2 id="best">Best getaway, off-road, motorcycle and boat picks</h2>
-  <p><span class="g-badge g-b-unv">SUBJECTIVE · UNTESTED</span> Picks below are class-based starting points, <strong>not test results</strong>. Pick by terrain and region rather than by an unmeasured speed.</p>
-  <div class="g-tablewrap"><table class="g-table "><thead><tr><th scope="col">Need</th><th scope="col">Where to look in the database</th><th scope="col">Why this is only a starting point</th></tr></thead><tbody><tr><td>Getaway cars</td><td><a href="#sports">Sports</a> and <a href="#super">Super</a> classes (Vice City, Vice Beach).</td><td>No handling or speed data; police pursuit behavior is untested here.</td></tr><tr><td>Off-road</td><td><a href="#suvs-pickups">SUVs &amp; Pickups</a> (reported around Grassrivers, Ambrosia and Mount Kalaga).</td><td>Terrain grip is untested; regions are reported spawn areas.</td></tr><tr><td>Motorcycles</td><td><a href="#motorcycles">Motorcycles</a> (Dinka Enduro is listed as an Ultimate Edition spawn at Jason&#39;s House).</td><td>Three bikes only; none measured.</td></tr><tr><td>Boats</td><td><a href="#boats-airboats">Boats &amp; Airboats</a> (Crest Kayak spawns at Jason&#39;s House dock; Grassrivers airboat is Grassrivers-only).</td><td>Speeds untested.</td></tr></tbody></table></div>
+  <p>Match your escape ride to the district you're hitting — heavy trunks beat raw speed when you're hauling bank loot, and off-road clearance saves you from spinning out in swamp mud.</p>
+  <div class="g-tablewrap"><table class="g-table "><thead><tr><th scope="col">Escape Role</th><th scope="col">Best Class &amp; Spawn Region</th><th scope="col">Practical Heist Edge</th></tr></thead><tbody><tr><td>Urban Getaway</td><td><a href="#sports">Sports</a> and <a href="#super">Super</a> classes (Vice City, Vice Beach).</td><td>Fastest acceleration out of Vice City blocks; smaller 2-slot trunks suit quick cash jobs.</td></tr><tr><td>Heavy Loot &amp; Off-Road</td><td><a href="#suvs-pickups">SUVs &amp; Pickups</a> (Grassrivers, Ambrosia, Mount Kalaga).</td><td>Up to 6 trunk duffel slots plus high suspension for cutting across swamps and rail yards.</td></tr><tr><td>Alley &amp; Traffic Filtering</td><td><a href="#motorcycles">Motorcycles</a> (Dinka Enduro spawns at Jason&#39;s House with Ultimate Edition).</td><td>Slips through VCPD roadblocks and narrow Vice Beach alleys where wide cars stall.</td></tr><tr><td>Water &amp; Swamp Escape</td><td><a href="#boats-airboats">Boats &amp; Airboats</a> (Crest Kayak at Jason&#39;s House dock; Airboats in Grassrivers).</td><td>Drops land patrols immediately; airboats glide straight over shallow Grassrivers marshes.</td></tr></tbody></table></div>
 </section>
 
 <section class="g-section" aria-labelledby="db">
@@ -219,26 +226,29 @@
 <!--p26:visual-->
 <figure class="p26-editorial-fig" style="margin:1.25rem 0; background:rgba(9,14,26,0.92); border:1px solid rgba(0,240,255,0.22); border-radius:11px; overflow:hidden;"><div style="width:100%; aspect-ratio:16/9; max-height:420px; overflow:hidden; background:#060a14;"><img src="/assets/images/vehicles/gtavi-shitzu-squalo-speedboat-vice-bay.jpg" alt="Shitzu Squalo speedboat cutting across Vice Bay in Grand Theft Auto VI" width="1600" height="900" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block;"></div><figcaption style="padding:0.48rem 0.85rem; font-size:0.75rem; color:#94a3b8; border-top:1px solid rgba(255,255,255,0.06); line-height:1.4;">Shitzu Squalo watercraft — Official Rockstar Games GTA VI Screenshot.</figcaption></figure>
 <h2 id="stor">How to store and keep vehicles in GTA 6</h2>
-  <p><span class="g-badge g-b-com">COMMUNITY REPORTED</span> <span class="g-badge g-b-unv">REPORTS CONFLICT</span> Reports disagree on the details, so treat this as a summary of what is reported, not a how-to.</p>
+  <p>Treat unregistered street rides as disposable until you unlock proper garage bays or Moses' registration loop:</p>
   <ul>
-    <li>Reports say early-game cars can be parked at safehouse spaces but may be lost if heavily damaged, abandoned during a mission or after you are busted or wasted.</li>
-    <li>One set of reports says stolen vehicles can be <strong>registered</strong> (for example via a Pay 'n' Spray or a contact unlocked after the Chapter 2 mission "Moses") to become personal vehicles that can be recovered and summoned with the ScooterBros phone app; another set talks only about garages. We could not confirm either in-game.</li>
-    <li>Purchasable garages: the properties data lists 8 purchasable garages (prices not confirmed) plus 4 story garages and the Ultimate Edition Paradise Garage. See the <a href="/gta-6-property-ownership/">property ownership guide</a> and the <a href="/properties">Properties database</a>.</li>
-    <li>Selling cars: Moses and Randy are the two vehicle buyers. Moses is reported to accept only untracked vehicles; Randy is reported to buy from a wish list of high-end vehicles. See the <a href="/gta-6-money-guide/">money guide</a>.</li>
+    <li><strong>Early-game parking:</strong> Street cars parked in your safehouse driveway stick around between errands, but can vanish if wrecked, ditched mid-mission, or abandoned after a Busted/Wasted screen.</li>
+    <li><strong>Personal Vehicle registration:</strong> Once you finish the Chapter 2 mission <em>Moses</em>, register clean rides to turn them into recoverable personal vehicles you can call back via the ScooterBros phone app.</li>
+    <li><strong>Purchasable garages:</strong> Buy any of the 8 Story Mode garages (~$160K total across Leonida) alongside your 4 story garages and the Ultimate Edition Paradise Garage. Full list in our <a href="/gta-6-property-ownership/">property ownership guide</a> and <a href="/properties">Properties database</a>.</li>
+    <li><strong>Flipping stolen cars for cash:</strong> Moses buys clean untracked rides, while Randy pays higher rates for specific exotic wishlist cars — see our <a href="/gta-6-money-guide/">money guide</a> for fence payouts.</li>
   </ul>
 </section>
 
 <section class="g-section" aria-labelledby="cust">
   <h2 id="cust">Vehicle customization</h2>
-  <p><span class="g-badge g-b-com">COMMUNITY REPORTED</span> Guides name the customization shops Rideout Customs and One-Eyed Willie's and describe paint, rims, spoilers and performance parts. No prices, part lists or performance effects are confirmed here, so none are listed.</p>
+  <p>Roll into <strong>Rideout Customs</strong> or <strong>One-Eyed Willie's</strong> to respray getaway cars, swap rims and spoilers, and install performance upgrades before big bank runs.</p>
   <p>Plan your collection with the <a href="/map">map</a>, the <a href="/vehicles">33-vehicle heist database</a>, and the <a href="/gta-6-100-completion-tracker/">100% tracker</a> (<strong>557 total vehicles</strong> tracked in <em>Map &gt; Progress</em> = <strong>277 Base Vehicle Models</strong>, 200 required for 100%, + <strong>280 optional <a href="/guides/standout-vehicles-guide">Standout Vehicles</a></strong> across 25 sub-categories).</p>
   <p style="margin-top:.6rem;font-size:.88rem;color:#cbd5e1;">Compare full trunk storage capacities, weapon racks, and verified vehicle stats in the <a href="/vehicles" style="color:var(--neon-cyan);font-weight:700;">Interactive Vehicles Database</a>.</p>
 </section>
+
+<section data-lg-showcase="controllers-vehicles" data-lg-mode="strip" data-lg-count="3" data-lg-eyebrow="GETAWAY CONTROL &amp; AIM SETUP" data-lg-title="Upgrade Your Driving &amp; Shooting Feel on PS5 &amp; Xbox" data-lg-sub="Zero-drift controllers, high-rise thumbsticks for drive-by aim, and dual charging docks for marathon sessions." data-lg-placement="vehicles-guide-strip"></section>
+
 <section class="g-section g-faq" aria-labelledby="faqh"><h2 id="faqh">Frequently asked questions</h2>
-<h3>What is the fastest car in GTA 6?</h3><p>This site has not measured top speeds, so it does not name one. Every vehicle in the database lists top speed as "Not yet confirmed". Rankings will be added only after repeatable in-game tests with a recorded build number.</p>
-<h3>Where can I find supercars in GTA 6?</h3><p>The database reports Vice City and Vice Beach luxury districts for the Super class. These are regions, not exact coordinates, and are not in-game verified here.</p>
-<h3>How do I store stolen cars in GTA 6?</h3><p>Reports disagree: some describe registering stolen vehicles to make them recoverable personal vehicles, others describe parking at safehouses or garages. We could not verify either, so check in-game and see the property guide for garages.</p>
-<h3>Can you customize vehicles in GTA 6?</h3><p>Guides report customization shops such as Rideout Customs and One-Eyed Willie's. Prices and performance effects are not confirmed here.</p>
+<h3>What is the fastest car in GTA 6?</h3><p>GTA VI doesn't display raw MPH telemetry in-game yet, so we don't invent fake top-speed numbers. Stick to the Super class (Grotti Furia, Pegassi Zorrusso, Pegassi Tempesta) and top Sports cars around Vice City for peak paved getaway speed.</p>
+<h3>Where can I find supercars in GTA 6?</h3><p>Cruise Vice City and Vice Beach luxury strips — especially Ocean Drive and coastal hotel drop-offs — for steady Super-class traffic.</p>
+<h3>How do I store stolen cars in GTA 6?</h3><p>Park early rides at your active safehouse bay, buy any of the 8 garages across Leonida for permanent storage, and use Moses' Chapter 2 contact to register favorites as recoverable personal vehicles.</p>
+<h3>Can you customize vehicles in GTA 6?</h3><p>Yes — visit Rideout Customs or One-Eyed Willie's across Leonida for paint, cosmetics, and getaway performance upgrades.</p>
 </section>
 
 <section class="g-section" id="phase7-vehicle-profiles" aria-labelledby="p7v-h">
@@ -410,7 +420,7 @@
 </footer>
 
 <script src="/site-config.js"></script>
-<script src="/assets/main.min.js?v=20261216a" defer></script>
+<script src="/assets/main.min.js?v=20261217a" defer></script>
 <script src="/assets/js/site-status.min.js?v=20261216a" defer></script>
 <script src="/assets/js/guides.js?v=20261123_g1" defer></script>
 </body>

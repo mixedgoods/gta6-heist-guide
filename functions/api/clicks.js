@@ -30,7 +30,7 @@ export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: CORS_HEADERS });
 }
 
-// Public /api/clicks is strictly anonymous non-Amazon click ingestion (POST only).
+// Public /api/clicks is strictly anonymous affiliate click ingestion (POST only).
 // Privileged affiliate analytics reporting is served exclusively behind Cloudflare Access at /api/cd-admin/affiliate-report.
 export async function onRequestGet() {
   return jsonResponse({ ok: false, error: "Method not allowed." }, 405, {
@@ -67,9 +67,6 @@ export async function onRequestPost({ request, env }) {
     }
 
     const targetUrl = sanitizeTargetUrl(body.target_url);
-    if (isAmazonTrackingRequest(body.partner, targetUrl)) {
-      return jsonResponse({ ok: false, error: "Amazon affiliate click tracking is disabled." }, 400);
-    }
 
     await ensureClicksTable(env.DB);
 

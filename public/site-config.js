@@ -49,17 +49,18 @@ window.SITE_CONFIG = Object.freeze({
   // Existing store destinations
   exitLagUrl: "https://www.exitlag.com/refer/10386953",
   g2aUrl: "https://www.g2a.com/n/reflink-4094b9aab5",
+  wondershareAwinUrl: "https://www.awin1.com/cread.php?s=4961004&v=88453&q=620815&r=3162838",
   gumroadCutFlowUrl: "https://apexlocallabs.gumroad.com/l/cutflow-pro",
   gumroadBundleUrl: "https://apexlocallabs.gumroad.com/l/apex-pro-bundle",
   getApexLocalUrl: "https://getapexlocal.com",
   getApexLocalPartnersUrl: "https://getapexlocal.com/partners",
 
-   // Optional Buyer Activations (leave blank "" to keep disabled)
+  // Verified active analytics & affiliate configurations
   adsensePublisherId: "",
-  ga4MeasurementId: "",
+  ga4MeasurementId: "G-DG7REYHR80",
   enableAffiliateClickTracking: true,
-  // Amazon tag retired — no active Amazon affiliate configuration
-  amazonTag: ""
+  enableAmazonProductPlacements: true,
+  amazonTag: "gta6heistguid-20"
 });
 
 // Privacy-first single reusable analytics adapter (GA4-ready when authorized ID is supplied)

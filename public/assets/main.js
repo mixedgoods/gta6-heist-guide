@@ -129,8 +129,10 @@ const GTA6 = {
       gumroadBundleUrl: 'https://apexlocallabs.gumroad.com/l/apex-pro-bundle',
       getApexLocalUrl: 'https://getapexlocal.com',
       getApexLocalPartnersUrl: 'https://getapexlocal.com/partners',
+      wondershareAwinUrl: 'https://www.awin1.com/cread.php?s=4961004&v=88453&q=620815&r=3162838',
+      amazonTag: 'gta6heistguid-20',
       adsensePublisherId: '',
-      ga4MeasurementId: '',
+      ga4MeasurementId: 'G-DG7REYHR80',
       enableAffiliateClickTracking: true,
     },
 
@@ -144,6 +146,8 @@ const GTA6 = {
     detectPartnerFromHref(href) {
       if (!href) return null;
       const low = String(href).toLowerCase();
+      if (low.includes('amazon.com') || low.includes('amzn.to')) return 'amazon';
+      if (low.includes('awin1.com') || low.includes('wondershare')) return 'wondershare';
       if (low.includes('g2a.com')) return 'g2a';
       if (low.includes('exitlag.com')) return 'exitlag';
       if (low.includes('gumroad.com')) return 'gumroad';
@@ -262,7 +266,6 @@ const GTA6 = {
         (this.SiteConfig ? this.SiteConfig.detectPartnerFromHref(href) : null)
       );
       if (!partner) return;
-      if (String(partner).toLowerCase() === 'amazon') return;
       const placement = anchor.getAttribute('data-aff-placement') || 'sitewide';
       const targetUrl = anchor.href || href;
       const payload = {
@@ -283,17 +286,19 @@ const GTA6 = {
       try {
         if (typeof window.GTA6Track === 'function') {
           const pNorm = payload.partner;
-          const productCategory = pNorm === 'gumroad'
-            ? 'creator_tool'
-            : pNorm === 'exitlag'
-              ? 'network_tool'
-              : pNorm === 'g2a'
-                ? 'gaming_store'
-                : 'affiliate_partner';
+          const productId = anchor.getAttribute('data-aff-product') || pNorm;
+          const productCategory = anchor.getAttribute('data-aff-category') || (
+            pNorm === 'amazon' ? 'gaming_hardware'
+              : pNorm === 'wondershare' ? 'video_editor'
+                : pNorm === 'gumroad' ? 'creator_tool'
+                  : pNorm === 'exitlag' ? 'network_tool'
+                    : pNorm === 'g2a' ? 'gaming_store'
+                      : 'affiliate_partner'
+          );
           window.GTA6Track('affiliate_click', {
             destination_category: pNorm,
-            product_category: productCategory,
-            product_id: pNorm,
+            product_category: String(productCategory).slice(0, 48),
+            product_id: String(productId).slice(0, 48),
             placement: String(placement || 'sitewide').slice(0, 48),
             interaction_type: 'outbound_click',
           });
@@ -6269,6 +6274,21 @@ DealRotator: {
       GTA6.OwnerDrawer.init();
       if (document.getElementById('squadRollResults')) {
         GTA6.SquadRoll.spin();
+      }
+      // Boot open-source GitHub modules (Fuse.js Command Palette, Splide Gear Showcase, Chart.js Visualizers)
+      const loadEnhancement = (src) => {
+        if (document.querySelector(`script[src^="${src.split('?')[0]}"]`)) return;
+        const s = document.createElement('script');
+        s.src = src;
+        s.defer = true;
+        document.body.appendChild(s);
+      };
+      loadEnhancement('/assets/js/leonida-command-palette.min.js?v=20261217a');
+      if (document.querySelector('[data-lg-showcase]')) {
+        loadEnhancement('/assets/js/gear-showcase.min.js?v=20261217a');
+      }
+      if (document.getElementById('heistRoiChart') || document.getElementById('vehiclesClassChart') || document.getElementById('completionDoughnutChart')) {
+        loadEnhancement('/assets/js/leonida-charts.min.js?v=20261217a');
       }
     };
     if (typeof window.requestIdleCallback === 'function') {

@@ -1,0 +1,506 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.join(__dirname, '..');
+const PUBLIC = path.join(ROOT, 'public');
+
+// 1. Build public/data/gear-showcase.json from verified master catalog + approved non-Amazon partners
+const MASTER_PATH = 'C:\\Users\\Shawn\\Desktop\\profiles\\2\\home\\.gemini\\antigravity\\scratch\\ops-amazon-card9-elgato-4ks\\data\\gear-products-master.json';
+const AMAZON_TAG = 'gta6heistguid-20';
+
+const VERIFIED_PHOTOS = {
+  'dualsense-white': {
+    image: '/assets/gear-photos/dualsense-white.webp',
+    width: 1000, height: 885,
+    creator: 'Wikimedia Commons Contributor',
+    source: 'https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
+  },
+  'xbox-carbon-black': {
+    image: '/assets/gear-photos/xbox-wireless-controller-carbon-black.webp',
+    width: 1000, height: 750,
+    creator: 'Wikimedia Commons Contributor',
+    source: 'https://commons.wikimedia.org/wiki/File:Xbox_Series_Controller_Carbon_Black.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
+  },
+  'samsung-990-pro-4tb': {
+    image: '/assets/gear-photos/samsung-990-pro-4tb.webp',
+    width: 1000, height: 673,
+    creator: 'Wikimedia Commons Contributor',
+    source: 'https://commons.wikimedia.org/wiki/File:SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
+  },
+  'sony-mdr-7506': {
+    image: '/assets/gear-photos/sony-mdr-7506.webp',
+    width: 1000, height: 667,
+    creator: 'Wikimedia Commons Contributor',
+    source: 'https://commons.wikimedia.org/wiki/File:Sony_MDR-7506_7615.jpg',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/'
+  },
+  'koss-porta-pro': {
+    image: '/assets/gear-photos/koss-porta-pro.webp',
+    width: 1000, height: 750,
+    creator: 'Malcolm Tyrrell',
+    source: 'https://commons.wikimedia.org/wiki/File:Koss_PortaPro.jpg',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/'
+  },
+  'blue-yeti-blackout': {
+    image: '/assets/gear-photos/blue-yeti-blackout.webp',
+    width: 750, height: 1000,
+    creator: 'Flickr / FlickreviewR 2',
+    source: 'https://commons.wikimedia.org/wiki/File:Blue_Yeti_Blackout_USB_microphone_(51844234538).jpg',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
+  },
+  'logitech-g305': {
+    image: '/assets/gear-photos/logitech-g305-black.webp',
+    width: 1000, height: 750,
+    creator: 'Julien Sinan',
+    source: 'https://commons.wikimedia.org/wiki/File:Une_souris_Logitech_G305..jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
+  },
+  '8bitdo-micro-gamepad': {
+    image: '/assets/gear-photos/8bitdo-micro-blue.webp',
+    width: 1000, height: 666,
+    creator: 'NegiEion',
+    source: 'https://commons.wikimedia.org/wiki/File:8BitDo_Micro.jpg',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/'
+  }
+};
+
+const CURATED_IDS = [
+  // 8 Verified Real Photo Flagships first
+  'dualsense-white',
+  'xbox-carbon-black',
+  'samsung-990-pro-4tb',
+  'sony-mdr-7506',
+  'koss-porta-pro',
+  'blue-yeti-blackout',
+  'logitech-g305',
+  '8bitdo-micro-gamepad',
+  // High-converting verified ASINs
+  'wd-black-sn850p',
+  'lexar-nm790-heatsink',
+  'kontrolfreek-heist',
+  'kontrolfreek-galaxy',
+  'powera-ps5-dock',
+  'powera-xbox-dock',
+  'gamesir-g7-se',
+  'elgato-stream-deck-mk2',
+  'elgato-stream-deck-plus',
+  'elgato-stream-deck-pedal',
+  'turtle-beach-recon-70',
+  'hyperx-stinger-2-core',
+  'philips-shp9500',
+  'vmoda-boompro-mic',
+  'samson-q2u-mic',
+  'benq-screenbar',
+  'govee-flow-plus-h6056',
+  'divoom-times-gate',
+  'divoom-pixoo-64',
+  '8bitdo-retro-keyboard-n',
+  'ugreen-nexode-rg-65w',
+  'paladone-ps-icons',
+  'sabrent-hb-um43-hub',
+  'nzxt-puck-black'
+];
+
+const SPEC_PILLS = {
+  'dualsense-white': ['PS5 & PC', 'Adaptive Triggers', '3.5mm Audio Jack'],
+  'xbox-carbon-black': ['Xbox X|S & PC', 'Textured Triggers', 'Bluetooth + USB-C'],
+  'samsung-990-pro-4tb': ['4TB NVMe Gen4', '7,450 MB/s Read', 'Bare (Add Heatsink for PS5)'],
+  'sony-mdr-7506': ['Closed-Back Studio', 'Plug Into Controller', 'Zero Battery'],
+  'koss-porta-pro': ['1984 Vice Era', 'Ultra-Light On-Ear', '3.5mm Direct Plug'],
+  'blue-yeti-blackout': ['4 Pickup Patterns', 'USB Plug-and-Play', 'Mute LED & Gain Dial'],
+  'logitech-g305': ['LIGHTSPEED 1ms', 'HERO 12K Sensor', '250-Hr AA Battery'],
+  '8bitdo-micro-gamepad': ['16 Macro Keys', 'Pocket Bluetooth', 'Map/Overlay Shortcuts'],
+  'wd-black-sn850p': ['PS5 Licensed', '2TB + Heatsink', 'Fits 212GB GTA 6 Easily'],
+  'lexar-nm790-heatsink': ['1TB + Heatsink', '7,400 MB/s Gen4', 'PS5 Ready Out-of-Box'],
+  'kontrolfreek-heist': ['Heist Edition Grip', 'PS5 / PS4', 'Finer Focus-Mode Aim'],
+  'kontrolfreek-galaxy': ['Mid + High-Rise', 'PS5 / PS4', 'Concave Laser-Etched'],
+  'powera-ps5-dock': ['Click-Down Dual', 'AC Wall Powered', 'Frees PS5 USB Ports'],
+  'powera-xbox-dock': ['2x 1100mAh Packs', 'Xbox Series X|S', 'No More AA Batteries'],
+  'gamesir-g7-se': ['Hall Effect Sticks', 'Zero Stick Drift', '2 Back Buttons'],
+  'elgato-stream-deck-mk2': ['15 LCD Macro Keys', '1-Tap Clip/Map', 'USB-C Detachable'],
+  'elgato-stream-deck-plus': ['8 Keys + 4 Dials', 'Audio Mixer Control', 'Touch Strip'],
+  'elgato-stream-deck-pedal': ['3 Foot Switches', 'Hands-Free Clipping', 'Push-to-Talk Pedal'],
+  'turtle-beach-recon-70': ['PS5 · Xbox · PC', 'Flip-to-Mute Mic', 'Lightweight 40mm'],
+  'hyperx-stinger-2-core': ['PlayStation Tuned', 'Swivel-to-Mute Mic', 'DTS Spatial Ready'],
+  'philips-shp9500': ['Open-Back Soundstage', 'Breathable Pads', 'Pairs w/ BoomPro'],
+  'vmoda-boompro-mic': ['3.5mm Inline Boom', 'Upgrades Any Can', 'PS5 / Xbox Controller'],
+  'samson-q2u-mic': ['Dynamic USB + XLR', 'Blocks Room Echo', 'Desk Stand Included'],
+  'benq-screenbar': ['Zero Screen Glare', 'Auto-Dimming LED', 'Clamps Top of Monitor'],
+  'govee-flow-plus-h6056': ['RGBIC Vice Glow', 'Music/Game Sync', 'App + Voice Control'],
+  'divoom-times-gate': ['5 Mini LCD Screens', 'Cyberpunk Desk Bar', 'Live Pixel Widgets'],
+  'divoom-pixoo-64': ['64x64 Wi-Fi Pixel', 'Custom GTA Art', 'Wall or Desk Mount'],
+  '8bitdo-retro-keyboard-n': ['87-Key Mechanical', '2 Giant Super Buttons', 'Tri-Mode Wireless'],
+  'ugreen-nexode-rg-65w': ['65W GaN Robot', '3 Ports (2C+1A)', 'LED Face Status'],
+  'paladone-ps-icons': ['3 Neon Light Modes', 'Music Reactive', 'USB or Battery'],
+  'sabrent-hb-um43-hub': ['4x USB 3.0 Ports', 'Per-Port Switches', 'Blue Status LEDs'],
+  'nzxt-puck-black': ['Magnetic Silicone', 'Splits for Cables', 'Holds Any Headset']
+};
+
+let masterItems = [];
+if (fs.existsSync(MASTER_PATH)) {
+  const raw = JSON.parse(fs.readFileSync(MASTER_PATH, 'utf8'));
+  masterItems = raw.products || [];
+}
+const byId = new Map(masterItems.map((p) => [p.id, p]));
+
+const showcaseItems = [];
+for (const id of CURATED_IDS) {
+  const src = byId.get(id);
+  if (!src || !src.asin) continue;
+  const photo = VERIFIED_PHOTOS[id] || null;
+  const catMap = {
+    'Storage': 'storage',
+    'Controllers': 'controllers',
+    'Charging': 'controllers',
+    'Headsets & Audio': 'audio',
+    'Gaming Setup': 'setup',
+    'Funny & Unusual': 'setup'
+  };
+  showcaseItems.push({
+    id: src.id,
+    partner: 'amazon',
+    partnerLabel: 'Amazon',
+    network: 'amazon-associates',
+    featured: Boolean(photo),
+    brand: src.manufacturer || 'Hardware',
+    title: src.productName,
+    category: src.category || 'Gaming Setup',
+    categoryKey: catMap[src.category] || 'setup',
+    badge: src.badge || src.category,
+    accent: src.accent || 'cyan',
+    asin: src.asin,
+    url: `https://www.amazon.com/dp/${src.asin}?tag=${AMAZON_TAG}`,
+    cta: 'Check Price on Amazon',
+    platforms: src.platforms || ['PS5', 'Xbox', 'PC'],
+    specs: SPEC_PILLS[id] || (src.platforms || []).slice(0, 3),
+    shortDesc: src.shortDescription || src.cardSummary || '',
+    whyPick: src.whyInteresting || src.whatMakesItDifferent || '',
+    compat: src.compatibility || '',
+    watchOut: src.honestDisadvantages || src.keyConsideration || '',
+    mediaType: photo ? 'photo' : 'spec-card',
+    image: photo ? photo.image : null,
+    imageWidth: photo ? photo.width : null,
+    imageHeight: photo ? photo.height : null,
+    imageAlt: src.productName,
+    photoCredit: photo ? {
+      creator: photo.creator,
+      source: photo.source,
+      license: photo.license,
+      licenseUrl: photo.licenseUrl
+    } : null,
+    disclosure: 'Paid link · Amazon Associate'
+  });
+}
+
+// Add Verified Approved Non-Amazon Partners
+const partnerDeals = [
+  {
+    id: 'wondershare-filmora',
+    partner: 'wondershare',
+    partnerLabel: 'Wondershare (Awin)',
+    network: 'awin',
+    featured: true,
+    brand: 'Wondershare Filmora',
+    title: 'Wondershare Filmora — Fast GTA 6 Clip & Shorts Editor',
+    category: 'Creator & Deals',
+    categoryKey: 'deals',
+    badge: 'Creator Pick · Awin',
+    accent: 'pink',
+    url: 'https://www.awin1.com/cread.php?s=4961004&v=88453&q=620815&r=3162838',
+    cta: 'Try Filmora Free',
+    platforms: ['PC', 'Mac', 'Creators'],
+    specs: ['9:16 Auto-Reframe', '4K 60fps Export', 'Smart Cutout & Captions'],
+    shortDesc: 'Turn raw PS5 & Xbox heist captures into punchy YouTube Shorts, TikToks, and walkthrough guides in minutes.',
+    whyPick: 'Built-in 9:16 vertical auto-reframe and fast caption templates save hours compared to setting up heavy pro timelines from scratch.',
+    compat: 'Windows 10/11 & macOS desktop editing for PS5/Xbox MP4 captures.',
+    watchOut: 'Free trial exports include a watermark; paid license removes it.',
+    mediaType: 'brand-card',
+    brandCode: 'FILMORA',
+    brandSub: '4K & SHORTS VIDEO EDITOR',
+    image: null,
+    disclosure: 'Affiliate link · Awin Verified Partner'
+  },
+  {
+    id: 'g2a-gift-cards',
+    partner: 'g2a',
+    partnerLabel: 'G2A.COM',
+    network: 'g2a',
+    featured: true,
+    brand: 'G2A.COM',
+    title: 'PlayStation Store & Xbox Digital Gift Cards',
+    category: 'Creator & Deals',
+    categoryKey: 'deals',
+    badge: 'Digital Codes',
+    accent: 'amber',
+    url: 'https://www.g2a.com/n/reflink-4094b9aab5',
+    cta: 'Compare Deals on G2A',
+    platforms: ['PS5', 'Xbox', 'PC'],
+    specs: ['PSN Wallet Codes', 'Xbox Gift Cards', 'Instant Digital Delivery'],
+    shortDesc: 'Compare discounted PlayStation Store credit, Xbox Live wallet top-ups, and PC game keys across verified marketplace sellers.',
+    whyPick: 'Easy way to check for lower regional PSN or Xbox wallet card prices before buying digital expansions or Shark/Store add-ons.',
+    compat: 'Check region lock (US / UK / EU) on each seller listing before checkout.',
+    watchOut: 'Third-party marketplace — always pick high-rated sellers and match your console region.',
+    mediaType: 'brand-card',
+    brandCode: 'G2A',
+    brandSub: 'PSN · XBOX · PC KEYS',
+    image: null,
+    disclosure: 'Affiliate link · Partner Marketplace'
+  },
+  {
+    id: 'exitlag-routing',
+    partner: 'exitlag',
+    partnerLabel: 'ExitLag',
+    network: 'exitlag',
+    featured: false,
+    brand: 'ExitLag',
+    title: 'ExitLag Multi-Path Gaming Connection Optimizer',
+    category: 'Creator & Deals',
+    categoryKey: 'deals',
+    badge: 'PC Network Tool',
+    accent: 'crimson',
+    url: 'https://www.exitlag.com/refer/10386953',
+    cta: 'Test ExitLag Routing',
+    platforms: ['PC'],
+    specs: ['Multi-Path Routing', 'Packet Loss Guard', '2,000+ PC Titles'],
+    shortDesc: 'Routes Windows PC multiplayer traffic across optimized real-time server hops to stabilize ping spikes and jitter.',
+    whyPick: 'Worth testing if your ISP routes online games poorly or causes packet loss in co-op shooters.',
+    compat: 'Windows PC only (not for PS5 or Xbox Series X|S consoles).',
+    watchOut: 'Subscription utility for PC multiplayer; won’t improve GTA 6 console Story Mode.',
+    mediaType: 'brand-card',
+    brandCode: 'EXITLAG',
+    brandSub: 'LOW-PING PC ROUTING',
+    image: null,
+    disclosure: 'Referral link · PC Utility Partner'
+  },
+  {
+    id: 'cutflow-pro',
+    partner: 'gumroad',
+    partnerLabel: 'Apex Local Labs',
+    network: 'gumroad',
+    featured: false,
+    brand: 'Apex Local Labs',
+    title: 'CutFlow Pro — Offline Gameplay Auto-Silence Remover',
+    category: 'Creator & Deals',
+    categoryKey: 'deals',
+    badge: 'Our Creator Tool',
+    accent: 'green',
+    url: 'https://apexlocallabs.gumroad.com/l/cutflow-pro',
+    cta: 'Get CutFlow Pro',
+    platforms: ['PC', 'Creators'],
+    specs: ['100% Local Offline', 'Premiere & Resolve XML', 'Zero Cloud Upload'],
+    shortDesc: 'Automatically slices dead air and menu downtime out of 2-hour raw heist VODs right on your PC — no cloud wait.',
+    whyPick: 'Exports clean timeline XML straight into Premiere Pro or DaVinci Resolve with one click.',
+    compat: 'Windows PC desktop app for content creators.',
+    watchOut: 'Publisher-operated tool from our sister project (Apex Local Labs).',
+    mediaType: 'photo',
+    image: '/assets/cutflow-ui.png',
+    imageWidth: 800,
+    imageHeight: 500,
+    imageAlt: 'CutFlow Pro Offline Gameplay Clip Editor Interface',
+    photoCredit: null,
+    disclosure: 'Sister product · Apex Local Labs'
+  }
+];
+
+const allProducts = [...showcaseItems, ...partnerDeals];
+
+const pools = {
+  home: [
+    'dualsense-white', 'wd-black-sn850p', 'samsung-990-pro-4tb', 'xbox-carbon-black',
+    'sony-mdr-7506', 'kontrolfreek-heist', 'koss-porta-pro', 'g2a-gift-cards',
+    'blue-yeti-blackout', 'wondershare-filmora', 'logitech-g305', '8bitdo-micro-gamepad'
+  ],
+  'storage-settings': [
+    'wd-black-sn850p', 'samsung-990-pro-4tb', 'lexar-nm790-heatsink',
+    'elgato-stream-deck-mk2', 'benq-screenbar', 'wondershare-filmora'
+  ],
+  'controllers-vehicles': [
+    'dualsense-white', 'xbox-carbon-black', 'kontrolfreek-heist',
+    'gamesir-g7-se', 'powera-ps5-dock', 'g2a-gift-cards'
+  ],
+  'weapons-aim': [
+    'kontrolfreek-heist', 'kontrolfreek-galaxy', 'dualsense-white',
+    'sony-mdr-7506', 'xbox-carbon-black', 'hyperx-stinger-2-core'
+  ],
+  'audio-radio': [
+    'sony-mdr-7506', 'koss-porta-pro', 'philips-shp9500',
+    'vmoda-boompro-mic', 'blue-yeti-blackout', 'samson-q2u-mic'
+  ],
+  'heist-money': [
+    'dualsense-white', 'wd-black-sn850p', 'g2a-gift-cards',
+    'koss-porta-pro', 'powera-ps5-dock', '8bitdo-micro-gamepad'
+  ],
+  'creator-stream': [
+    'blue-yeti-blackout', 'wondershare-filmora', 'elgato-stream-deck-mk2',
+    'cutflow-pro', 'samson-q2u-mic', 'govee-flow-plus-h6056'
+  ]
+};
+
+const showcasePayload = {
+  version: '2026-12-17',
+  amazonTag: AMAZON_TAG,
+  disclosureStatement: 'As an Amazon Associate I earn from qualifying purchases. We also partner with Awin (Wondershare), G2A, ExitLag, and Apex Local Labs (CutFlow Pro) at no extra cost to you.',
+  pools,
+  items: allProducts
+};
+
+fs.writeFileSync(
+  path.join(PUBLIC, 'data', 'gear-showcase.json'),
+  JSON.stringify(showcasePayload, null, 2) + '\n',
+  'utf8'
+);
+console.log(`Wrote public/data/gear-showcase.json (${allProducts.length} items, ${allProducts.filter(i => i.mediaType === 'photo').length} real photos)`);
+
+// 2. Build public/data/search-index.json for Global Ctrl+K Command Palette (Fuse.js)
+const searchEntries = [];
+
+function stripTags(html) {
+  return String(html || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&middot;/g, '·')
+    .replace(/&ndash;|&mdash;/g, '–')
+    .replace(/&rarr;/g, '→')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// 2A. Safe Codes (parse live table from public/guides/gta-6-safe-codes.html)
+const safeHtml = fs.readFileSync(path.join(PUBLIC, 'guides/gta-6-safe-codes.html'), 'utf8');
+const tbodyMatch = safeHtml.match(/<table\b[^>]*id="safeCodesTable"[^>]*>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/i);
+if (tbodyMatch) {
+  const rows = tbodyMatch[1].match(/<tr\b[\s\S]*?<\/tr>/gi) || [];
+  for (const row of rows) {
+    const idM = row.match(/id="(safe-\d+)"/i);
+    const tds = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(m => stripTags(m[1]));
+    const codeM = row.match(/data-code="([^"]+)"/i) || (tds[0] || '').match(/\b([0-9]{3,8})\b/);
+    const code = codeM ? codeM[1].trim() : '';
+    const category = tds[1] || 'Safe';
+    const locName = tds[2] || tds[0] || 'Leonida Safe';
+    const reward = tds[3] || '';
+    if (tds.length >= 3 && code) {
+      searchEntries.push({
+        t: `${locName} — Code ${code}`,
+        k: `safe code ${code} ${category} ${locName} ${reward}`,
+        c: 'Safe Code',
+        u: `/guides/gta-6-safe-codes#${idM ? idM[1] : ''}`,
+        code,
+        sub: `${category}${reward ? ' · ' + reward : ''}`
+      });
+    }
+  }
+}
+
+// 2B. Top Verified Map Pins
+const mapPinsRaw = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data/map-pins.json'), 'utf8'));
+const mapPins = (mapPinsRaw.pins || []).filter(p => p.enabled !== false);
+for (const pin of mapPins) {
+  searchEntries.push({
+    t: pin.title,
+    k: `${pin.region || ''} ${pin.category || ''} ${pin.payout || ''} ${(pin.description || '').slice(0, 120)}`,
+    c: 'Map Pin',
+    u: `/map#pin=${encodeURIComponent(pin.id)}`,
+    sub: `${pin.region || 'Leonida'}${pin.payout ? ' · ' + pin.payout : ''}`
+  });
+}
+
+// 2C. Vehicles
+const vehRaw = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data/vehicles.json'), 'utf8'));
+for (const v of (vehRaw.items || [])) {
+  searchEntries.push({
+    t: v.name || v.title,
+    k: `${v.class || v.category || ''} ${v.manufacturer || ''} ${v.location || v.region || ''} vehicle car getaway trunk`,
+    c: 'Vehicle',
+    u: `/vehicles?item=${encodeURIComponent(v.id || v.slug)}`,
+    sub: `${v.class || v.category || 'Vehicle'} · ${v.manufacturer || 'Leonida'}`
+  });
+}
+
+// 2D. Weapons
+const wepRaw = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data/weapons.json'), 'utf8'));
+for (const w of (wepRaw.items || [])) {
+  searchEntries.push({
+    t: w.name || w.title,
+    k: `${w.category || w.type || ''} ${w.unlock || ''} ${w.location || ''} weapon gun loadout`,
+    c: 'Weapon',
+    u: `/weapons?item=${encodeURIComponent(w.id || w.slug)}`,
+    sub: `${w.category || w.type || 'Weapon'}`
+  });
+}
+
+// 2E. All 384 Canonical Guides/Hubs from sitemap.xml
+const smXml = fs.readFileSync(path.join(PUBLIC, 'sitemap.xml'), 'utf8');
+const locs = [...smXml.matchAll(/<loc>(https:\/\/www\.gta6heistguide\.com([^<]*))<\/loc>/gi)].map(m => m[2] || '/');
+const seenUrls = new Set();
+for (const urlPath of locs) {
+  if (seenUrls.has(urlPath)) continue;
+  seenUrls.add(urlPath);
+  const rel = urlPath === '/' ? 'index.html'
+    : urlPath.endsWith('/') ? urlPath.slice(1) + 'index.html'
+    : (fs.existsSync(path.join(PUBLIC, urlPath.slice(1) + '.html')) ? urlPath.slice(1) + '.html' : urlPath.slice(1) + '/index.html');
+  const full = path.join(PUBLIC, rel);
+  if (!fs.existsSync(full)) continue;
+  const html = fs.readFileSync(full, 'utf8');
+  const titleM = html.match(/<title>([\s\S]*?)<\/title>/i);
+  const descM = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i);
+  const title = stripTags(titleM ? titleM[1] : urlPath).replace(/\s*\|\s*GTA6HeistGuide.*$/i, '');
+  const desc = stripTags(descM ? descM[1] : '').slice(0, 110);
+  let cat = 'Guide';
+  if (urlPath.startsWith('/heists/')) cat = 'Heist';
+  else if (urlPath.startsWith('/missions/')) cat = 'Mission';
+  else if (urlPath.startsWith('/locations/')) cat = 'Location';
+  else if (/map|planner|calculator|tracker|cheats|settings|tools/.test(urlPath)) cat = 'Tool';
+  searchEntries.push({
+    t: title,
+    k: `${urlPath.replace(/[/-]+/g, ' ')} ${desc}`,
+    c: cat,
+    u: urlPath,
+    sub: desc.slice(0, 82)
+  });
+}
+
+// 2F. Top Featured Gear & Deals
+for (const g of allProducts.slice(0, 14).concat(partnerDeals)) {
+  searchEntries.push({
+    t: g.title,
+    k: `${g.brand} ${g.category} ${(g.platforms || []).join(' ')} ${(g.specs || []).join(' ')} gear deal amazon`,
+    c: 'Gear Deal',
+    u: `/gaming-gear/#item-${g.id}`,
+    sub: `${g.partnerLabel} · ${g.badge}`
+  });
+}
+
+// Dedupe by u+t
+const deduped = [];
+const keySeen = new Set();
+for (const e of searchEntries) {
+  const k = e.c + '|' + e.u + '|' + e.t;
+  if (keySeen.has(k)) continue;
+  keySeen.add(k);
+  deduped.push(e);
+}
+
+fs.writeFileSync(
+  path.join(PUBLIC, 'data', 'search-index.json'),
+  JSON.stringify({ v: '20261217a', items: deduped }),
+  'utf8'
+);
+console.log(`Wrote public/data/search-index.json (${deduped.length} total searchable entries)`);

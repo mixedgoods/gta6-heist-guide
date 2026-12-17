@@ -381,8 +381,23 @@ function runAudit() {
     }
   }
 
-  // 5. Sitewide guardrail: no active Amazon affiliate links or disclosures.
+  // 5. Sitewide Amazon Associates & FTC compliance guardrail:
+  //    Verify all static Amazon links include tag=gta6heistguid-20 & rel="sponsored",
+  //    and verify gear-showcase.json + flagship hubs carry the verbatim disclosure.
   const homeHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'index.html'), 'utf-8');
+  const gearHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'gaming-gear', 'index.html'), 'utf-8');
+  if (!/As an Amazon Associate I earn from qualifying purchases\./.test(homeHtml) ||
+      !/As an Amazon Associate I earn from qualifying purchases\./.test(gearHtml)) {
+    fatal.push('[GUARDRAIL] Missing required verbatim Amazon Associates disclosure on / or /gaming-gear/');
+  }
+  const showcaseJsonPath = path.join(PUBLIC_DIR, 'data', 'gear-showcase.json');
+  if (fs.existsSync(showcaseJsonPath)) {
+    const sc = JSON.parse(fs.readFileSync(showcaseJsonPath, 'utf-8'));
+    const badCatalog = (sc.items || []).filter(i => i.partner === 'amazon' && (!i.url || !i.url.includes('tag=gta6heistguid-20')));
+    if (badCatalog.length) {
+      fatal.push(`[GUARDRAIL] gear-showcase.json has ${badCatalog.length} Amazon items missing tag=gta6heistguid-20`);
+    }
+  }
   const htmlFiles = [];
   const walkAllHtml = (directory) => {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -392,24 +407,21 @@ function runAudit() {
     }
   };
   walkAllHtml(PUBLIC_DIR);
-  const activeAmazonPlacements = [];
+  const nonCompliantAmazon = [];
   for (const htmlFile of htmlFiles) {
     const html = fs.readFileSync(htmlFile, 'utf-8');
-    if (/As an Amazon Associate|\bdata-amazon-link\b|\bdata-aff-partner\s*=\s*['"]amazon['"]/i.test(html)) {
-      activeAmazonPlacements.push(path.relative(PUBLIC_DIR, htmlFile));
-    }
     for (const anchor of html.matchAll(/<a\b[^>]*>/gi)) {
       const tag = anchor[0];
       const href = tag.match(/\bhref\s*=\s*['"]([^'"]+)['"]/i)?.[1] || '';
       const rel = tag.match(/\brel\s*=\s*['"]([^'"]+)['"]/i)?.[1] || '';
-      if (/(?:amazon\.|amzn\.to)/i.test(href) &&
-          (/[?&]tag=/i.test(href) || /\bsponsored\b/i.test(rel))) {
-        activeAmazonPlacements.push(path.relative(PUBLIC_DIR, htmlFile));
+      if (/(?:amazon\.com\/dp\/|amazon\.com\/s\?)/i.test(href) &&
+          (!/[?&]tag=gta6heistguid-20/i.test(href) || !/\bsponsored\b/i.test(rel))) {
+        nonCompliantAmazon.push(path.relative(PUBLIC_DIR, htmlFile));
       }
     }
   }
-  if (activeAmazonPlacements.length) {
-    fatal.push(`[GUARDRAIL] Active Amazon monetization remains in: ${[...new Set(activeAmazonPlacements)].join(', ')}`);
+  if (nonCompliantAmazon.length) {
+    fatal.push(`[GUARDRAIL] Non-compliant Amazon links (missing tag or rel=sponsored): ${[...new Set(nonCompliantAmazon)].join(', ')}`);
   }
 
   info.push(`Primary HTML pages audited: ${checkedPrimaryPages}`);

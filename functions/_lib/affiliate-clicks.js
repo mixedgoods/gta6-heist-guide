@@ -1,7 +1,10 @@
-// Shared helpers for anonymous non-Amazon click ingestion and protected admin reporting.
+// Shared helpers for anonymous affiliate click ingestion and protected admin reporting.
 // Not a route (exports no onRequest*).
 
 export const KNOWN_PARTNERS = [
+  "amazon",
+  "awin",
+  "wondershare",
   "g2a",
   "exitlag",
   "gfuel",
@@ -48,6 +51,8 @@ export function normalizePartner(rawPartner, targetUrl = "") {
   const token = String(rawPartner || "").trim().toLowerCase();
   if (KNOWN_PARTNERS.includes(token)) return token;
   const u = String(targetUrl || "").toLowerCase();
+  if (isAmazonTrackingRequest(token, u)) return "amazon";
+  if (u.includes("awin1.com") || u.includes("wondershare")) return "wondershare";
   if (u.includes("g2a.com")) return "g2a";
   if (u.includes("exitlag.com")) return "exitlag";
   if (u.includes("gfuel.com") || u.includes("gfuel")) return "gfuel";

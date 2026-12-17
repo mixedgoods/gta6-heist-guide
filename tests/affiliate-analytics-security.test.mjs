@@ -362,15 +362,16 @@ test("SEC-G: Public POST /api/clicks, /api/contact, and /api/subscribe remain fu
   });
   assert.equal(okClick.status, 200);
 
-  const amazonBlocked = await clicksRoute.onRequestPost({
+  const amazonClick = await clicksRoute.onRequestPost({
     request: new Request("https://www.gta6heistguide.com/api/clicks", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ partner: "amazon", target_url: "https://www.amazon.com/dp/B000000000" }),
+      body: JSON.stringify({ partner: "amazon", placement: "home-showroom", page_path: "/", target_url: "https://www.amazon.com/dp/B0FY6X2XXY?tag=gta6heistguid-20" }),
     }),
     env,
   });
-  assert.equal(amazonBlocked.status, 400);
+  assert.equal(amazonClick.status, 200);
+  assert.equal((await amazonClick.json()).partner, "amazon");
 
   const bigClick = await clicksRoute.onRequestPost({
     request: new Request("https://www.gta6heistguide.com/api/clicks", {
