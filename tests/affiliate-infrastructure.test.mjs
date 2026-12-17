@@ -170,22 +170,24 @@ for (const htmlFile of htmlFiles) {
   const html = fs.readFileSync(htmlFile, "utf8");
   slotCount += (html.match(/data-aff-slot="/g) || []).length;
 }
-assert.equal(slotCount, 30, "all 30 dynamic affiliate slots must remain mounted (Filmora and empty gaming-gear slots removed)");
-assert.equal(slots.length, 30, "test DOM must represent all 30 dynamic slots");
-for (const pageSlots of slotGroups) {
-  currentSlots = pageSlots;
-  cards.mountAll();
-}
-assert.equal(slots.every((slot) => slot.getAttribute("data-aff-mounted") === "1"), true, "runtime renderer must mount every dynamic slot");
-// Filmora has been removed: no slots should render filmora16 content
-const renderedFilmoraSlots = slots.filter((slot) => slot.innerHTML.includes("filmora16"));
-assert.equal(renderedFilmoraSlots.length, 0, "Filmora has been removed — no slots may render filmora16 content");
-// All remaining slots should be empty and hidden (no active approved offers for cutflow/exitlag/g2a pending approval)
-assert.equal(
-  slots.filter((slot) => slot.innerHTML === "" && slot.hidden === true).length,
-  slots.length,
-  "slots without an approved offer must remain empty and hidden"
-);
+assert.equal(slotCount, 0, "all empty dynamic affiliate placeholder slots must be removed from HTML");
+assert.equal(slots.length, 0, "no empty dynamic slots should remain in production HTML");
+
+// Still exercise runtime mountAll() fail-closed behavior with a synthetic slot
+const syntheticSlot = {
+  attributes: { "data-aff-slot": "synthetic-check", "data-aff-context": "default" },
+  innerHTML: "",
+  style: {},
+  hidden: false,
+  getAttribute(name) { return this.attributes[name] ?? null; },
+  setAttribute(name, value) { this.attributes[name] = String(value); },
+  removeAttribute(name) { delete this.attributes[name]; },
+};
+currentSlots = [syntheticSlot];
+cards.mountAll();
+assert.equal(syntheticSlot.getAttribute("data-aff-mounted"), "1", "runtime renderer must mount synthetic slot");
+assert.equal(syntheticSlot.innerHTML, "", "slots without an approved offer must render empty markup");
+assert.equal(syntheticSlot.hidden, true, "slots without an approved offer must remain hidden");
 assert.equal((source.match(/GTA6Track\(['"]affiliate_click['"]/g) || []).length, 0, "affiliate module must not duplicate site-wide click analytics");
 
 console.log("affiliate-infrastructure.test.mjs: PASS");

@@ -1,54 +1,12 @@
 // GTA 6 Heist Guide & Companion HUD - Service Worker
-const CACHE_NAME = 'gta6-heist-cache-v34';
+const CACHE_NAME = 'gta6-heist-cache-v35';
 const PRECACHE_URLS = [
   '/',
-  '/map',
-  '/heist-planner',
-  '/map.html',
-  '/gta-6-money-guide/',
-  '/gta-6-tips-and-tricks/',
-  '/gta-6-endings-guide/',
-  '/gta-6-relationship-guide/',
-  '/gta-6-100-completion-tracker/',
-  '/gta-6-tools/',
-  '/gta-6-database/',
-  '/gta-6-discoveries/',
-  '/gta-6-glitches/',
-  '/gta-6-settings/',
-  '/animals',
-  '/animals.html',
-  '/properties',
-  '/properties.html',
-  '/vehicles',
-  '/vehicles.html',
-  '/weapons',
-  '/weapons.html',
-  '/weapons-bonuses',
-  '/weapons-bonuses.html',
-  '/radio',
-  '/radio.html',
-  '/data/discoveries.json',
-  '/data/glitches.json',
-  '/data/animals.json',
-  '/data/properties.json',
-  '/data/vehicles.json',
-  '/data/weapons.json',
-  '/data/gun-stores.json',
-  '/data/radio.json',
-  '/data/cheats.json',
+  '/assets/style.min.css?v=20261216a',
+  '/assets/main.min.js?v=20261216a',
   '/site-config.js',
-  '/assets/js/gta6-progress-store.js',
-  '/assets/js/share-tools.js',
-  '/assets/js/world-db-engine.js',
-  '/assets/js/settings-hub.js',
-  '/js/progress-store.js',
-  '/js/affiliates.js?v=20261122_v23',
-  '/assets/style.css?v=20261214a',
-  '/assets/main.js',
   '/assets/images/logo.webp',
   '/favicon.svg',
-  '/embed/clock.html',
-  '/embed/calculator.html',
   '/manifest.json'
 ];
 
@@ -88,8 +46,6 @@ self.addEventListener('fetch', (event) => {
     url.pathname === '/';
 
   // Network-first for HTML pages so new deploys show up immediately
-  // Note: pass event.request.url (string) rather than event.request when setting cache:'no-cache'
-  // to avoid Chromium TypeError on mode:'navigate' requests.
   if (isHtmlRequest) {
     event.respondWith(
       fetch(event.request.url, { cache: 'no-cache', credentials: 'same-origin' })

@@ -1284,20 +1284,24 @@
     } catch (err) {}
   }
 
-  if (typeof fetch === 'function') {
+  function maybeFetchCheatCount() {
+    if (typeof fetch !== 'function' || typeof document === 'undefined') return;
+    if (!document.querySelector('[data-cheat-count], [data-pb-cheat-total]')) return;
     fetch('/data/cheats.json')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !Array.isArray(data.items)) return;
-        var count = data.items.length;
-        applyDynamicCheatCount(count);
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', function () {
-            applyDynamicCheatCount(count);
-          });
-        }
+        applyDynamicCheatCount(data.items.length);
       })
       .catch(function () {});
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', maybeFetchCheatCount, { once: true });
+    } else {
+      maybeFetchCheatCount();
+    }
   }
 
   // Safe initial migration & hydration on first load

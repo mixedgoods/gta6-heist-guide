@@ -22,7 +22,7 @@
     <meta name="twitter:title" content="GTA 6 Settings, Storage SSD, HDR/VRR &amp; Capture Card Hub">
     <meta name="twitter:description" content="Verified PS5, PS5 Pro &amp; Xbox Series X|S setup guides, up to 212 GB storage calculator, HDR/VRR checklist, honest capture-card frame-gen breakdown, and hardware comparisons.">
     <meta name="twitter:image" content="https://www.gta6heistguide.com/assets/images/intel/intel-vc-launch.jpg">
-    <link rel="stylesheet" href="/assets/style.css?v=20261214a">
+    <link rel="stylesheet" href="/assets/style.min.css?v=20261216a">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -652,19 +652,42 @@
     <!-- SHARED PROGRESS TOOLBAR -->
     <div id="settingsProgressBar"></div>
 
-    <!-- INLINE AFFILIATE BAR -->
-    <div class="syndicate-aff-bar">
-      <div class="syndicate-aff-bar-main">
-        <span>🔑 Need Discounted Launch Keys, Low-Ping Lobby Routing, or 9:16 Auto-Clipping? &rarr;</span>
-        <a href="https://www.g2a.com/n/reflink-4094b9aab5" target="_blank" rel="sponsored nofollow noopener noreferrer" data-aff-partner="g2a">G2A Keys</a>
-        <span class="aff-sep">|</span>
-        <a href="https://www.exitlag.com/refer/10386953" target="_blank" rel="sponsored nofollow noopener noreferrer" data-aff-partner="exitlag">ExitLag Routing</a>
-        <span class="aff-sep">|</span>
-        <a href="https://apexlocallabs.gumroad.com/l/cutflow-pro" target="_blank" rel="sponsored nofollow noopener noreferrer" data-aff-partner="gumroad">CutFlow Pro</a>
-      </div>
-    </div>
+    <!-- ABOVE-THE-FOLD 30 FPS / PS5 PRO PSSR QUICK PRESET CARD -->
+    <section class="preset-quick-box" id="quick-30fps-presets" aria-labelledby="quick-preset-h">
+        <div class="preset-quick-head">
+            <div>
+                <span class="verify-badge verify-confirmed">⚡ INSTANT 30 FPS &amp; PS5 PRO PSSR PRESET</span>
+                <h2 id="quick-preset-h" style="color:#fff; font-size:clamp(1.1rem, 2.2vw, 1.38rem); margin:0.35rem 0 0.2rem;">Best Day-1 Console Baseline Settings (PS5, PS5 Pro &amp; Xbox Series X|S)</h2>
+                <p style="color:#cbd5e1; font-size:0.82rem; margin:0; line-height:1.5;">Direct Answer: GTA 6 targets a locked <strong>30 FPS</strong> on PS5, PS5 Pro (with PSSR upscaling), and Xbox Series X|S. Set <strong>TV Game Mode ON</strong>, <strong>VRR ON</strong>, <strong>Motion Blur 0–1</strong>, <strong>Camera Shake OFF</strong>, and <strong>Camera Bob 3–5</strong> for the cleanest 30 FPS panning clarity and lowest controller latency.</p>
+            </div>
+            <button type="button" id="copyPresetBtn" class="btn btn-primary" style="min-height:44px; padding:0.5rem 0.95rem; font-size:0.8rem; white-space:nowrap;">📋 Copy Preset List</button>
+        </div>
+        <div class="preset-quick-grid">
+            <div class="preset-kv"><span class="preset-k">Frame Rate Target</span><strong class="preset-val">30 FPS (PS5 Pro: PSSR)</strong></div>
+            <div class="preset-kv"><span class="preset-k">Motion Blur</span><strong class="preset-val">0 – 1 (Low/Off)</strong></div>
+            <div class="preset-kv"><span class="preset-k">Camera Shake</span><strong class="preset-val">OFF</strong></div>
+            <div class="preset-kv"><span class="preset-k">Camera Bob</span><strong class="preset-val">3 – 5 / 10</strong></div>
+            <div class="preset-kv"><span class="preset-k">Display / TV</span><strong class="preset-val">Game Mode + VRR + HGiG</strong></div>
+            <div class="preset-kv"><span class="preset-k">SSD Free Space</span><strong class="preset-val">212 GB+ Recommended</strong></div>
+        </div>
+    </section>
+    <script>
+    (function(){
+      var b = document.getElementById('copyPresetBtn');
+      if (!b) return;
+      b.addEventListener('click', function(){
+        var text = 'GTA 6 Console Baseline Preset (PS5 / PS5 Pro / Xbox Series X|S): 30 FPS Target (PSSR on PS5 Pro) | Motion Blur: 0-1 | Camera Shake: OFF | Camera Bob: 3-5 | TV: Game Mode + VRR + HGiG | Free SSD Space: 212 GB+ (gta6heistguide.com/gta-6-settings/)';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function(){});
+        }
+        var prev = b.textContent;
+        b.textContent = '✓ Preset Copied!';
+        setTimeout(function(){ b.textContent = prev; }, 1400);
+      });
+    })();
+    </script>
 
-    <!-- QUICK JUMP NAV -->
+<!-- QUICK JUMP NAV -->
     <nav class="settings-jump-nav" aria-label="Jump to Settings Guides and Tools">
         <a href="#guide-console" class="settings-jump-pill">1. PS5 &amp; Xbox Settings</a>
         <a href="#guide-storage" class="settings-jump-pill">2. Up to 212 GB SSD Guide</a>
@@ -1540,10 +1563,9 @@
         </div>
     </div>
 </footer>
-<script src="/assets/js/gta6-progress-store.js"></script>
-<script src="/js/affiliates.js?v=20261125_p33"></script>
+<script src="/assets/js/gta6-progress-store.min.js?v=20261216a"></script>
 <script src="/site-config.js"></script>
-<script src="/assets/main.js" defer></script>
+<script src="/assets/main.min.js?v=20261216a" defer></script>
 <script src="/assets/js/settings-hub.js"></script>
 </body>
 </html>

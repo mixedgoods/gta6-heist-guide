@@ -1853,22 +1853,36 @@
       }
     });
 
-    // Load map-pins + category JSON in parallel
-    Promise.all([
-      loadVerifiedPinSet(),
-      fetch(dataUrl).then(function (r) {
+    // Render category JSON immediately (do not block initial mount on 152 KB map-pins.json)
+    fetch(dataUrl)
+      .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       })
-    ])
-      .then(function (results) {
-        var data = results[1] || {};
+      .then(function (data) {
+        data = data || {};
         state.datasetMeta = data;
         state.items = Array.isArray(data.items) ? data.items : [];
         buildFilterControls();
         renderGrid();
         if (typeof options.onLoaded === 'function') {
           options.onLoaded(data, state.items);
+        }
+        // Hydrate verified map-pin buttons asynchronously during idle time
+        var hydratePins = function () {
+          var needsPins = state.items.some(function (x) { return hasText(x && (x.mapPinId || x.pinId)); });
+          if (!needsPins || verifiedPinSet) return;
+          loadVerifiedPinSet().then(function () {
+            renderGrid();
+            if (state.activeModalItem && detailModal.classList.contains('is-open')) {
+              openDetailModal(state.activeModalItem);
+            }
+          });
+        };
+        if (typeof global.requestIdleCallback === 'function') {
+          global.requestIdleCallback(hydratePins, { timeout: 1500 });
+        } else {
+          setTimeout(hydratePins, 400);
         }
         // Deep-link ?item=<id> or #item=<id> or #<id>, plus ?compare=/#compare=
         function applyWorldDbDeepLink(isHashChange) {

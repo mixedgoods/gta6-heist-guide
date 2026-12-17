@@ -5629,7 +5629,7 @@ DealRotator: {
       },
       async poll() {
         try {
-          const masterRes = await fetch('/data/gta6_master_intel.json?t=' + Math.floor(Date.now() / 60000));
+          const masterRes = await fetch('/data/gta6_master_intel.json');
           if (masterRes.ok) {
             const master = await masterRes.json();
             const ct = master.catalogTotals || {};
@@ -5643,7 +5643,7 @@ DealRotator: {
             this.hydrateAndRender(master);
           }
 
-          const res = await fetch('/api/sync-feed?t=' + Date.now());
+          const res = await fetch('/api/sync-feed');
           if (res.ok) {
             const feed = await res.json();
             if (feed.ok && feed.counts) {
@@ -5966,7 +5966,7 @@ DealRotator: {
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
                   <a href="#launderCalcAnchor" class="btn btn-secondary" onclick="setLaunderPipeline('marina', 3.4)" style="padding:0.45rem; font-size:0.75rem; text-align:center;">Simulate Laundering</a>
-                  <a href="/map.html" class="btn btn-primary" style="padding:0.45rem; font-size:0.75rem; text-align:center;">Locate on Map &rarr;</a>
+                  <a href="/map" class="btn btn-primary" style="padding:0.45rem; font-size:0.75rem; text-align:center;">Locate on Map &rarr;</a>
                 </div>
               `;
               propGrid.appendChild(card);

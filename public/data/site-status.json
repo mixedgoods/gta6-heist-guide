@@ -1,8 +1,10 @@
 {
-  "_note": "Single source of truth for the site-wide verification timestamp and build labels. Counts (map pins, property records) are derived at runtime from map-pins.json and properties.json by assets/js/site-status.js. Update lastVerified only after actually re-checking the site data.",
-  "lastVerified": "2026-12-01",
-  "lastVerifiedLabel": "December 1, 2026",
-  "lastVerifiedShort": "Dec 1, 2026",
+  "_note": "Single source of truth for the site-wide verification timestamp, build labels, and lightweight counts so pages avoid fetching 200+ KB of full dataset JSONs just to display header counts.",
+  "lastVerified": "2026-12-16",
+  "lastVerifiedLabel": "December 16, 2026",
+  "lastVerifiedShort": "Dec 16, 2026",
+  "pinCount": 188,
+  "propertyCount": 27,
   "storyModeStatus": "Story Mode: LIVE · GTA 6 Online: No official release date announced",
   "platforms": "PlayStation 5 and Xbox Series X|S",
   "build": {
@@ -16,5 +18,5 @@
     }
   },
   "lastCheckSucceeded": true,
-  "lastCheckedUtc": "2026-12-01T13:55:20Z"
+  "lastCheckedUtc": "2026-12-17T03:10:00Z"
 }
