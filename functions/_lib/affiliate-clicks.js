@@ -5,9 +5,15 @@ export const KNOWN_PARTNERS = [
   "amazon",
   "awin",
   "wondershare",
+  "gfuel",
+  "fopomonitor",
+  "yuplay",
+  "tessan",
+  "diecast",
+  "postermaster",
+  "elevenlabs",
   "g2a",
   "exitlag",
-  "gfuel",
   "gumroad",
   "getapexlocal",
   "other",
@@ -51,11 +57,17 @@ export function normalizePartner(rawPartner, targetUrl = "") {
   const token = String(rawPartner || "").trim().toLowerCase();
   if (KNOWN_PARTNERS.includes(token)) return token;
   const u = String(targetUrl || "").toLowerCase();
-  if (isAmazonTrackingRequest(token, u)) return "amazon";
+  if (isAmazonTrackingRequest(token, u) || u.includes("primevideo.com")) return "amazon";
+  if (u.includes("awinmid=112292") || u.includes("gfuel.com")) return "gfuel";
+  if (u.includes("awinmid=42800") || u.includes("fopomonitor")) return "fopomonitor";
+  if (u.includes("awinmid=74296") || u.includes("yuplay")) return "yuplay";
+  if (u.includes("awinmid=122030") || u.includes("tessan")) return "tessan";
+  if (u.includes("awinmid=87779") || u.includes("diecastmodelswholesale")) return "diecast";
+  if (u.includes("awinmid=121870") || u.includes("postermaster")) return "postermaster";
   if (u.includes("awin1.com") || u.includes("wondershare")) return "wondershare";
+  if (u.includes("elevenlabs.io")) return "elevenlabs";
   if (u.includes("g2a.com")) return "g2a";
   if (u.includes("exitlag.com")) return "exitlag";
-  if (u.includes("gfuel.com") || u.includes("gfuel")) return "gfuel";
   if (u.includes("gumroad.com")) return "gumroad";
   if (u.includes("getapexlocal.com")) return "getapexlocal";
   return "other";

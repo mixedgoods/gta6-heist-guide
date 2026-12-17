@@ -60,13 +60,48 @@ const g2aResp = await postClick({
 assert.equal(g2aResp.status, 200, "G2A click tracking must remain functional");
 assert.equal((await g2aResp.json()).partner, "g2a");
 
-// Verify URL-based Amazon partner auto-detection
+// Verify URL-based Amazon & Prime Video partner auto-detection
 const autoAmazonResp = await postClick({
   partner: "",
   target_url: "https://www.amazon.com/dp/B0C47ZX1WB?tag=gta6heistguid-20",
 }, db);
 assert.equal(autoAmazonResp.status, 200);
 assert.equal((await autoAmazonResp.json()).partner, "amazon");
+
+const primeVideoResp = await postClick({
+  partner: "",
+  target_url: "https://www.primevideo.com/addons?tag=gta6heistguid-20",
+}, db);
+assert.equal(primeVideoResp.status, 200, "Prime Video bounty click tracking must succeed");
+assert.equal((await primeVideoResp.json()).partner, "amazon");
+
+// Verify approved Awin & PartnerStack partners auto-detect and record cleanly
+const gfuelResp = await postClick({
+  partner: "",
+  placement: "home-showroom-carousel",
+  page_path: "/",
+  target_url: "https://www.awin1.com/cread.php?awinmid=112292&awinaffid=3162838",
+}, db);
+assert.equal(gfuelResp.status, 200, "G FUEL Awin click tracking must succeed");
+assert.equal((await gfuelResp.json()).partner, "gfuel");
+
+const fopoResp = await postClick({
+  partner: "",
+  placement: "gaming-gear-showroom",
+  page_path: "/gaming-gear/",
+  target_url: "https://www.awin1.com/cread.php?awinmid=42800&awinaffid=3162838",
+}, db);
+assert.equal(fopoResp.status, 200, "FOPOMonitor Awin click tracking must succeed");
+assert.equal((await fopoResp.json()).partner, "fopomonitor");
+
+const elevenResp = await postClick({
+  partner: "",
+  placement: "gaming-gear-showroom",
+  page_path: "/gaming-gear/",
+  target_url: "https://try.elevenlabs.io/1qng1ppub3a1",
+}, db);
+assert.equal(elevenResp.status, 200, "ElevenLabs PartnerStack click tracking must succeed");
+assert.equal((await elevenResp.json()).partner, "elevenlabs");
 
 // Verify lookalike domains are not misclassified as Amazon
 const lookalikeResponse = await postClick({
@@ -75,6 +110,6 @@ const lookalikeResponse = await postClick({
 }, db);
 assert.equal(lookalikeResponse.status, 200, "lookalike domains must not be misclassified as Amazon");
 assert.equal((await lookalikeResponse.json()).partner, "other");
-assert.equal(db.inserts.length, 5, "all 5 valid affiliate clicks must be stored");
+assert.equal(db.inserts.length, 9, "all 9 valid affiliate clicks must be stored");
 
 console.log("clicks-no-amazon.test.mjs (multi-partner click tracking): PASS");

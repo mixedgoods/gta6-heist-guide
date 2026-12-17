@@ -146,8 +146,15 @@ const GTA6 = {
     detectPartnerFromHref(href) {
       if (!href) return null;
       const low = String(href).toLowerCase();
-      if (low.includes('amazon.com') || low.includes('amzn.to')) return 'amazon';
+      if (low.includes('amazon.com') || low.includes('amzn.to') || low.includes('primevideo.com')) return 'amazon';
+      if (low.includes('awinmid=112292') || low.includes('gfuel.com')) return 'gfuel';
+      if (low.includes('awinmid=42800') || low.includes('fopomonitor')) return 'fopomonitor';
+      if (low.includes('awinmid=74296') || low.includes('yuplay')) return 'yuplay';
+      if (low.includes('awinmid=122030') || low.includes('tessan')) return 'tessan';
+      if (low.includes('awinmid=87779') || low.includes('diecastmodelswholesale')) return 'diecast';
+      if (low.includes('awinmid=121870') || low.includes('postermaster')) return 'postermaster';
       if (low.includes('awin1.com') || low.includes('wondershare')) return 'wondershare';
+      if (low.includes('elevenlabs.io')) return 'elevenlabs';
       if (low.includes('g2a.com')) return 'g2a';
       if (low.includes('exitlag.com')) return 'exitlag';
       if (low.includes('gumroad.com')) return 'gumroad';
@@ -290,10 +297,17 @@ const GTA6 = {
           const productCategory = anchor.getAttribute('data-aff-category') || (
             pNorm === 'amazon' ? 'gaming_hardware'
               : pNorm === 'wondershare' ? 'video_editor'
-                : pNorm === 'gumroad' ? 'creator_tool'
-                  : pNorm === 'exitlag' ? 'network_tool'
-                    : pNorm === 'g2a' ? 'gaming_store'
-                      : 'affiliate_partner'
+                : pNorm === 'gfuel' ? 'gaming_energy'
+                  : pNorm === 'fopomonitor' ? 'portable_monitor'
+                    : pNorm === 'yuplay' ? 'pc_game_keys'
+                      : pNorm === 'tessan' ? 'desk_power'
+                        : pNorm === 'diecast' ? 'collectibles'
+                          : pNorm === 'postermaster' ? 'room_decor'
+                            : pNorm === 'elevenlabs' ? 'creator_audio'
+                              : pNorm === 'gumroad' ? 'creator_tool'
+                                : pNorm === 'exitlag' ? 'network_tool'
+                                  : pNorm === 'g2a' ? 'gaming_store'
+                                    : 'affiliate_partner'
           );
           window.GTA6Track('affiliate_click', {
             destination_category: pNorm,
@@ -6285,7 +6299,7 @@ DealRotator: {
       };
       loadEnhancement('/assets/js/leonida-command-palette.min.js?v=20261217a');
       if (document.querySelector('[data-lg-showcase]')) {
-        loadEnhancement('/assets/js/gear-showcase.min.js?v=20261217a');
+        loadEnhancement('/assets/js/gear-showcase.min.js?v=20261217b');
       }
       if (document.getElementById('heistRoiChart') || document.getElementById('vehiclesClassChart') || document.getElementById('completionDoughnutChart')) {
         loadEnhancement('/assets/js/leonida-charts.min.js?v=20261217a');

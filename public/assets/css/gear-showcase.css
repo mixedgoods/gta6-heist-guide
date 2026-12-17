@@ -348,6 +348,7 @@
 .lg-partner-chip--g2a { background: #f97316; color: #0b0f19; }
 .lg-partner-chip--exitlag { background: #ef4444; color: #ffffff; }
 .lg-partner-chip--gumroad { background: #00ff88; color: #06131c; }
+.lg-partner-chip--cyan { background: #00f0ff; color: #04101d; }
 
 /* Card Body */
 .lg-body {
@@ -472,6 +473,12 @@
   color: #04101d;
   box-shadow: 0 6px 18px rgba(0, 240, 255, 0.28);
 }
+.lg-cta--cyan {
+  background: linear-gradient(135deg, #00d4ff, #38bdf8);
+  color: #04101d;
+  box-shadow: 0 6px 18px rgba(0, 212, 255, 0.34);
+}
+.lg-cta--cyan:hover { color: #020812; box-shadow: 0 10px 24px rgba(0, 212, 255, 0.48); }
 
 .lg-spec-btn {
   flex: 0 0 auto;

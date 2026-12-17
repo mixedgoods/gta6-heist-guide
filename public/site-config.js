@@ -46,10 +46,18 @@ window.SITE_CONFIG = Object.freeze({
     }
   },
 
-  // Existing store destinations
+  // Existing & verified active affiliate destinations
   exitLagUrl: "https://www.exitlag.com/refer/10386953",
   g2aUrl: "https://www.g2a.com/n/reflink-4094b9aab5",
   wondershareAwinUrl: "https://www.awin1.com/cread.php?s=4961004&v=88453&q=620815&r=3162838",
+  gfuelAwinUrl: "https://www.awin1.com/cread.php?awinmid=112292&awinaffid=3162838",
+  fopoMonitorAwinUrl: "https://www.awin1.com/cread.php?awinmid=42800&awinaffid=3162838",
+  yuplayAwinUrl: "https://www.awin1.com/cread.php?awinmid=74296&awinaffid=3162838",
+  tessanAwinUrl: "https://www.awin1.com/cread.php?awinmid=122030&awinaffid=3162838",
+  diecastAwinUrl: "https://www.awin1.com/cread.php?awinmid=87779&awinaffid=3162838",
+  posterMasterAwinUrl: "https://www.awin1.com/cread.php?awinmid=121870&awinaffid=3162838",
+  elevenLabsUrl: "https://try.elevenlabs.io/1qng1ppub3a1",
+  primeVideoBountyUrl: "https://www.primevideo.com/addons?tag=gta6heistguid-20",
   gumroadCutFlowUrl: "https://apexlocallabs.gumroad.com/l/cutflow-pro",
   gumroadBundleUrl: "https://apexlocallabs.gumroad.com/l/apex-pro-bundle",
   getApexLocalUrl: "https://getapexlocal.com",

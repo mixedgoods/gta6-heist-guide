@@ -150,9 +150,6 @@ function runAudit() {
     if (/whop\.com/i.test(html)) {
       fatal.push(`[GUARDRAIL] Prohibited whop.com reference found in ${rel}`);
     }
-    if (/\bg\s*fuel\b/i.test(html)) {
-      fatal.push(`[GUARDRAIL] Prohibited G FUEL reference found in ${rel}`);
-    }
 
     if (isNoindex) {
       info.push(`Skipped intentionally noindex page: ${rel}`);

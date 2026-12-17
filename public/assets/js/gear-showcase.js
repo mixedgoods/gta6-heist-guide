@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  var VER = '20261217a';
+  var VER = '20261217b';
   var AMAZON_TAG = (global.SITE_CONFIG && global.SITE_CONFIG.amazonTag) || 'gta6heistguid-20';
   var DATA_URL = '/data/gear-showcase.json?v=' + VER;
   var loadedAssets = {};
@@ -78,8 +78,9 @@
       try {
         var u = new URL(raw);
         var host = u.hostname.toLowerCase();
-        var isAmazon = host === 'amazon.com' || host.endsWith('.amazon.com') || host === 'amzn.to';
+        var isAmazon = host === 'amazon.com' || host.endsWith('.amazon.com') || host === 'amzn.to' || host === 'primevideo.com' || host.endsWith('.primevideo.com');
         var isAwin = host === 'www.awin1.com' || host === 'awin1.com';
+        var isElevenLabs = host.endsWith('elevenlabs.io');
         var isG2A = host.endsWith('g2a.com');
         var isExitLag = host.endsWith('exitlag.com');
         var isGumroad = host.endsWith('gumroad.com');
@@ -90,7 +91,9 @@
           }
           if (!a.getAttribute('data-aff-partner')) a.setAttribute('data-aff-partner', 'amazon');
         } else if (isAwin && !a.getAttribute('data-aff-partner')) {
-          a.setAttribute('data-aff-partner', 'wondershare');
+          a.setAttribute('data-aff-partner', 'awin');
+        } else if (isElevenLabs && !a.getAttribute('data-aff-partner')) {
+          a.setAttribute('data-aff-partner', 'elevenlabs');
         } else if (isG2A && !a.getAttribute('data-aff-partner')) {
           a.setAttribute('data-aff-partner', 'g2a');
         } else if (isExitLag && !a.getAttribute('data-aff-partner')) {
@@ -98,7 +101,7 @@
         } else if (isGumroad && !a.getAttribute('data-aff-partner')) {
           a.setAttribute('data-aff-partner', 'gumroad');
         }
-        if (isAmazon || isAwin || isG2A || isExitLag || isGumroad) {
+        if (isAmazon || isAwin || isElevenLabs || isG2A || isExitLag || isGumroad) {
           var rel = String(a.getAttribute('rel') || '').toLowerCase().split(/\s+/).filter(Boolean);
           ['sponsored', 'nofollow', 'noopener'].forEach(function (t) {
             if (rel.indexOf(t) === -1) rel.push(t);
@@ -111,18 +114,20 @@
   }
 
   function partnerBadgeClass(partner) {
-    if (partner === 'wondershare') return ' lg-partner-chip--awin';
-    if (partner === 'g2a') return ' lg-partner-chip--g2a';
+    if (partner === 'wondershare' || partner === 'diecast' || partner === 'postermaster') return ' lg-partner-chip--awin';
+    if (partner === 'gfuel' || partner === 'gumroad') return ' lg-partner-chip--gumroad';
+    if (partner === 'fopomonitor' || partner === 'tessan' || partner === 'elevenlabs') return ' lg-partner-chip--cyan';
+    if (partner === 'g2a' || partner === 'yuplay') return ' lg-partner-chip--g2a';
     if (partner === 'exitlag') return ' lg-partner-chip--exitlag';
-    if (partner === 'gumroad') return ' lg-partner-chip--gumroad';
     return '';
   }
 
   function ctaModifierClass(partner) {
-    if (partner === 'wondershare') return ' lg-cta--awin';
-    if (partner === 'g2a') return ' lg-cta--g2a';
+    if (partner === 'wondershare' || partner === 'diecast' || partner === 'postermaster') return ' lg-cta--awin';
+    if (partner === 'gfuel' || partner === 'gumroad') return ' lg-cta--gumroad';
+    if (partner === 'fopomonitor' || partner === 'tessan' || partner === 'elevenlabs') return ' lg-cta--cyan';
+    if (partner === 'g2a' || partner === 'yuplay') return ' lg-cta--g2a';
     if (partner === 'exitlag') return ' lg-cta--exitlag';
-    if (partner === 'gumroad') return ' lg-cta--gumroad';
     return '';
   }
 
@@ -331,7 +336,7 @@
           '<p class="lg-sub">' + esc(sub) + '</p>' +
         '</div>' +
         '<div class="lg-head-actions">' +
-          '<a href="/gaming-gear/" class="lg-hub-btn">Browse All 36 Gear Picks &rarr;</a>' +
+          '<a href="/gaming-gear/" class="lg-hub-btn">Browse All ' + catalog.items.length + ' Gear Picks &rarr;</a>' +
         '</div>' +
       '</div>' +
       filterHtml +
@@ -413,7 +418,7 @@
         '<div class="lg-head-copy">' +
           '<div class="lg-eyebrow"><span class="lg-eyebrow-dot" aria-hidden="true"></span>INTERACTIVE SHOWROOM &middot; ' + catalog.items.length + ' VERIFIED PICKS</div>' +
           '<h2 class="lg-title">Featured Real-Photo Hardware Spotlight &amp; Full Catalog</h2>' +
-          '<p class="lg-sub">Filter by console or category, compare specs before buying, or jump straight to live pricing on Amazon, G2A, Wondershare (Awin), and ExitLag.</p>' +
+          '<p class="lg-sub">Filter by console or category, compare specs before buying, or jump straight to live pricing on Amazon, G FUEL, FOPO, Yuplay, TESSAN, ElevenLabs, Wondershare, G2A, and ExitLag.</p>' +
         '</div>' +
       '</div>' +
       '<div class="splide" id="lgShowroomHeroSplide" aria-label="Featured verified hardware photos" style="margin-bottom:1.5rem;">' +
@@ -546,7 +551,7 @@
           '<p class="lg-sub">' + esc(sub) + '</p>' +
         '</div>' +
         '<div class="lg-head-actions">' +
-          '<a href="/gaming-gear/" class="lg-hub-btn">All 36 Gear Picks &rarr;</a>' +
+          '<a href="/gaming-gear/" class="lg-hub-btn">All ' + catalog.items.length + ' Gear Picks &rarr;</a>' +
         '</div>' +
       '</div>' +
       '<div class="lg-grid">' +
