@@ -324,7 +324,7 @@ const partnerDeals = [
     title: 'G FUEL Gaming Energy Tubs & Starter Packs',
     category: 'Creator & Deals',
     categoryKey: 'deals',
-    badge: '12% Partner · Gamer Fuel',
+    badge: 'Zero-Sugar Gamer Fuel',
     accent: 'green',
     url: 'https://www.awin1.com/cread.php?awinmid=112292&awinaffid=3162838',
     cta: 'Shop G FUEL Deals',

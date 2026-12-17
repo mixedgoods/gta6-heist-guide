@@ -1,0 +1,532 @@
+/* ==========================================================================
+   GTA6HEISTGUIDE — LEONIDA HYBRID ADSENSE + AFFILIATE AD ENGINE (v1.0)
+   Open-source integrations:
+     - EthicalAds viewability pattern (readthedocs/ethical-ad-client, MIT)
+     - Native ad payload architecture (appnexus/native-ad-examples)
+     - Floating hover specs popovers (atomiks/tippyjs + @popperjs/core, MIT)
+     - Toast notifications (caroso1222/notyf, MIT)
+     - Automatic Amazon Associates tagging (russellsteadman/affiliate, MIT)
+   Works right now on all 387 indexable pages AND automatically coexists
+   with Google AdSense (with uBlock/adblock auto-fallback) once approved!
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var VER = '20261217c';
+  var DATA_URL = '/data/gear-showcase.json?v=20261217b';
+  var AMAZON_TAG = (global.SITE_CONFIG && global.SITE_CONFIG.amazonTag) || 'gta6heistguid-20';
+  var loadedAssets = {};
+  var cachedCatalog = null;
+  var sentImpressions = {};
+  var notyfInstance = null;
+
+  function loadCss(href) {
+    if (loadedAssets[href]) return;
+    loadedAssets[href] = true;
+    if (document.querySelector('link[href^="' + href.split('?')[0] + '"]')) return;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.appendChild(link);
+  }
+
+  function loadScript(src) {
+    if (loadedAssets[src]) return loadedAssets[src];
+    loadedAssets[src] = new Promise(function (resolve) {
+      var existing = document.querySelector('script[src^="' + src.split('?')[0] + '"]');
+      if (existing) {
+        if (existing.dataset.loaded === '1') return resolve(true);
+        existing.addEventListener('load', function () { resolve(true); }, { once: true });
+        existing.addEventListener('error', function () { resolve(false); }, { once: true });
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { s.dataset.loaded = '1'; resolve(true); };
+      s.onerror = function () { resolve(false); };
+      document.body.appendChild(s);
+    });
+    return loadedAssets[src];
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function isNoindexPage() {
+    var m = document.querySelector('meta[name="robots"]');
+    if (m && /noindex/i.test(m.getAttribute('content') || '')) return true;
+    var p = (global.location && global.location.pathname || '/').toLowerCase();
+    if (p.indexOf('/cd-admin') === 0 || p.indexOf('/404') === 0) return true;
+    return false;
+  }
+
+  function getViewportBucket() {
+    var w = global.innerWidth || 1280;
+    if (w < 640) return 'mobile';
+    if (w < 1024) return 'tablet';
+    return 'desktop';
+  }
+
+  function enforceUrlTag(rawUrl) {
+    if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) return rawUrl;
+    try {
+      var u = new URL(rawUrl);
+      var h = u.hostname.toLowerCase();
+      if (/(^|\.)amazon\.com$|(^|\.)primevideo\.com$/i.test(h)) {
+        if (!u.searchParams.get('tag')) u.searchParams.set('tag', AMAZON_TAG);
+        return u.toString();
+      }
+    } catch (e) {}
+    return rawUrl;
+  }
+
+  function sendPromoEvent(eventType, slotId, item) {
+    try {
+      if (!item) return;
+      var payload = JSON.stringify({
+        event_type: eventType,
+        slot_id: String(slotId || 'inline-mid').slice(0, 64),
+        creative_id: String(item.id || 'unknown').slice(0, 80),
+        partner: String(item.partner || 'other').toLowerCase(),
+        page_path: (global.location && global.location.pathname) || '/',
+        viewport: getViewportBucket(),
+        target_url: item.url || ''
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/promo-events', new Blob([payload], { type: 'application/json' }));
+      } else if (typeof fetch === 'function') {
+        fetch('/api/promo-events', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          keepalive: true
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  // EthicalAds-inspired IAB viewability tracker: >=50% visible for >=1000ms
+  function observeViewability(el, slotId, getCurrentItem) {
+    if (typeof IntersectionObserver !== 'function' || !el) return;
+    var timer = null;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          if (!timer) {
+            timer = setTimeout(function () {
+              var it = getCurrentItem();
+              if (!it) return;
+              var key = slotId + '::' + it.id;
+              if (!sentImpressions[key]) {
+                sentImpressions[key] = true;
+                sendPromoEvent('impression', slotId, it);
+              }
+            }, 1000);
+          }
+        } else if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+      });
+    }, { threshold: [0.5] });
+    observer.observe(el);
+  }
+
+  function fetchCatalog() {
+    if (cachedCatalog) return cachedCatalog;
+    cachedCatalog = fetch(DATA_URL)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+    return cachedCatalog;
+  }
+
+  function selectContextualItems(catalog) {
+    var path = ((global.location && global.location.pathname) || '/').toLowerCase();
+    var title = (document.title || '').toLowerCase();
+    var text = path + ' ' + title;
+    var byId = {};
+    (catalog.items || []).forEach(function (it) { byId[it.id] = it; });
+
+    function pick(ids) {
+      var out = [];
+      ids.forEach(function (id) { if (byId[id]) out.push(byId[id]); });
+      return out;
+    }
+
+    var poolIds;
+    if (/vehicle|getaway|trunk|watkins|garage|driving|car|supercar/.test(text)) {
+      poolIds = ['diecast-models-wholesale', 'dualsense-white', 'gfuel-energy', 'xbox-carbon-black', 'wd-black-sn850p', 'amazon-prime-video-addons'];
+    } else if (/map|location|escape|propert|animal|collectible|flamingo|shipyard|portal|keys|kalaga|gellhorn/.test(text)) {
+      poolIds = ['fopo-portable-monitor', 'gfuel-energy', 'dualsense-white', 'samsung-990-pro-4tb', 'yuplay-game-keys', 'poster-master-art'];
+    } else if (/radio|audio|soundtrack|headset|mic|clip|creator|video|stream|live/.test(text)) {
+      poolIds = ['elevenlabs-voice', 'blue-yeti-blackout', 'wondershare-filmora', 'sony-mdr-7506', 'poster-master-art', 'cutflow-pro'];
+    } else if (/setting|fps|storage|ssd|save-planner|100-completion|hardware|hdr|vrr/.test(text)) {
+      poolIds = ['wd-black-sn850p', 'samsung-990-pro-4tb', 'fopo-portable-monitor', 'tessan-power-tower', 'powera-ps5-dock', 'gfuel-energy'];
+    } else if (/weapon|gun|heist|mission|cheat|safe-code|money|bank|vault|cartel|vcia|payout|wanted/.test(text)) {
+      poolIds = ['gfuel-energy', 'dualsense-white', 'wd-black-sn850p', 'amazon-prime-video-addons', 'yuplay-game-keys', 'kontrolfreek-heist'];
+    } else {
+      poolIds = ['dualsense-white', 'fopo-portable-monitor', 'gfuel-energy', 'wd-black-sn850p', 'amazon-prime-video-addons', 'elevenlabs-voice', 'yuplay-game-keys'];
+    }
+
+    var picked = pick(poolIds);
+    if (!picked.length) picked = (catalog.items || []).slice(0, 6);
+    return picked;
+  }
+
+  function themeForItem(item) {
+    var p = String(item.partner || '').toLowerCase();
+    if (p === 'amazon') return { unit: 'lpr-unit--amber', pill: '', cta: '' };
+    if (p === 'gfuel' || p === 'g2a' || p === 'exitlag') return { unit: 'lpr-unit--green', pill: 'lpr-partner-pill--green', cta: 'lpr-cta--green' };
+    if (p === 'elevenlabs' || p === 'postermaster' || p === 'gumroad') return { unit: 'lpr-unit--pink', pill: 'lpr-partner-pill--pink', cta: 'lpr-cta--pink' };
+    if (p === 'wondershare') return { unit: 'lpr-unit--purple', pill: 'lpr-partner-pill--purple', cta: 'lpr-cta--purple' };
+    return { unit: 'lpr-unit--cyan', pill: 'lpr-partner-pill--cyan', cta: 'lpr-cta--cyan' };
+  }
+
+  function buildTippyHtml(item) {
+    var specs = (item.specs || []).map(function (s) {
+      return '<li>' + esc(s) + '</li>';
+    }).join('');
+    var plat = (item.platforms || []).join(' · ');
+    return (
+      '<div class="lpr-tip-head">' + esc(item.brand) + ' &middot; ' + esc(item.partnerLabel) + '</div>' +
+      '<div>' + esc(item.whyPick || item.shortDesc || '') + '</div>' +
+      (item.compat ? '<div style="margin-top:0.32rem;color:#93c5fd;font-weight:700;">Fit: ' + esc(item.compat) + '</div>' : (plat ? '<div style="margin-top:0.32rem;color:#93c5fd;font-weight:700;">Fits: ' + esc(plat) + '</div>' : '')) +
+      (specs ? '<ul class="lpr-tip-list">' + specs + '</ul>' : '')
+    );
+  }
+
+  function attachTippy(triggerEl, item) {
+    if (!triggerEl) return;
+    if (triggerEl._tippy) {
+      triggerEl._tippy.setContent(buildTippyHtml(item));
+      return;
+    }
+    loadCss('/assets/vendor/tippy.css?v=' + VER);
+    loadScript('/assets/vendor/popper.min.js?v=' + VER).then(function () {
+      return loadScript('/assets/vendor/tippy-bundle.umd.min.js?v=' + VER);
+    }).then(function () {
+      if (typeof global.tippy === 'function' && document.body.contains(triggerEl)) {
+        if (triggerEl._tippy) triggerEl._tippy.destroy();
+        global.tippy(triggerEl, {
+          content: buildTippyHtml(item),
+          allowHTML: true,
+          interactive: true,
+          theme: 'leonida',
+          placement: 'top',
+          maxWidth: 310,
+          trigger: 'mouseenter focus click'
+        });
+      }
+    });
+  }
+
+  function initNotyfOnce() {
+    if (notyfInstance || loadedAssets._notyfBooted) return;
+    loadedAssets._notyfBooted = true;
+    loadCss('/assets/vendor/notyf.min.css?v=' + VER);
+    loadScript('/assets/vendor/notyf.min.js?v=' + VER).then(function () {
+      if (typeof global.Notyf === 'function' && !notyfInstance) {
+        notyfInstance = new global.Notyf({
+          duration: 2400,
+          position: { x: 'right', y: 'bottom' },
+          ripple: false,
+          dismissible: true,
+          types: [
+            {
+              type: 'leonida',
+              background: '#0b162c',
+              className: 'lpr-notyf-toast',
+              icon: false
+            }
+          ]
+        });
+        global.LeonidaNotyf = notyfInstance;
+      }
+    });
+  }
+
+  function notifyCycle(item) {
+    if (notyfInstance) {
+      try {
+        notyfInstance.dismissAll();
+        notyfInstance.open({
+          type: 'leonida',
+          message: 'Switched pick: ' + (item.brand || item.title)
+        });
+      } catch (e) {}
+    }
+  }
+
+  function renderBannerInner(item, index, total, slotId) {
+    var th = themeForItem(item);
+    var href = enforceUrlTag(item.url);
+    var mediaHtml = (item.mediaType === 'photo' && item.image)
+      ? '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy" decoding="async" width="118" height="88">'
+      : '<div class="lpr-media-badge-stage"><div class="lpr-media-brand">' + esc(item.cardGraphicTitle || item.brand) + '</div><div class="lpr-media-sub">' + esc(item.badge || item.partnerLabel) + '</div></div>';
+
+    var specChips = (item.specs || []).slice(0, 3).map(function (sp) {
+      return '<span class="lpr-spec-chip">' + esc(sp) + '</span>';
+    }).join('');
+
+    return (
+      '<aside class="lpr-unit ' + th.unit + '" aria-label="Sponsored partner recommendation">' +
+        '<div class="lpr-main-grid">' +
+          '<a class="lpr-media" href="' + esc(href) + '" target="_blank" rel="sponsored nofollow noopener" data-aff-partner="' + esc(item.partner) + '" data-aff-product="' + esc(item.id) + '" data-aff-placement="' + esc(slotId) + '" aria-label="' + esc(item.title) + '">' +
+            mediaHtml +
+          '</a>' +
+          '<div class="lpr-copy">' +
+            '<div class="lpr-meta-row">' +
+              '<span class="lpr-tag-sponsored">Sponsored Partner</span>' +
+              '<span class="lpr-partner-pill ' + th.pill + '">' + esc(item.partnerLabel) + '</span>' +
+              '<button type="button" class="lpr-info-trigger" data-lpr-tip="1" aria-label="Preview specs for ' + esc(item.title) + '">Specs &#9432;</button>' +
+            '</div>' +
+            '<div class="lpr-title">' + esc(item.title) + '</div>' +
+            '<p class="lpr-desc">' + esc(item.shortDesc) + '</p>' +
+            (specChips ? '<div class="lpr-specs-inline">' + specChips + '</div>' : '') +
+          '</div>' +
+          '<div class="lpr-actions">' +
+            '<a class="lpr-cta ' + th.cta + '" href="' + esc(href) + '" target="_blank" rel="sponsored nofollow noopener" data-aff-partner="' + esc(item.partner) + '" data-aff-product="' + esc(item.id) + '" data-aff-placement="' + esc(slotId) + '" data-lpr-cta="1">' + esc(item.cta || item.ctaLabel || 'View Offer') + ' &rarr;</a>' +
+            '<div class="lpr-action-subrow">' +
+              '<button type="button" class="lpr-cycle-btn" data-lpr-next="1" aria-label="Show next partner pick">Next Pick (' + (index + 1) + '/' + total + ') &rsaquo;</button>' +
+              '<a class="lpr-all-link" href="/gaming-gear/">All 44 &rarr;</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="lpr-foot">' +
+          '<span><strong>Affiliate Disclosure:</strong> Paid partner link. As an Amazon Associate I earn from qualifying purchases.</span>' +
+          '<a href="/gaming-gear/">Full Gear Showroom</a>' +
+        '</div>' +
+      '</aside>'
+    );
+  }
+
+  function mountBannerInto(hostWrap, items, slotId) {
+    if (!hostWrap || !items.length) return;
+    // Stable session seed so refreshes feel intentional, yet every page rotates across catalog
+    var seed = 0;
+    try {
+      var p = (global.location && global.location.pathname) || '/';
+      for (var i = 0; i < p.length; i++) seed = (seed * 31 + p.charCodeAt(i)) >>> 0;
+    } catch (e) {}
+    var idx = seed % items.length;
+
+    function draw(fromCycle) {
+      var item = items[idx];
+      hostWrap.innerHTML = renderBannerInner(item, idx, items.length, slotId);
+
+      var tipBtn = hostWrap.querySelector('[data-lpr-tip="1"]');
+      attachTippy(tipBtn, item);
+
+      var nextBtn = hostWrap.querySelector('[data-lpr-next="1"]');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          idx = (idx + 1) % items.length;
+          sendPromoEvent('cycle', slotId, items[idx]);
+          draw(true);
+        });
+      }
+
+      hostWrap.querySelectorAll('a[data-aff-partner]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          sendPromoEvent('click', slotId, item);
+        });
+      });
+
+      if (fromCycle) notifyCycle(item);
+    }
+
+    draw(false);
+    observeViewability(hostWrap, slotId, function () { return items[idx]; });
+  }
+
+  function hasLiveAdSense() {
+    var pubId = global.SITE_CONFIG && String(global.SITE_CONFIG.adsensePublisherId || '').trim();
+    return /^ca-pub-\d{8,}$/i.test(pubId);
+  }
+
+  function isSlotFilledByAdSense(slotEl) {
+    if (!slotEl) return false;
+    var ins = slotEl.querySelector('ins.adsbygoogle');
+    if (!ins) return false;
+    var status = (ins.getAttribute('data-ad-status') || '').toLowerCase();
+    if (status === 'unfilled') return false;
+    var rect = ins.getBoundingClientRect();
+    return rect.height >= 45 && rect.width >= 150 && global.getComputedStyle(slotEl).display !== 'none';
+  }
+
+  function mountMapDock(catalog) {
+    if (document.getElementById('lprMapDock')) return;
+    var byId = {};
+    (catalog.items || []).forEach(function (it) { byId[it.id] = it; });
+    var picks = ['fopo-portable-monitor', 'gfuel-energy', 'dualsense-white']
+      .map(function (id) { return byId[id]; })
+      .filter(Boolean);
+    if (!picks.length) return;
+
+    var dock = document.createElement('div');
+    dock.id = 'lprMapDock';
+    dock.className = 'lpr-map-dock';
+    var isOpen = false;
+
+    function renderDock() {
+      if (!isOpen) {
+        dock.innerHTML =
+          '<button type="button" class="lpr-map-toggle" id="lprMapOpenBtn" aria-expanded="false">' +
+            '<span class="lpr-map-pill-badge">GEAR</span>' +
+            '<span>2nd Screen &amp; Map Setup (' + picks.length + ') &#9652;</span>' +
+          '</button>';
+        dock.querySelector('#lprMapOpenBtn').addEventListener('click', function () {
+          isOpen = true;
+          sendPromoEvent('dock_open', 'map-dock', picks[0]);
+          renderDock();
+        });
+      } else {
+        var rows = picks.map(function (it) {
+          var href = enforceUrlTag(it.url);
+          var thumb = (it.mediaType === 'photo' && it.image)
+            ? '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" width="48" height="48" loading="lazy">'
+            : esc(it.cardGraphicTitle || it.brand);
+          return (
+            '<a class="lpr-map-item" href="' + esc(href) + '" target="_blank" rel="sponsored nofollow noopener" data-aff-partner="' + esc(it.partner) + '" data-aff-product="' + esc(it.id) + '" data-aff-placement="map-second-screen-dock">' +
+              '<div class="lpr-map-thumb">' + thumb + '</div>' +
+              '<div class="lpr-map-item-body">' +
+                '<div class="lpr-map-item-title">' + esc(it.title) + '</div>' +
+                '<div class="lpr-map-item-sub">' + esc(it.partnerLabel) + ' &middot; ' + esc(it.badge || 'Verified') + '</div>' +
+              '</div>' +
+              '<span class="lpr-map-item-go">Go &rarr;</span>' +
+            '</a>'
+          );
+        }).join('');
+
+        dock.innerHTML =
+          '<div class="lpr-map-panel" role="region" aria-label="Map second-screen and hardware picks">' +
+            '<div class="lpr-map-panel-head">' +
+              '<div class="lpr-map-panel-title">Leonida Map Setup &amp; Partner Deals</div>' +
+              '<button type="button" class="lpr-map-close" id="lprMapCloseBtn" aria-label="Close setup drawer">&times;</button>' +
+            '</div>' +
+            '<div class="lpr-map-list">' + rows + '</div>' +
+            '<div class="lpr-map-foot">Paid partner links &middot; As an Amazon Associate I earn from qualifying purchases. <a href="/gaming-gear/" style="color:#67e8f9;">All 44 picks &rarr;</a></div>' +
+          '</div>';
+
+        dock.querySelector('#lprMapCloseBtn').addEventListener('click', function () {
+          isOpen = false;
+          renderDock();
+        });
+        dock.querySelectorAll('a[data-aff-partner]').forEach(function (a, idx) {
+          a.addEventListener('click', function () {
+            sendPromoEvent('click', 'map-second-screen-dock', picks[idx] || picks[0]);
+          });
+        });
+      }
+    }
+
+    document.body.appendChild(dock);
+    renderDock();
+  }
+
+  function findAutoMountTarget() {
+    var main = document.querySelector('main') || document.querySelector('.container') || document.body;
+    if (!main) return null;
+    // Prefer after 2nd direct section inside main (clean mid-article placement)
+    var sections = Array.prototype.slice.call(main.querySelectorAll(':scope > section'));
+    if (sections.length >= 3) {
+      // Avoid inserting immediately adjacent to an existing gear showcase section
+      for (var i = 1; i < sections.length - 1; i++) {
+        if (!sections[i].hasAttribute('data-lg-showcase') && !sections[i + 1].hasAttribute('data-lg-showcase')) {
+          return { ref: sections[i], position: 'afterend' };
+        }
+      }
+      return { ref: sections[1], position: 'afterend' };
+    }
+    var headings = Array.prototype.slice.call(main.querySelectorAll('h2'));
+    if (headings.length >= 2) {
+      return { ref: headings[1], position: 'beforebegin' };
+    }
+    if (main !== document.body) {
+      return { ref: main, position: 'beforeend' };
+    }
+    var footer = document.querySelector('footer');
+    if (footer) return { ref: footer, position: 'beforebegin' };
+    return null;
+  }
+
+  function boot() {
+    if (isNoindexPage()) return;
+    var path = ((global.location && global.location.pathname) || '/').toLowerCase();
+
+    loadCss('/assets/css/leonida-promo-engine.min.css?v=' + VER);
+    initNotyfOnce();
+
+    fetchCatalog().then(function (catalog) {
+      if (!catalog || !Array.isArray(catalog.items) || !catalog.items.length) return;
+
+      // Special non-occluding dock for #1 traffic page (/map)
+      if (path === '/map' || path === '/map.html') {
+        mountMapDock(catalog);
+        return;
+      }
+
+      // Skip inline banner on /gaming-gear/ since the full 44-item showroom is already hero-mounted
+      if (path === '/gaming-gear' || path === '/gaming-gear/' || path === '/gaming-gear/index.html') {
+        return;
+      }
+
+      var items = selectContextualItems(catalog);
+      var adSlots = Array.prototype.slice.call(document.querySelectorAll('.adsense-slot, .gta-ad-slot'));
+
+      if (adSlots.length > 0) {
+        // Hybrid AdSense + Adblock Fallback mode:
+        // Always mount sibling OUTSIDE .adsense-slot so EasyList ##.adsense-slot never hides our affiliate banner!
+        var primarySlot = adSlots[0];
+        var slotId = primarySlot.getAttribute('data-ad-slot') || 'hybrid-slot-1';
+        var mountFallback = function () {
+          if (primarySlot.dataset.lprMounted === '1') return;
+          primarySlot.dataset.lprMounted = '1';
+          var wrap = document.createElement('div');
+          wrap.className = 'lpr-slot-wrap';
+          wrap.setAttribute('data-lpr-slot', slotId);
+          primarySlot.insertAdjacentElement('afterend', wrap);
+          mountBannerInto(wrap, items, slotId);
+        };
+
+        if (!hasLiveAdSense()) {
+          mountFallback();
+        } else {
+          // Wait for AdSense to try filling; if blocked by adblocker or unfilled, automatically swap in native affiliate unit
+          setTimeout(function () {
+            if (!isSlotFilledByAdSense(primarySlot)) {
+              mountFallback();
+            }
+          }, 2800);
+        }
+        return;
+      }
+
+      // Auto-mount 1 clean contextual native banner on all remaining ~360 indexable pages!
+      var target = findAutoMountTarget();
+      if (!target || !target.ref) return;
+      if (document.querySelector('.lpr-slot-wrap')) return;
+
+      var autoWrap = document.createElement('div');
+      autoWrap.className = 'lpr-slot-wrap';
+      autoWrap.setAttribute('data-lpr-slot', 'auto-incontent');
+      target.ref.insertAdjacentElement(target.position, autoWrap);
+      mountBannerInto(autoWrap, items, 'auto-incontent');
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+
+  global.LeonidaPromoEngine = { boot: boot };
+})(window);

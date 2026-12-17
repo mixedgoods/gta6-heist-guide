@@ -11,6 +11,10 @@ GTA6HeistGuide.com self-hosts the following free open-source GitHub libraries un
 | **Leaflet.markercluster** | `Leaflet/Leaflet.markercluster` | 1.5.3 | MIT | Interactive pin clustering layer for Leonida Map |
 | **Vanilla-Tilt.js** | `micku7zu/vanilla-tilt.js` | 1.8.1 | MIT | Hardware-accelerated desktop 3D tilt & glare sheen on showcase cards |
 | **canvas-confetti** | `catdad/canvas-confetti` | 1.9.3 | ISC | Subtle celebratory bursts on safe code copy & 100% checklist milestones |
+| **Popper (Floating UI v2)** | `floating-ui/floating-ui` (`@popperjs/core`) | 2.11.8 | MIT | Viewport-aware positioning engine for interactive offer spec popovers |
+| **Tippy.js** | `atomiks/tippyjs` | 6.3.7 | MIT | Interactive rich specs & compatibility hover/tap cards on sitewide partner banners |
+| **Notyf** | `caroso1222/notyf` | 3.10.0 | MIT | Lightweight animated toast notifications for interactive offer cycling |
 | **affiliate (pattern)** | `russellsteadman/affiliate` | Pattern | MIT | Automatic Amazon Associates tag enforcement & `rel="sponsored"` hygiene |
+| **ethical-ad-client (pattern)** | `readthedocs/ethical-ad-client` | Pattern | MIT | IAB 50%/1s `IntersectionObserver` viewability tracking, contextual targeting, & AdSense fallback |
 
 All libraries are unmodified upstream minified releases distributed in full compliance with their respective licenses.
