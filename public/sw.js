@@ -1,13 +1,13 @@
 // GTA 6 Heist Guide & Companion HUD - Service Worker
-const CACHE_NAME = 'gta6-heist-cache-v39';
+const CACHE_NAME = 'gta6-heist-cache-v40';
 const PRECACHE_URLS = [
   '/',
   '/assets/style.min.css?v=20261217a',
-  '/assets/css/gear-showcase.min.css?v=20261217d',
-  '/assets/css/leonida-promo-engine.min.css?v=20261217c',
+  '/assets/css/gear-showcase.min.css?v=20261217e',
+  '/assets/css/leonida-promo-engine.min.css?v=20261217e',
   '/assets/main.min.js?v=20261217a',
   '/assets/js/leonida-command-palette.min.js?v=20261217d',
-  '/assets/js/leonida-promo-engine.min.js?v=20261217c',
+  '/assets/js/leonida-promo-engine.min.js?v=20261217e',
   '/site-config.js?v=20261217a',
   '/assets/images/logo.webp',
   '/favicon.svg',

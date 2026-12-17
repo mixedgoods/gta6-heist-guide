@@ -47,12 +47,69 @@
   <style>
     .gear-hero {
       max-width: 1180px;
-      margin: 0.85rem auto 0.9rem;
-      padding: 1.05rem 1.25rem;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(16, 23, 42, 0.96), rgba(9, 13, 24, 0.98));
-      border: 1px solid rgba(0, 240, 255, 0.28);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      margin: 0.85rem auto 1rem;
+      padding: 1.2rem 1.35rem;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.14), transparent 52%),
+        radial-gradient(circle at 15% 85%, rgba(255, 42, 133, 0.12), transparent 48%),
+        linear-gradient(145deg, rgba(13, 21, 40, 0.98), rgba(7, 11, 22, 0.99));
+      border: 1px solid rgba(0, 240, 255, 0.34);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+      gap: 1.25rem;
+      align-items: center;
+    }
+    .gear-hero-art {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      background: #060b16;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+    .gear-hero-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gear-hero-art-cap {
+      position: absolute;
+      left: 0.6rem;
+      bottom: 0.55rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(6, 11, 24, 0.88);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      color: #e0f9ff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .gear-stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.72rem;
+    }
+    .gear-stat-pill {
+      padding: 0.26rem 0.62rem;
+      border-radius: 8px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #67e8f9;
+    }
+    @media (max-width: 860px) {
+      .gear-hero {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+        padding: 1rem;
+      }
     }
     .gear-hero-eyebrow {
       display: inline-block;
@@ -203,21 +260,35 @@
 
   <main id="main-content" tabindex="-1" class="gear-hub-main">
     <header class="gear-hero">
-      <span class="gear-hero-eyebrow">Console Hardware Showroom &amp; Spec Reference &middot; Updated 2026-12-17</span>
-      <h1>GTA 6 Console Setup &amp; Hardware Specs (PS5 &amp; Xbox Series X|S)</h1>
-      <p>
-        Stock PS5 DualSense and Xbox Series X|S hardware already runs GTA VI cleanly out of the box. When you are ready to add fast M.2 storage for the ~212 GB install, kill stick drift, upgrade 3.5mm audio, or edit 4K heist clips, use our interactive showroom below to filter verified hardware by console and check real specs before clicking through.
-      </p>
-      <div class="gear-disclosure-banner">
-        <strong>FTC &amp; Amazon Associates Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. We also link to verified partner deals on Awin (Wondershare Filmora, G FUEL, FOPOMonitor, Yuplay, TESSAN, Diecast Models Wholesale, Poster Master), PartnerStack (ElevenLabs), G2A, ExitLag, and Gumroad (CutFlow Pro) at no extra cost to you. Looking for <em>in-game</em> armor or guns instead? Visit our <a href="/weapons#tactical-gear" style="color:var(--neon-cyan); font-weight:700;">Weapons &amp; Tactical Gear Database</a> or <a href="/gta-6-settings/" style="color:var(--neon-cyan); font-weight:700;">30 FPS Settings &amp; Storage Hub</a>.
+      <div>
+        <span class="gear-hero-eyebrow">Console Hardware Showroom &amp; Spec Reference &middot; Updated 2026-12-17</span>
+        <h1>GTA 6 Console Setup &amp; Hardware Specs (PS5 &amp; Xbox Series X|S)</h1>
+        <p>
+          Stock PS5 DualSense and Xbox Series X|S hardware already runs GTA VI cleanly out of the box. When you are ready to add fast M.2 storage for the ~212 GB install, kill stick drift, upgrade 3.5mm audio, or edit 4K heist clips, filter all 44 verified picks below and compare console fit before buying.
+        </p>
+        <div class="gear-stat-row">
+          <span class="gear-stat-pill">~212 GB Launch SSD Target</span>
+          <span class="gear-stat-pill">44 Verified Hardware &amp; Deal Picks</span>
+          <span class="gear-stat-pill">12 Approved Partner Networks</span>
+        </div>
+        <div class="gear-disclosure-banner">
+          <strong>FTC &amp; Amazon Associates Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. We also link to verified partner deals on Awin (Wondershare Filmora, G FUEL, FOPOMonitor, Yuplay, TESSAN, Diecast Models Wholesale, Poster Master), PartnerStack (ElevenLabs), G2A, ExitLag, and Gumroad (CutFlow Pro) at no extra cost to you. Looking for <em>in-game</em> armor or guns instead? Visit our <a href="/weapons#tactical-gear" style="color:var(--neon-cyan); font-weight:700;">Weapons &amp; Tactical Gear Database</a> or <a href="/gta-6-settings/" style="color:var(--neon-cyan); font-weight:700;">30 FPS Settings &amp; Storage Hub</a>.
+        </div>
+        <nav class="gear-jump-bar" aria-label="Hardware spec categories">
+          <a class="gear-jump-pill" href="#gearShowroomApp">Interactive Gear Showroom (44 Picks)</a>
+          <a class="gear-jump-pill" href="#ps5-storage">1. PS5 &amp; Xbox Storage Specs</a>
+          <a class="gear-jump-pill" href="#controllers">2. Controllers &amp; Stick Ergonomics</a>
+          <a class="gear-jump-pill" href="#charging-solutions">3. Controller Charging Docks</a>
+          <a class="gear-jump-pill" href="#affordable-headsets">4. 3.5mm Audio &amp; Headsets</a>
+        </nav>
       </div>
-      <nav class="gear-jump-bar" aria-label="Hardware spec categories">
-        <a class="gear-jump-pill" href="#gearShowroomApp">Interactive Gear Showroom (44 Picks)</a>
-        <a class="gear-jump-pill" href="#ps5-storage">1. PS5 &amp; Xbox Storage Specs</a>
-        <a class="gear-jump-pill" href="#controllers">2. Controllers &amp; Stick Ergonomics</a>
-        <a class="gear-jump-pill" href="#charging-solutions">3. Controller Charging Docks</a>
-        <a class="gear-jump-pill" href="#affordable-headsets">4. 3.5mm Audio &amp; Headsets</a>
-      </nav>
+      <div class="gear-hero-art">
+        <picture>
+          <source type="image/webp" srcset="/assets/gear-art/studio-console-pad-800.webp 800w, /assets/gear-art/studio-console-pad-1400.webp 1400w" sizes="(max-width: 860px) 92vw, 420px">
+          <img src="/assets/gear-art/studio-console-pad-800.webp" alt="Studio Console Controller Setup Concept Artwork" width="800" height="450" loading="eager" fetchpriority="high">
+        </picture>
+        <span class="gear-hero-art-cap">Console Hardware Studio Artwork</span>
+      </div>
     </header>
 
     <section id="gearShowroomApp" data-lg-showcase="all" data-lg-mode="showroom" data-lg-placement="gaming-gear-showroom"></section>

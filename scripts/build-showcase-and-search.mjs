@@ -14,7 +14,7 @@ const AMAZON_TAG = 'gta6heistguid-20';
 const VERIFIED_PHOTOS = {
   'dualsense-white': {
     image: '/assets/gear-photos/dualsense-white.webp',
-    width: 1000, height: 885,
+    width: 800, height: 500,
     creator: 'Wikimedia Commons Contributor',
     source: 'https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png',
     license: 'CC BY-SA 4.0',
@@ -22,9 +22,17 @@ const VERIFIED_PHOTOS = {
   },
   'xbox-carbon-black': {
     image: '/assets/gear-photos/xbox-wireless-controller-carbon-black.webp',
-    width: 1000, height: 750,
+    width: 800, height: 500,
     creator: 'Wikimedia Commons Contributor',
-    source: 'https://commons.wikimedia.org/wiki/File:Xbox_Series_Controller_Carbon_Black.jpg',
+    source: 'https://commons.wikimedia.org/wiki/File:Xbox_Series_X_and_S_with_controllers_(transparent_background).png',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/'
+  },
+  'elgato-stream-deck-plus': {
+    image: '/assets/gear-photos/elgato-stream-deck-plus.webp',
+    width: 800, height: 500,
+    creator: 'Wikimedia Commons Contributor',
+    source: 'https://commons.wikimedia.org/wiki/File:Elgato_Stream_Deck_%2B.jpg',
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
   },
@@ -150,6 +158,32 @@ const SPEC_PILLS = {
   'nzxt-puck-black': ['Magnetic Silicone', 'Splits for Cables', 'Holds Any Headset']
 };
 
+const ARTWORK_BY_ID = {
+  'wd-black-sn850p': '/assets/gear-illustrations/ps5-nvme-2tb.svg',
+  'lexar-nm790-heatsink': '/assets/gear-illustrations/ps5-nvme-1tb.svg',
+  'kontrolfreek-heist': '/assets/gear-illustrations/thumbsticks-heist.svg',
+  'kontrolfreek-galaxy': '/assets/gear-illustrations/thumbsticks-galaxy.svg',
+  'powera-ps5-dock': '/assets/gear-illustrations/ps5-charging-dock.svg',
+  'powera-xbox-dock': '/assets/gear-illustrations/xbox-charging-dock.svg',
+  'gamesir-g7-se': '/assets/gear-illustrations/controller-holder-figure.svg',
+  'elgato-stream-deck-mk2': '/assets/gear-illustrations/capture-stream-deck.svg',
+  'elgato-stream-deck-pedal': '/assets/gear-illustrations/capture-stream-deck.svg',
+  'turtle-beach-recon-70': '/assets/gear-illustrations/headset-multiplatform.svg',
+  'hyperx-stinger-2-core': '/assets/gear-illustrations/headset-playstation.svg',
+  'philips-shp9500': '/assets/gear-illustrations/headset-multiplatform.svg',
+  'vmoda-boompro-mic': '/assets/gear-illustrations/headset-multiplatform.svg',
+  'samson-q2u-mic': '/assets/gear-illustrations/headset-stand.svg',
+  'benq-screenbar': '/assets/gear-illustrations/rgb-desk-lighting.svg',
+  'govee-flow-plus-h6056': '/assets/gear-illustrations/rgb-desk-lighting.svg',
+  'divoom-times-gate': '/assets/gear-illustrations/ps-icons-light.svg',
+  'divoom-pixoo-64': '/assets/gear-illustrations/ps-icons-light.svg',
+  '8bitdo-retro-keyboard-n': '/assets/gear-illustrations/mech-keyboard-retro.svg',
+  'ugreen-nexode-rg-65w': '/assets/gear-illustrations/gan-usb-hub.svg',
+  'paladone-ps-icons': '/assets/gear-illustrations/ps-icons-light.svg',
+  'sabrent-hb-um43-hub': '/assets/gear-illustrations/gan-usb-hub.svg',
+  'nzxt-puck-black': '/assets/gear-illustrations/cable-clips.svg'
+};
+
 let masterItems = [];
 if (fs.existsSync(MASTER_PATH)) {
   const raw = JSON.parse(fs.readFileSync(MASTER_PATH, 'utf8'));
@@ -162,6 +196,7 @@ for (const id of CURATED_IDS) {
   const src = byId.get(id);
   if (!src || !src.asin) continue;
   const photo = VERIFIED_PHOTOS[id] || null;
+  const artwork = !photo ? (ARTWORK_BY_ID[id] || null) : null;
   const catMap = {
     'Storage': 'storage',
     'Controllers': 'controllers',
@@ -191,11 +226,11 @@ for (const id of CURATED_IDS) {
     whyPick: src.whyInteresting || src.whatMakesItDifferent || '',
     compat: src.compatibility || '',
     watchOut: src.honestDisadvantages || src.keyConsideration || '',
-    mediaType: photo ? 'photo' : 'spec-card',
-    image: photo ? photo.image : null,
-    imageWidth: photo ? photo.width : null,
-    imageHeight: photo ? photo.height : null,
-    imageAlt: src.productName,
+    mediaType: photo ? 'photo' : (artwork ? 'artwork' : 'spec-card'),
+    image: photo ? photo.image : artwork,
+    imageWidth: photo ? photo.width : (artwork ? 800 : null),
+    imageHeight: photo ? photo.height : (artwork ? 500 : null),
+    imageAlt: photo ? src.productName : `${src.productName} Category Artwork`,
     photoCredit: photo ? {
       creator: photo.creator,
       source: photo.source,
@@ -228,10 +263,13 @@ const partnerDeals = [
     whyPick: 'Built-in 9:16 vertical auto-reframe and fast caption templates save hours compared to setting up heavy pro timelines from scratch.',
     compat: 'Windows 10/11 & macOS desktop editing for PS5/Xbox MP4 captures.',
     watchOut: 'Free trial exports include a watermark; paid license removes it.',
-    mediaType: 'brand-card',
+    mediaType: 'artwork',
     brandCode: 'FILMORA',
     brandSub: '4K & SHORTS VIDEO EDITOR',
-    image: null,
+    image: '/assets/gear-illustrations/filmora-video-suite.svg',
+    imageWidth: 800,
+    imageHeight: 500,
+    imageAlt: 'Wondershare Filmora Video Editor Category Artwork',
     disclosure: 'Affiliate link · Awin Verified Partner'
   },
   {
@@ -334,10 +372,14 @@ const partnerDeals = [
     whyPick: 'Zero sugar crash with collector shaker starter kits and multi-tub bundle savings.',
     compat: 'Ships across the US directly from G FUEL official storefront.',
     watchOut: 'Contains caffeine (~140mg per serving); check Hydration tubs if you want caffeine-free.',
-    mediaType: 'brand-card',
+    mediaType: 'photo',
     brandCode: 'G FUEL',
     brandSub: 'ZERO-SUGAR GAMING ENERGY',
-    image: null,
+    image: '/assets/partner-media/gfuel.webp',
+    imageWidth: 640,
+    imageHeight: 400,
+    imageAlt: 'G FUEL Blackout Zero-Sugar Gaming Energy Formula Tub',
+    photoCredit: null,
     disclosure: 'Affiliate link · Awin Verified Partner'
   },
   {
@@ -360,10 +402,14 @@ const partnerDeals = [
     whyPick: 'Turns any gaming desk or laptop into a dedicated second-screen map, safe-code, and 100% tracker dashboard.',
     compat: 'Works with laptops via USB-C/HDMI and consoles via mini-HDMI.',
     watchOut: 'Confirm your laptop screen size and USB-C video output support before picking a clip-on triple screen.',
-    mediaType: 'brand-card',
+    mediaType: 'photo',
     brandCode: 'FOPO',
     brandSub: 'PORTABLE SECOND-SCREEN DISPLAYS',
-    image: null,
+    image: '/assets/partner-media/fopo.webp',
+    imageWidth: 800,
+    imageHeight: 500,
+    imageAlt: 'FOPO Portable Triple Screen Display Extender',
+    photoCredit: null,
     disclosure: 'Affiliate link · Awin Verified Partner'
   },
   {
@@ -386,10 +432,14 @@ const partnerDeals = [
     whyPick: 'Authorized key sourcing with clean Awin US checkout.',
     compat: 'Digital PC keys (Steam / Rockstar Games Launcher / Epic — check DRM badge per game).',
     watchOut: 'PC digital keys only; console players should check PSN/Xbox gift cards instead.',
-    mediaType: 'brand-card',
+    mediaType: 'photo',
     brandCode: 'YUPLAY',
     brandSub: 'AUTHORIZED US PC GAME KEYS',
-    image: null,
+    image: '/assets/partner-media/yuplay.webp',
+    imageWidth: 640,
+    imageHeight: 336,
+    imageAlt: 'Yuplay US Authorized PC Game Storefront',
+    photoCredit: null,
     disclosure: 'Affiliate link · Awin Verified Partner'
   },
   {
@@ -412,10 +462,14 @@ const partnerDeals = [
     whyPick: 'Protects expensive PS5/Xbox hardware from voltage spikes while clearing tangled console power bricks.',
     compat: 'Standard US 125V AC outlets + USB-A / USB-C charging ports.',
     watchOut: 'Match total wattage rating if plugging in a high-draw PC tower alongside your console.',
-    mediaType: 'brand-card',
+    mediaType: 'photo',
     brandCode: 'TESSAN',
     brandSub: 'SURGE & USB-C DESK POWER',
-    image: null,
+    image: '/assets/partner-media/tessan.webp',
+    imageWidth: 800,
+    imageHeight: 500,
+    imageAlt: 'TESSAN 65W Black Wireless Charging & AC Surge Desk Station',
+    photoCredit: null,
     disclosure: 'Affiliate link · Awin Verified Partner'
   },
   {
@@ -438,10 +492,14 @@ const partnerDeals = [
     whyPick: 'Awesome collectible desk centerpiece for GTA vehicle fans who love classic Cheetah-era supercars and muscle builds.',
     compat: 'Physical display collectibles — ships nationwide across the US.',
     watchOut: 'Display collector models, not radio-controlled toys.',
-    mediaType: 'brand-card',
+    mediaType: 'photo',
     brandCode: 'DIECAST',
     brandSub: '1:18 EXOTIC & MUSCLE MODELS',
-    image: null,
+    image: '/assets/partner-media/diecast.webp',
+    imageWidth: 640,
+    imageHeight: 178,
+    imageAlt: 'Diecast Models Wholesale Exotic Supercars, Classic Muscle & Trucks Lineup',
+    photoCredit: null,
     disclosure: 'Affiliate link · Awin Verified Partner'
   },
   {
@@ -464,10 +522,13 @@ const partnerDeals = [
     whyPick: 'Easy visual upgrade behind your webcam or monitor without drilling heavy shelving.',
     compat: 'Multiple poster & framed canvas dimensions available.',
     watchOut: 'Check frame-included vs. print-only option before checkout.',
-    mediaType: 'brand-card',
+    mediaType: 'artwork',
     brandCode: 'POSTER MASTER',
     brandSub: 'GAMING ROOM & NEON WALL ART',
-    image: null,
+    image: '/assets/gear-illustrations/wall-poster-neon.svg',
+    imageWidth: 800,
+    imageHeight: 500,
+    imageAlt: 'Neon Coastal Framed Wall Poster Category Artwork',
     disclosure: 'Affiliate link · Awin Verified Partner'
   },
   {
@@ -490,10 +551,14 @@ const partnerDeals = [
     whyPick: 'Lets console gameplay creators ship crisp commentary tracks in minutes even without a treated room or XLR mic.',
     compat: 'Web-based studio — works on any browser alongside Premiere, Resolve, CapCut, or Filmora.',
     watchOut: 'Free tier is great for testing; commercial YouTube monetization requires a paid Starter+ plan.',
-    mediaType: 'brand-card',
+    mediaType: 'photo',
     brandCode: 'ELEVENLABS',
     brandSub: 'AI VOICEOVER & CLONING STUDIO',
-    image: null,
+    image: '/assets/partner-media/elevenlabs.webp',
+    imageWidth: 640,
+    imageHeight: 400,
+    imageAlt: 'ElevenLabs AI Voice & Audio Studio',
+    photoCredit: null,
     disclosure: 'Affiliate link · PartnerStack Verified'
   },
   {

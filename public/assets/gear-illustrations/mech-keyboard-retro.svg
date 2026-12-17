@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="Compact Wireless Mechanical Keyboard Category Artwork">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#0d172e"/>
+      <stop offset="100%" stop-color="#060b16"/>
+    </radialGradient>
+    <linearGradient id="metalDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0b1222"/>
+    </linearGradient>
+    <linearGradient id="shellWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="pinkGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2a8d"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+    <linearGradient id="xboxGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <rect width="400" height="250" fill="#060b16"/>
+  <rect width="400" height="250" fill="url(#studioBg)"/>
+  <g transform="translate(0, -18)">
+  
+  <g filter="url(#dropShadow)">
+    <rect x="52" y="86" width="296" height="116" rx="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>
+    <rect x="64" y="96" width="272" height="96" rx="8" fill="#1e293b"/>
+    <g fill="#f8fafc">
+      <rect x="74" y="106" width="22" height="18" rx="3" fill="#ff2a85"/>
+      <rect x="102" y="106" width="22" height="18" rx="3"/>
+      <rect x="130" y="106" width="22" height="18" rx="3"/>
+      <rect x="158" y="106" width="22" height="18" rx="3"/>
+      <rect x="186" y="106" width="22" height="18" rx="3"/>
+      <rect x="214" y="106" width="22" height="18" rx="3"/>
+      <rect x="242" y="106" width="22" height="18" rx="3"/>
+      <rect x="270" y="106" width="22" height="18" rx="3"/>
+      <rect x="298" y="106" width="28" height="18" rx="3" fill="#38bdf8"/>
+      <rect x="74" y="132" width="32" height="18" rx="3" fill="#94a3b8"/>
+      <rect x="112" y="132" width="22" height="18" rx="3"/>
+      <rect x="140" y="132" width="22" height="18" rx="3"/>
+      <rect x="168" y="132" width="22" height="18" rx="3"/>
+      <rect x="196" y="132" width="22" height="18" rx="3"/>
+      <rect x="224" y="132" width="22" height="18" rx="3"/>
+      <rect x="252" y="132" width="22" height="18" rx="3"/>
+      <rect x="280" y="132" width="46" height="18" rx="3" fill="#ff2a85"/>
+      <rect x="74" y="158" width="42" height="18" rx="3" fill="#94a3b8"/>
+      <rect x="122" y="158" width="128" height="18" rx="3"/>
+      <rect x="256" y="158" width="70" height="18" rx="3" fill="#00f0ff"/>
+    </g>
+  </g>
+
+  </g>
+</svg>

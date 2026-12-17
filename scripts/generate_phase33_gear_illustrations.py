@@ -9,24 +9,24 @@ OUT_DIR = os.path.join("public", "assets", "gear-illustrations")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 def wrap_svg(title, accent_bg, body):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="{title}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="{title}">
   <defs>
-    <radialGradient id="studioBg" cx="50%" cy="42%" r="65%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="68%" stop-color="#f1f5f9"/>
-      <stop offset="100%" stop-color="{accent_bg}"/>
+    <radialGradient id="studioBg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="{accent_bg}" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#0d172e"/>
+      <stop offset="100%" stop-color="#060b16"/>
     </radialGradient>
     <linearGradient id="metalDark" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#334155"/>
       <stop offset="50%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1222"/>
     </linearGradient>
     <linearGradient id="shellWhite" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#cbd5e1"/>
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
     </linearGradient>
     <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="0%" stop-color="#00f0ff"/>
       <stop offset="100%" stop-color="#0284c7"/>
     </linearGradient>
     <linearGradient id="pinkGlow" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -38,12 +38,14 @@ def wrap_svg(title, accent_bg, body):
       <stop offset="100%" stop-color="#15803d"/>
     </linearGradient>
     <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="140%">
-      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.18"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.55"/>
     </filter>
   </defs>
-  <rect width="400" height="300" fill="url(#studioBg)"/>
-  <ellipse cx="200" cy="252" rx="128" ry="16" fill="#0f172a" opacity="0.10"/>
+  <rect width="400" height="250" fill="#060b16"/>
+  <rect width="400" height="250" fill="url(#studioBg)"/>
+  <g transform="translate(0, -18)">
   {body}
+  </g>
 </svg>
 '''
 
@@ -355,26 +357,143 @@ SVGS = {
     ),
     "controller-holder-figure.svg": wrap_svg(
         "Novelty Gaming Controller and Phone Holder Stand Category Illustration",
-        "#fef3c7",
+        "#f59e0b",
         '''
   <g filter="url(#dropShadow)">
-    <!-- Circular Display Pedestal -->
     <ellipse cx="200" cy="236" rx="76" ry="18" fill="url(#metalDark)" stroke="#f59e0b" stroke-width="2.5"/>
     <ellipse cx="200" cy="230" rx="62" ry="12" fill="#334155"/>
-    <!-- Stylized Figure Silhouette -->
     <rect x="166" y="122" width="68" height="106" rx="20" fill="url(#metalDark)" stroke="#475569" stroke-width="2"/>
     <circle cx="200" cy="92" r="32" fill="#334155" stroke="#f59e0b" stroke-width="2.5"/>
     <circle cx="189" cy="88" r="5" fill="#fbbf24"/>
     <circle cx="211" cy="88" r="5" fill="#fbbf24"/>
-    <!-- Outstretched Arms Holding Gamepad -->
     <path d="M166 150 L132 162 L144 176 L172 168 Z" fill="#475569"/>
     <path d="M234 150 L268 162 L256 176 L228 168 Z" fill="#475569"/>
-    <!-- Cradle Gamepad -->
     <rect x="148" y="148" width="104" height="40" rx="18" fill="url(#shellWhite)" stroke="#0f172a" stroke-width="2.5"/>
     <circle cx="176" cy="168" r="7" fill="#0f172a"/>
     <circle cx="224" cy="168" r="7" fill="#0f172a"/>
-    <rect x="126" y="28" width="148" height="26" rx="13" fill="#d97706"/>
-    <text x="200" y="45" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">CONTROLLER STAND</text>
+  </g>
+'''
+    ),
+    "capture-stream-deck.svg": wrap_svg(
+        "Stream Deck & Creator Macro Controller Category Artwork",
+        "#00f0ff",
+        '''
+  <g filter="url(#dropShadow)">
+    <rect x="78" y="54" width="244" height="162" rx="18" fill="url(#metalDark)" stroke="#38bdf8" stroke-width="2.5"/>
+    <rect x="96" y="72" width="208" height="126" rx="10" fill="#070d1c" stroke="#1e293b" stroke-width="2"/>
+    <g fill="#0f172a" stroke="#00f0ff" stroke-width="2">
+      <rect x="110" y="84" width="32" height="32" rx="7"/>
+      <rect x="150" y="84" width="32" height="32" rx="7" stroke="#ff2a85"/>
+      <rect x="190" y="84" width="32" height="32" rx="7"/>
+      <rect x="230" y="84" width="32" height="32" rx="7" stroke="#22c55e"/>
+      <rect x="110" y="124" width="32" height="32" rx="7" stroke="#fbbf24"/>
+      <rect x="150" y="124" width="32" height="32" rx="7"/>
+      <rect x="190" y="124" width="32" height="32" rx="7" stroke="#ff2a85"/>
+      <rect x="230" y="124" width="32" height="32" rx="7"/>
+    </g>
+    <circle cx="126" cy="100" r="6" fill="#00f0ff"/>
+    <polygon points="162,93 174,100 162,107" fill="#ff2a85"/>
+    <rect x="200" y="94" width="12" height="12" rx="2" fill="#38bdf8"/>
+    <circle cx="246" cy="100" r="6" fill="#22c55e"/>
+    <rect x="110" y="166" width="152" height="18" rx="5" fill="#111c33" stroke="#334155"/>
+    <rect x="118" y="172" width="68" height="6" rx="3" fill="url(#cyanGlow)"/>
+    <rect x="194" y="172" width="44" height="6" rx="3" fill="url(#pinkGlow)"/>
+  </g>
+'''
+    ),
+    "rgb-desk-lighting.svg": wrap_svg(
+        "Monitor Light Bar & Smart RGB Ambient Setup Category Artwork",
+        "#a855f7",
+        '''
+  <g filter="url(#dropShadow)">
+    <rect x="76" y="72" width="248" height="136" rx="12" fill="#0b1326" stroke="#475569" stroke-width="2.5"/>
+    <rect x="86" y="82" width="228" height="114" rx="7" fill="#050914"/>
+    <ellipse cx="200" cy="140" rx="84" ry="44" fill="#a855f7" opacity="0.22"/>
+    <rect x="108" y="64" width="184" height="12" rx="6" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <polygon points="122,76 278,76 306,184 94,184" fill="#fbbf24" opacity="0.14"/>
+    <rect x="44" y="102" width="14" height="82" rx="7" fill="url(#cyanGlow)"/>
+    <rect x="342" y="102" width="14" height="82" rx="7" fill="url(#pinkGlow)"/>
+    <rect x="180" y="208" width="40" height="22" rx="4" fill="#334155"/>
+    <ellipse cx="200" cy="232" rx="58" ry="8" fill="#1e293b" stroke="#475569"/>
+  </g>
+'''
+    ),
+    "mech-keyboard-retro.svg": wrap_svg(
+        "Compact Wireless Mechanical Keyboard Category Artwork",
+        "#38bdf8",
+        '''
+  <g filter="url(#dropShadow)">
+    <rect x="52" y="86" width="296" height="116" rx="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>
+    <rect x="64" y="96" width="272" height="96" rx="8" fill="#1e293b"/>
+    <g fill="#f8fafc">
+      <rect x="74" y="106" width="22" height="18" rx="3" fill="#ff2a85"/>
+      <rect x="102" y="106" width="22" height="18" rx="3"/>
+      <rect x="130" y="106" width="22" height="18" rx="3"/>
+      <rect x="158" y="106" width="22" height="18" rx="3"/>
+      <rect x="186" y="106" width="22" height="18" rx="3"/>
+      <rect x="214" y="106" width="22" height="18" rx="3"/>
+      <rect x="242" y="106" width="22" height="18" rx="3"/>
+      <rect x="270" y="106" width="22" height="18" rx="3"/>
+      <rect x="298" y="106" width="28" height="18" rx="3" fill="#38bdf8"/>
+      <rect x="74" y="132" width="32" height="18" rx="3" fill="#94a3b8"/>
+      <rect x="112" y="132" width="22" height="18" rx="3"/>
+      <rect x="140" y="132" width="22" height="18" rx="3"/>
+      <rect x="168" y="132" width="22" height="18" rx="3"/>
+      <rect x="196" y="132" width="22" height="18" rx="3"/>
+      <rect x="224" y="132" width="22" height="18" rx="3"/>
+      <rect x="252" y="132" width="22" height="18" rx="3"/>
+      <rect x="280" y="132" width="46" height="18" rx="3" fill="#ff2a85"/>
+      <rect x="74" y="158" width="42" height="18" rx="3" fill="#94a3b8"/>
+      <rect x="122" y="158" width="128" height="18" rx="3"/>
+      <rect x="256" y="158" width="70" height="18" rx="3" fill="#00f0ff"/>
+    </g>
+  </g>
+'''
+    ),
+    "gan-usb-hub.svg": wrap_svg(
+        "GaN USB-C Charger & Powered Hub Category Artwork",
+        "#00ff88",
+        '''
+  <g filter="url(#dropShadow)">
+    <rect x="116" y="64" width="168" height="150" rx="22" fill="url(#metalDark)" stroke="#22c55e" stroke-width="2.5"/>
+    <rect x="140" y="88" width="120" height="44" rx="10" fill="#070d1c" stroke="#00f0ff" stroke-width="2"/>
+    <circle cx="174" cy="110" r="8" fill="#00ff88"/>
+    <circle cx="226" cy="110" r="8" fill="#00ff88"/>
+    <rect x="146" y="154" width="32" height="12" rx="6" fill="#00f0ff"/>
+    <rect x="184" y="154" width="32" height="12" rx="6" fill="#00f0ff"/>
+    <rect x="222" y="154" width="32" height="12" rx="6" fill="#fbbf24"/>
+    <rect x="150" y="182" width="100" height="12" rx="4" fill="#334155"/>
+  </g>
+'''
+    ),
+    "filmora-video-suite.svg": wrap_svg(
+        "Creator Video Editing & Deal Suite Category Artwork",
+        "#ff2a85",
+        '''
+  <g filter="url(#dropShadow)">
+    <rect x="64" y="56" width="272" height="164" rx="14" fill="#0a1224" stroke="#a855f7" stroke-width="2.5"/>
+    <rect x="78" y="70" width="244" height="82" rx="8" fill="#050914" stroke="#334155"/>
+    <polygon points="184,92 224,112 184,132" fill="url(#pinkGlow)"/>
+    <rect x="78" y="162" width="150" height="18" rx="4" fill="#00f0ff" opacity="0.85"/>
+    <rect x="234" y="162" width="88" height="18" rx="4" fill="#ff2a85" opacity="0.85"/>
+    <rect x="78" y="188" width="96" height="16" rx="4" fill="#22c55e" opacity="0.85"/>
+    <rect x="180" y="188" width="142" height="16" rx="4" fill="#fbbf24" opacity="0.85"/>
+  </g>
+'''
+    ),
+    "wall-poster-neon.svg": wrap_svg(
+        "Neon Retro Coastal Framed Canvas Wall Art Category Artwork",
+        "#ff2a85",
+        '''
+  <g filter="url(#dropShadow)">
+    <rect x="108" y="42" width="184" height="190" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="4"/>
+    <rect x="122" y="56" width="156" height="162" rx="4" fill="#100824"/>
+    <circle cx="200" cy="118" r="44" fill="url(#pinkGlow)"/>
+    <rect x="122" y="128" width="156" height="6" fill="#060b16"/>
+    <rect x="122" y="140" width="156" height="8" fill="#060b16"/>
+    <line x1="122" y1="168" x2="278" y2="168" stroke="#00f0ff" stroke-width="3"/>
+    <line x1="122" y1="186" x2="278" y2="186" stroke="#00f0ff" stroke-width="2" opacity="0.7"/>
+    <line x1="122" y1="204" x2="278" y2="204" stroke="#00f0ff" stroke-width="2" opacity="0.5"/>
   </g>
 '''
     ),

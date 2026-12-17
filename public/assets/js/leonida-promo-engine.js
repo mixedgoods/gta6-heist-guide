@@ -12,7 +12,7 @@
 (function (global) {
   'use strict';
 
-  var VER = '20261217c';
+  var VER = '20261217e';
   var DATA_URL = '/data/gear-showcase.json?v=20261217b';
   var AMAZON_TAG = (global.SITE_CONFIG && global.SITE_CONFIG.amazonTag) || 'gta6heistguid-20';
   var loadedAssets = {};
@@ -267,8 +267,8 @@
   function renderBannerInner(item, index, total, slotId) {
     var th = themeForItem(item);
     var href = enforceUrlTag(item.url);
-    var mediaHtml = (item.mediaType === 'photo' && item.image)
-      ? '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy" decoding="async" width="118" height="88">'
+    var mediaHtml = ((item.mediaType === 'photo' || item.mediaType === 'artwork') && item.image)
+      ? '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy" decoding="async" width="132" height="88">'
       : '<div class="lpr-media-badge-stage"><div class="lpr-media-brand">' + esc(item.cardGraphicTitle || item.brand) + '</div><div class="lpr-media-sub">' + esc(item.badge || item.partnerLabel) + '</div></div>';
 
     var specChips = (item.specs || []).slice(0, 3).map(function (sp) {
@@ -390,8 +390,8 @@
       } else {
         var rows = picks.map(function (it) {
           var href = enforceUrlTag(it.url);
-          var thumb = (it.mediaType === 'photo' && it.image)
-            ? '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" width="48" height="48" loading="lazy">'
+          var thumb = ((it.mediaType === 'photo' || it.mediaType === 'artwork') && it.image)
+            ? '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" width="64" height="48" loading="lazy">'
             : esc(it.cardGraphicTitle || it.brand);
           return (
             '<a class="lpr-map-item" href="' + esc(href) + '" target="_blank" rel="sponsored nofollow noopener" data-aff-partner="' + esc(it.partner) + '" data-aff-product="' + esc(it.id) + '" data-aff-placement="map-second-screen-dock">' +

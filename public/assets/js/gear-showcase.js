@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  var VER = '20261217d';
+  var VER = '20261217e';
   var AMAZON_TAG = (global.SITE_CONFIG && global.SITE_CONFIG.amazonTag) || 'gta6heistguid-20';
   var DATA_URL = '/data/gear-showcase.json?v=' + VER;
   var loadedAssets = {};
@@ -146,11 +146,12 @@
     var ribbon = '<span class="lg-ribbon">' + esc(item.badge) + '</span>';
     var pChip = '<span class="lg-partner-chip' + partnerBadgeClass(item.partner) + '">' + esc(item.partnerLabel) + '</span>';
 
-    if (item.mediaType === 'photo' && item.image) {
+    if ((item.mediaType === 'photo' || item.mediaType === 'artwork') && item.image) {
+      var cls = item.mediaType === 'artwork' ? 'lg-stage lg-stage--photo lg-stage--artwork' : 'lg-stage lg-stage--photo';
       return (
-        '<a ' + attrs + ' class="lg-stage lg-stage--photo" aria-label="' + esc(item.cta + ' — ' + item.title) + '">' +
+        '<a ' + attrs + ' class="' + cls + '" aria-label="' + esc(item.cta + ' — ' + item.title) + '">' +
           '<img src="' + esc(item.image) + '" alt="' + esc(item.imageAlt || item.title) + '"' +
-            ' width="' + esc(item.imageWidth || 800) + '" height="' + esc(item.imageHeight || 600) + '"' +
+            ' width="' + esc(item.imageWidth || 800) + '" height="' + esc(item.imageHeight || 500) + '"' +
             ' loading="lazy" decoding="async">' +
           ribbon + pChip +
         '</a>'
@@ -189,6 +190,10 @@
           '<a href="' + esc(item.photoCredit.source) + '" target="_blank" rel="noopener noreferrer">' + esc(item.photoCredit.creator) + '</a> · ' +
           '<a href="' + esc(item.photoCredit.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(item.photoCredit.license) + '</a>' +
         '</div>';
+    } else if (item.mediaType === 'artwork') {
+      creditHtml = '<div class="lg-photo-credit">Category Artwork · Click card to view live product photos</div>';
+    } else if (item.mediaType === 'photo') {
+      creditHtml = '<div class="lg-photo-credit">Official Partner Preview · ' + esc(item.partnerLabel) + '</div>';
     }
     return (
       '<article class="lg-card lg-card--' + accent + '" id="item-' + esc(item.id) + '" data-lg-tilt="1" data-lg-cat="' + esc(item.categoryKey) + '">' +
@@ -409,7 +414,7 @@
     var queryText = '';
     var fuse = null;
 
-    var featuredPhotos = catalog.items.filter(function (i) { return i.mediaType === 'photo' && i.partner === 'amazon'; });
+    var featuredPhotos = catalog.items.filter(function (i) { return i.mediaType === 'photo'; });
     loadCss('/assets/vendor/splide.min.css?v=' + VER);
 
     el.className = 'lg-showcase';

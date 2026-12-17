@@ -79,13 +79,12 @@
 
 .lpr-media {
   position: relative;
-  width: 118px;
+  width: 132px;
   height: 88px;
   border-radius: 11px;
   overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  background:
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.14), rgba(15, 23, 42, 0.92) 72%);
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  background: radial-gradient(circle at 50% 45%, #12213f 0%, #070d1c 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,9 +94,9 @@
 .lpr-media img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 6px;
-  background: radial-gradient(circle at 50% 45%, #f8fafc 0%, #cbd5e1 100%);
+  object-fit: cover;
+  padding: 0;
+  background: #070d1c;
   display: block;
 }
 
@@ -528,13 +527,13 @@
 }
 
 .lpr-map-thumb {
-  width: 48px;
+  width: 64px;
   height: 48px;
   border-radius: 8px;
   overflow: hidden;
   flex-shrink: 0;
-  background: #0b1428;
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #070d1c;
+  border: 1px solid rgba(0, 240, 255, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -547,9 +546,9 @@
 .lpr-map-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 3px;
-  background: #f1f5f9;
+  object-fit: cover;
+  padding: 0;
+  background: #070d1c;
 }
 
 .lpr-map-item-body {

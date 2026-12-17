@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Galaxy Black Performance Thumbsticks Category Illustration">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="Galaxy Black Performance Thumbsticks Category Illustration">
   <defs>
-    <radialGradient id="studioBg" cx="50%" cy="42%" r="65%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="68%" stop-color="#f1f5f9"/>
-      <stop offset="100%" stop-color="#ede9fe"/>
+    <radialGradient id="studioBg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#ede9fe" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#0d172e"/>
+      <stop offset="100%" stop-color="#060b16"/>
     </radialGradient>
     <linearGradient id="metalDark" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#334155"/>
       <stop offset="50%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1222"/>
     </linearGradient>
     <linearGradient id="shellWhite" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#cbd5e1"/>
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
     </linearGradient>
     <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="0%" stop-color="#00f0ff"/>
       <stop offset="100%" stop-color="#0284c7"/>
     </linearGradient>
     <linearGradient id="pinkGlow" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -27,11 +27,12 @@
       <stop offset="100%" stop-color="#15803d"/>
     </linearGradient>
     <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="140%">
-      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.18"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.55"/>
     </filter>
   </defs>
-  <rect width="400" height="300" fill="url(#studioBg)"/>
-  <ellipse cx="200" cy="252" rx="128" ry="16" fill="#0f172a" opacity="0.10"/>
+  <rect width="400" height="250" fill="#060b16"/>
+  <rect width="400" height="250" fill="url(#studioBg)"/>
+  <g transform="translate(0, -18)">
   
   <g filter="url(#dropShadow)">
     <!-- Left Mid-Rise Galaxy Black -->
@@ -54,4 +55,5 @@
     <text x="200" y="41" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#e0e7ff">HIGH + MID RISE</text>
   </g>
 
+  </g>
 </svg>

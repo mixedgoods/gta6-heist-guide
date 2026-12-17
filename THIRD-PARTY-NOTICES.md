@@ -16,5 +16,6 @@ GTA6HeistGuide.com self-hosts the following free open-source GitHub libraries un
 | **Notyf** | `caroso1222/notyf` | 3.10.0 | MIT | Lightweight animated toast notifications for interactive offer cycling |
 | **affiliate (pattern)** | `russellsteadman/affiliate` | Pattern | MIT | Automatic Amazon Associates tag enforcement & `rel="sponsored"` hygiene |
 | **ethical-ad-client (pattern)** | `readthedocs/ethical-ad-client` | Pattern | MIT | IAB 50%/1s `IntersectionObserver` viewability tracking, contextual targeting, & AdSense fallback |
+| **paapi5-nodejs-sdk (AWS SigV4 pattern)** | `wusoma/paapi5-nodejs-sdk` | Pattern | Apache-2.0 | Official Amazon PA-API 5.0 Best-Seller & studio image sync in `scripts/sync-amazon-best-sellers.mjs` |
 
 All libraries are unmodified upstream minified releases distributed in full compliance with their respective licenses.
