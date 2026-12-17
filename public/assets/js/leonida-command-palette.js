@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  var VER = '20261217a';
+  var VER = '20261217d';
   var INDEX_URL = '/data/search-index.json?v=' + VER;
   var items = null;
   var fuse = null;
@@ -208,12 +208,46 @@
         });
       }
     } else {
-      // High-intent quick jumps when empty
-      pool = items.filter(function (x) {
-        return activeCat === 'All'
-          ? (x.c === 'Safe Code' || x.c === 'Heist' || x.c === 'Tool' || x.c === 'Gear Deal')
-          : x.c === activeCat;
-      });
+      // Curated balanced Quick Jumps across hubs, story codes, heists, guides & gear when empty
+      if (activeCat === 'All') {
+        var featuredUrls = [
+          '/map',
+          '/heist-command-center/',
+          '/gta-6-vehicles-guide/',
+          '/save-planner/',
+          '/gta-6-100-completion-tracker/',
+          '/gta-6-money-guide/',
+          '/gta-6-settings/',
+          '/gaming-gear/'
+        ];
+        var curated = [];
+        var seenCurated = {};
+        function pushUnique(entry) {
+          if (!entry) return;
+          var key = entry.u + '|' + entry.t;
+          if (seenCurated[key]) return;
+          seenCurated[key] = true;
+          curated.push(entry);
+        }
+        // Top 2 most-searched story keypad codes first (7700 & 0420)
+        items.forEach(function (x) {
+          if (x.code === '7700' || x.code === '0420') pushUnique(x);
+        });
+        // Top site hubs & tools
+        featuredUrls.forEach(function (u) {
+          var found = items.find(function (x) { return x.u === u; });
+          if (found) pushUnique(found);
+        });
+        // Top 2 story heists
+        items.filter(function (x) { return x.c === 'Heist'; }).slice(0, 2).forEach(pushUnique);
+        // Top 3 featured gear & partner deals
+        items.filter(function (x) { return x.c === 'Gear Deal'; }).slice(0, 3).forEach(pushUnique);
+        // Remaining safe codes
+        items.filter(function (x) { return x.c === 'Safe Code'; }).slice(0, 5).forEach(pushUnique);
+        pool = curated;
+      } else {
+        pool = items.filter(function (x) { return x.c === activeCat; });
+      }
     }
 
     if (activeCat !== 'All') {

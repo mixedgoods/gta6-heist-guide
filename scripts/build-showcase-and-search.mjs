@@ -604,7 +604,7 @@ if (tbodyMatch) {
     const code = codeM ? codeM[1].trim() : '';
     const category = tds[1] || 'Safe';
     const locName = tds[2] || tds[0] || 'Leonida Safe';
-    const reward = tds[3] || '';
+    const reward = (tds[4] || '').replace(/\s+/g, ' ').trim();
     if (tds.length >= 3 && code) {
       searchEntries.push({
         t: `${locName} — Code ${code}`,
@@ -709,7 +709,7 @@ for (const e of searchEntries) {
 
 fs.writeFileSync(
   path.join(PUBLIC, 'data', 'search-index.json'),
-  JSON.stringify({ v: '20261217a', items: deduped }),
+  JSON.stringify({ v: '20261217d', items: deduped }),
   'utf8'
 );
 console.log(`Wrote public/data/search-index.json (${deduped.length} total searchable entries)`);

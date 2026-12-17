@@ -6297,10 +6297,10 @@ DealRotator: {
         s.defer = true;
         document.body.appendChild(s);
       };
-      loadEnhancement('/assets/js/leonida-command-palette.min.js?v=20261217a');
+      loadEnhancement('/assets/js/leonida-command-palette.min.js?v=20261217d');
       loadEnhancement('/assets/js/leonida-promo-engine.min.js?v=20261217c');
       if (document.querySelector('[data-lg-showcase]')) {
-        loadEnhancement('/assets/js/gear-showcase.min.js?v=20261217b');
+        loadEnhancement('/assets/js/gear-showcase.min.js?v=20261217d');
       }
       if (document.getElementById('heistRoiChart') || document.getElementById('vehiclesClassChart') || document.getElementById('completionDoughnutChart')) {
         loadEnhancement('/assets/js/leonida-charts.min.js?v=20261217a');
