@@ -12,8 +12,8 @@
 (function (global) {
   'use strict';
 
-  var VER = '20261217h';
-  var DATA_URL = '/data/gear-showcase.json?v=20261217h';
+  var VER = '20261217i';
+  var DATA_URL = '/data/gear-showcase.json?v=20261217i';
   var AMAZON_TAG = (global.SITE_CONFIG && global.SITE_CONFIG.amazonTag) || 'gta6heistguid-20';
   var loadedAssets = {};
   var cachedCatalog = null;
@@ -443,6 +443,97 @@
     renderDock();
   }
 
+  // Non-intrusive, dismissible contextual Quick Gear Dock for mobile & desktop guide readers (appears after 320px scroll)
+  function mountGuideQuickDock(items) {
+    if (document.getElementById('lprMapDock') || document.getElementById('lprGuideDock')) return;
+    try {
+      if (global.sessionStorage && global.sessionStorage.getItem('lpr_guide_dock_closed') === '1') return;
+    } catch (e) {}
+    var picks = (items || []).slice(0, 3);
+    if (!picks.length) return;
+
+    var dock = document.createElement('div');
+    dock.id = 'lprGuideDock';
+    dock.className = 'lpr-map-dock lpr-guide-dock';
+    var isOpen = false;
+    var isVisible = false;
+
+    function renderGuideDock() {
+      if (!isOpen) {
+        dock.innerHTML =
+          '<div class="lpr-guide-pill-row">' +
+            '<button type="button" class="lpr-map-toggle" id="lprGuideOpenBtn" aria-expanded="false">' +
+              '<span class="lpr-map-pill-badge">DEALS</span>' +
+              '<span>Setup Picks (' + picks.length + ') &#9652;</span>' +
+            '</button>' +
+            '<button type="button" class="lpr-guide-dismiss" id="lprGuideDismissBtn" aria-label="Hide gear deals pill">&times;</button>' +
+          '</div>';
+        dock.querySelector('#lprGuideOpenBtn').addEventListener('click', function () {
+          isOpen = true;
+          sendPromoEvent('dock_open', 'guide-quick-dock', picks[0]);
+          renderGuideDock();
+        });
+        dock.querySelector('#lprGuideDismissBtn').addEventListener('click', function () {
+          try { if (global.sessionStorage) global.sessionStorage.setItem('lpr_guide_dock_closed', '1'); } catch (e) {}
+          dock.remove();
+        });
+      } else {
+        var rows = picks.map(function (it) {
+          var href = enforceUrlTag(it.url);
+          var thumb = ((it.mediaType === 'photo' || it.mediaType === 'artwork') && it.image)
+            ? '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" width="64" height="48" loading="lazy">'
+            : esc(it.cardGraphicTitle || it.brand);
+          return (
+            '<a class="lpr-map-item" href="' + esc(href) + '" target="_blank" rel="sponsored nofollow noopener" data-aff-partner="' + esc(it.partner) + '" data-aff-product="' + esc(it.id) + '" data-aff-placement="guide-quick-dock">' +
+              '<div class="lpr-map-thumb">' + thumb + '</div>' +
+              '<div class="lpr-map-item-body">' +
+                '<div class="lpr-map-item-title">' + esc(it.title) + '</div>' +
+                '<div class="lpr-map-item-sub">' + esc(it.partnerLabel) + ' &middot; ' + esc(it.badge || 'Verified') + '</div>' +
+              '</div>' +
+              '<span class="lpr-map-item-go">Go &rarr;</span>' +
+            '</a>'
+          );
+        }).join('');
+
+        dock.innerHTML =
+          '<div class="lpr-map-panel" role="region" aria-label="Recommended gear and partner deals for this guide">' +
+            '<div class="lpr-map-panel-head">' +
+              '<div class="lpr-map-panel-title">Top Setup Picks for This Guide</div>' +
+              '<button type="button" class="lpr-map-close" id="lprGuideCloseBtn" aria-label="Close setup drawer">&times;</button>' +
+            '</div>' +
+            '<div class="lpr-map-list">' + rows + '</div>' +
+            '<div class="lpr-map-foot">Paid partner links &middot; As an Amazon Associate I earn from qualifying purchases. <a href="/gaming-gear/" style="color:#67e8f9;">All gear &rarr;</a></div>' +
+          '</div>';
+
+        dock.querySelector('#lprGuideCloseBtn').addEventListener('click', function () {
+          isOpen = false;
+          renderGuideDock();
+        });
+        dock.querySelectorAll('a[data-aff-partner]').forEach(function (a, idx) {
+          a.addEventListener('click', function () {
+            sendPromoEvent('click', 'guide-quick-dock', picks[idx] || picks[0]);
+          });
+        });
+      }
+    }
+
+    document.body.appendChild(dock);
+    renderGuideDock();
+
+    function checkScroll() {
+      var y = global.scrollY || document.documentElement.scrollTop || 0;
+      if (y >= 320 && !isVisible) {
+        isVisible = true;
+        dock.classList.add('is-visible');
+      } else if (y < 240 && isVisible && !isOpen) {
+        isVisible = false;
+        dock.classList.remove('is-visible');
+      }
+    }
+    global.addEventListener('scroll', checkScroll, { passive: true });
+    checkScroll();
+  }
+
   function findAutoMountTarget() {
     var main = document.querySelector('main') || document.querySelector('.container') || document.body;
     if (!main) return null;
@@ -544,6 +635,11 @@
           main.insertAdjacentElement('beforeend', bottomWrap);
           mountBannerInto(bottomWrap, items, 'auto-bottom', 2);
         }
+      }
+
+      // Scroll-triggered dismissible Quick Gear Dock on guide & database pages (high mobile CTR, zero CLS)
+      if (path !== '/' && path !== '/index.html') {
+        mountGuideQuickDock(items);
       }
     });
   }

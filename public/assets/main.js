@@ -6298,7 +6298,7 @@ DealRotator: {
         document.body.appendChild(s);
       };
       loadEnhancement('/assets/js/leonida-command-palette.min.js?v=20261217d');
-      loadEnhancement('/assets/js/leonida-promo-engine.min.js?v=20261217h');
+      loadEnhancement('/assets/js/leonida-promo-engine.min.js?v=20261217i');
       if (document.querySelector('[data-lg-showcase]')) {
         loadEnhancement('/assets/js/gear-showcase.min.js?v=20261217h');
       }
