@@ -32,18 +32,36 @@ async function getJwks(team, fetchImpl, force = false) {
 
 export function resetJwksCache() { jwksCache.clear(); }
 
+function readCookieToken(request) {
+  const cookieHeader = request.headers.get("Cookie") || "";
+  if (!cookieHeader) return "";
+  const parts = cookieHeader.split(";");
+  for (const part of parts) {
+    const eq = part.indexOf("=");
+    if (eq === -1) continue;
+    if (part.slice(0, eq).trim() === "CF_Authorization") {
+      return part.slice(eq + 1).trim();
+    }
+  }
+  return "";
+}
+
 /**
  * Returns { ok:true, email, sub, aud } or { ok:false, status, reason }.
  * status 503 = Access/allowlist not configured (fail closed), 401 = missing/invalid token, 403 = not on allowlist.
  */
 export async function verifyAccess(request, env, fetchImpl = fetch) {
-  const team = String(env.CF_ACCESS_TEAM_DOMAIN || "").trim().toLowerCase();
+  const team = String(env.CF_ACCESS_TEAM_DOMAIN || "")
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .replace(/\/+$/, "");
   const allowedAuds = parseCsvList(env.CF_ACCESS_AUD, false);
   const allowEmails = parseCsvList(env.CD_ADMIN_EMAILS, true);
   if (!team || !allowedAuds.length || !allowEmails.length || !/^[a-z0-9.-]+\.cloudflareaccess\.com$/.test(team)) {
     return { ok: false, status: 503, reason: "admin_not_configured" };
   }
-  const token = request.headers.get("Cf-Access-Jwt-Assertion");
+  const token = request.headers.get("Cf-Access-Jwt-Assertion") || readCookieToken(request);
   if (!token) return { ok: false, status: 401, reason: "missing_token" };
   const parts = token.split(".");
   if (parts.length !== 3) return { ok: false, status: 401, reason: "malformed_token" };
