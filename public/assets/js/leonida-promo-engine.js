@@ -12,8 +12,8 @@
 (function (global) {
   'use strict';
 
-  var VER = '20261217g';
-  var DATA_URL = '/data/gear-showcase.json?v=20261217g';
+  var VER = '20261217h';
+  var DATA_URL = '/data/gear-showcase.json?v=20261217h';
   var AMAZON_TAG = (global.SITE_CONFIG && global.SITE_CONFIG.amazonTag) || 'gta6heistguid-20';
   var loadedAssets = {};
   var cachedCatalog = null;
@@ -59,12 +59,9 @@
       .replace(/'/g, '&#39;');
   }
 
-  function isNoindexPage() {
-    var m = document.querySelector('meta[name="robots"]');
-    if (m && /noindex/i.test(m.getAttribute('content') || '')) return true;
-    var p = (global.location && global.location.pathname || '/').toLowerCase();
-    if (p.indexOf('/cd-admin') === 0 || p.indexOf('/404') === 0) return true;
-    return false;
+  function isExcludedUtilityPage() {
+    var p = ((global.location && global.location.pathname) || '/').toLowerCase();
+    return /^\/(cd-admin|404|syndicate-command|privacy-policy|terms|contact|about|acquisitions)/.test(p);
   }
 
   function getViewportBucket() {
@@ -166,7 +163,7 @@
     } else if (/map|location|escape|propert|animal|collectible|flamingo|shipyard|portal|keys|kalaga|gellhorn/.test(text)) {
       poolIds = ['fopo-portable-monitor', 'fopo-s11-dual', 'gfuel-energy', 'dualsense-white', 'samsung-990-pro-4tb', 'yuplay-game-keys'];
     } else if (/radio|audio|soundtrack|headset|mic|clip|creator|video|stream|live/.test(text)) {
-      poolIds = ['elevenlabs-voice', 'elgato-stream-deck-plus', 'blue-yeti-blackout', 'sony-mdr-7506', 'koss-porta-pro', 'cutflow-pro'];
+      poolIds = ['elevenlabs-voice', 'elgato-stream-deck-plus', 'blue-yeti-blackout', 'sony-mdr-7506', 'koss-porta-pro', 'gfuel-energy'];
     } else if (/setting|fps|storage|ssd|save-planner|100-completion|hardware|hdr|vrr/.test(text)) {
       poolIds = ['samsung-990-pro-4tb', 'fopo-portable-monitor', 'tessan-power-tower', 'tessan-power-tower-14', 'dualsense-white', 'gfuel-energy'];
     } else if (/weapon|gun|heist|mission|cheat|safe-code|money|bank|vault|cartel|vcia|payout|wanted/.test(text)) {
@@ -322,10 +319,10 @@
     );
   }
 
-  function mountBannerInto(hostWrap, items, slotId) {
+  function mountBannerInto(hostWrap, items, slotId, seedOffset) {
     if (!hostWrap || !items.length) return;
     // Stable session seed so refreshes feel intentional, yet every page rotates across catalog
-    var seed = 0;
+    var seed = Number(seedOffset || 0);
     try {
       var p = (global.location && global.location.pathname) || '/';
       for (var i = 0; i < p.length; i++) seed = (seed * 31 + p.charCodeAt(i)) >>> 0;
@@ -473,7 +470,7 @@
   }
 
   function boot() {
-    if (isNoindexPage()) return;
+    if (isExcludedUtilityPage()) return;
     var path = ((global.location && global.location.pathname) || '/').toLowerCase();
 
     loadCss('/assets/css/leonida-promo-engine.min.css?v=' + VER);
@@ -488,7 +485,7 @@
         return;
       }
 
-      // Skip inline banner on /gaming-gear/ since the full 44-item showroom is already hero-mounted
+      // Skip inline banner on /gaming-gear/ since the full showroom is already hero-mounted
       if (path === '/gaming-gear' || path === '/gaming-gear/' || path === '/gaming-gear/index.html') {
         return;
       }
@@ -508,7 +505,7 @@
           wrap.className = 'lpr-slot-wrap';
           wrap.setAttribute('data-lpr-slot', slotId);
           primarySlot.insertAdjacentElement('afterend', wrap);
-          mountBannerInto(wrap, items, slotId);
+          mountBannerInto(wrap, items, slotId, 0);
         };
 
         if (!hasLiveAdSense()) {
@@ -524,7 +521,7 @@
         return;
       }
 
-      // Auto-mount 1 clean contextual native banner on all remaining ~360 indexable pages!
+      // Auto-mount contextual native banner on all content pages
       var target = findAutoMountTarget();
       if (!target || !target.ref) return;
       if (document.querySelector('.lpr-slot-wrap')) return;
@@ -533,7 +530,21 @@
       autoWrap.className = 'lpr-slot-wrap';
       autoWrap.setAttribute('data-lpr-slot', 'auto-incontent');
       target.ref.insertAdjacentElement(target.position, autoWrap);
-      mountBannerInto(autoWrap, items, 'auto-incontent');
+      mountBannerInto(autoWrap, items, 'auto-incontent', 0);
+
+      // High-retention long guide second slot (different partner at end of main, skipping homepage & pages with showcase)
+      var main = document.querySelector('main');
+      var hasShowcase = Boolean(document.querySelector('[data-lg-showcase]'));
+      if (main && !hasShowcase && path !== '/' && path !== '/index.html') {
+        var secs = main.querySelectorAll(':scope > section');
+        if (secs.length >= 4 && items.length >= 2) {
+          var bottomWrap = document.createElement('div');
+          bottomWrap.className = 'lpr-slot-wrap';
+          bottomWrap.setAttribute('data-lpr-slot', 'auto-bottom');
+          main.insertAdjacentElement('beforeend', bottomWrap);
+          mountBannerInto(bottomWrap, items, 'auto-bottom', 2);
+        }
+      }
     });
   }
 

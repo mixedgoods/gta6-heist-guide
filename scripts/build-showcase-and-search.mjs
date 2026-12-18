@@ -474,34 +474,6 @@ const partnerDeals = [
     imageAlt: 'ElevenLabs AI Voice & Audio Studio',
     photoCredit: null,
     disclosure: 'Affiliate link · PartnerStack Verified'
-  },
-  {
-    id: 'cutflow-pro',
-    partner: 'gumroad',
-    partnerLabel: 'Apex Local Labs',
-    network: 'gumroad',
-    featured: false,
-    brand: 'Apex Local Labs',
-    title: 'CutFlow Pro — Offline Gameplay Auto-Silence Remover',
-    category: 'Creator & Deals',
-    categoryKey: 'deals',
-    badge: 'Our Creator Tool',
-    accent: 'green',
-    url: 'https://apexlocallabs.gumroad.com/l/cutflow-pro',
-    cta: 'Get CutFlow Pro',
-    platforms: ['PC', 'Creators'],
-    specs: ['100% Local Offline', 'Premiere & Resolve XML', 'Zero Cloud Upload'],
-    shortDesc: 'Automatically slices dead air and menu downtime out of 2-hour raw heist VODs right on your PC — no cloud wait.',
-    whyPick: 'Exports clean timeline XML straight into Premiere Pro or DaVinci Resolve with one click.',
-    compat: 'Windows PC desktop app for content creators.',
-    watchOut: 'Publisher-operated tool from our sister project (Apex Local Labs).',
-    mediaType: 'photo',
-    image: '/assets/cutflow-ui.png',
-    imageWidth: 800,
-    imageHeight: 500,
-    imageAlt: 'CutFlow Pro Offline Gameplay Clip Editor Interface',
-    photoCredit: null,
-    disclosure: 'Sister product · Apex Local Labs'
   }
 ];
 
@@ -536,14 +508,14 @@ const pools = {
   ],
   'creator-stream': [
     'elgato-stream-deck-plus', 'elevenlabs-voice', 'blue-yeti-blackout',
-    'fopo-s11-dual', 'cutflow-pro', '8bitdo-micro-gamepad'
+    'fopo-s11-dual', 'gfuel-energy', '8bitdo-micro-gamepad'
   ]
 };
 
 const showcasePayload = {
-  version: '2026-12-17f',
+  version: '2026-12-17h',
   amazonTag: AMAZON_TAG,
-  disclosureStatement: 'As an Amazon Associate I earn from qualifying purchases. We also participate in verified partner programs with Awin (Wondershare, G FUEL, FOPOMonitor, Yuplay, TESSAN, Diecast Models Wholesale, Poster Master), PartnerStack (ElevenLabs), G2A, ExitLag, and Apex Local Labs (CutFlow Pro) at no extra cost to you.',
+  disclosureStatement: 'As an Amazon Associate I earn from qualifying purchases. We also participate in verified partner programs with Awin (Wondershare, G FUEL, FOPOMonitor, Yuplay, TESSAN, Diecast Models Wholesale, Poster Master), PartnerStack (ElevenLabs), G2A, and ExitLag at no extra cost to you.',
   pools,
   items: allProducts
 };
