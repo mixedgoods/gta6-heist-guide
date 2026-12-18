@@ -12,8 +12,8 @@
 (function (global) {
   'use strict';
 
-  var VER = '20261218b';
-  var DATA_URL = '/data/gear-showcase.json?v=20261218b';
+  var VER = '20261218c';
+  var DATA_URL = '/data/gear-showcase.json?v=20261218c';
   var AMAZON_TAG = (global.SITE_CONFIG && global.SITE_CONFIG.amazonTag) || 'gta6heistguid-20';
   var loadedAssets = {};
   var cachedCatalog = null;
