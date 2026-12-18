@@ -231,10 +231,10 @@
         <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:1rem; margin-bottom:1.1rem;">
             <div class="slider-row" style="margin-bottom:0;">
                 <div class="slider-label-row">
-                    <span>Fence Laundering Fee %:</span>
+                    <label for="fcFenceCut">Fence Laundering Fee %:</label>
                     <strong id="fcFenceVal" style="color:var(--neon-pink);">0%</strong>
                 </div>
-                <input type="range" class="slider-input" id="fcFenceCut" min="0" max="25" value="0" oninput="runFreeCalc()">
+                <input type="range" class="slider-input" id="fcFenceCut" aria-label="Fence Laundering Fee percentage" min="0" max="25" value="0" oninput="runFreeCalc()">
             </div>
             <div class="form-group" style="margin-bottom:0;">
                 <label for="fcPrepCost">Supply / Armor Expense ($)</label>

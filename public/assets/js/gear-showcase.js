@@ -320,7 +320,7 @@
     if (showFilters) {
       filterHtml =
         '<div class="lg-controls">' +
-          '<div class="lg-filter-pills" role="tablist" aria-label="Filter gear picks">' +
+          '<div class="lg-filter-pills" role="group" aria-label="Filter gear picks">' +
             '<button type="button" class="lg-pill is-active" data-lg-filter="all">All Top Picks (' + items.length + ')</button>' +
             '<button type="button" class="lg-pill" data-lg-filter="storage">PS5 Storage</button>' +
             '<button type="button" class="lg-pill" data-lg-filter="controllers">Controllers</button>' +

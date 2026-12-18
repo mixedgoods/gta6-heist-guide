@@ -395,7 +395,9 @@
 <script defer="" src="/assets/main.min.js?v=20261217a"></script>
 <script>
 function calcPseo() {
-    var g = Math.max(0, +document.getElementById('psGross').value || 0);
+    var gEl = document.getElementById('psGross');
+    if (!gEl) return;
+    var g = Math.max(0, +gEl.value || 0);
     var m = Math.max(1, +document.getElementById('psMins').value || 45);
     var p = Math.max(1, +document.getElementById('psPlayers').value || 2);
     var f = Math.min(90, Math.max(0, +document.getElementById('psFee').value || 0));

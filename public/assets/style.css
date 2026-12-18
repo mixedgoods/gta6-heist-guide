@@ -507,8 +507,8 @@ body {
   border-radius: 4px;
   margin-bottom: 0.75rem;
 }
-.tag-expert { background: rgba(255, 42, 141, 0.2); color: var(--neon-pink); border: 1px solid var(--neon-pink); }
-.tag-mastermind { background: rgba(157, 78, 221, 0.2); color: var(--neon-purple); border: 1px solid var(--neon-purple); }
+.tag-expert { background: rgba(255, 42, 141, 0.22); color: #ff85bc; border: 1px solid var(--neon-pink); }
+.tag-mastermind { background: rgba(157, 78, 221, 0.22); color: #d8b4fe; border: 1px solid var(--neon-purple); }
 .tag-intermediate { background: rgba(0, 240, 255, 0.2); color: var(--neon-cyan); border: 1px solid var(--neon-cyan); }
 .tag-hardware { background: rgba(255, 153, 0, 0.2); color: var(--neon-amber); border: 1px solid var(--neon-amber); }
 

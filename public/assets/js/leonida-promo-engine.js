@@ -297,7 +297,7 @@
             '<div class="lpr-meta-row">' +
               '<span class="lpr-tag-sponsored">Sponsored Partner</span>' +
               '<span class="lpr-partner-pill ' + th.pill + '">' + esc(item.partnerLabel) + '</span>' +
-              '<button type="button" class="lpr-info-trigger" data-lpr-tip="1" aria-label="Preview specs for ' + esc(item.title) + '">Specs &#9432;</button>' +
+              '<button type="button" class="lpr-info-trigger" data-lpr-tip="1" aria-label="Specs for ' + esc(item.title) + '">Specs &#9432;</button>' +
             '</div>' +
             '<div class="lpr-title">' + esc(item.title) + '</div>' +
             '<p class="lpr-desc">' + esc(item.shortDesc) + '</p>' +
@@ -306,7 +306,7 @@
           '<div class="lpr-actions">' +
             '<a class="lpr-cta ' + th.cta + '" href="' + esc(href) + '" target="_blank" rel="sponsored nofollow noopener" data-aff-partner="' + esc(item.partner) + '" data-aff-product="' + esc(item.id) + '" data-aff-placement="' + esc(slotId) + '" data-lpr-cta="1">' + esc(item.cta || item.ctaLabel || 'View Offer') + ' &rarr;</a>' +
             '<div class="lpr-action-subrow">' +
-              '<button type="button" class="lpr-cycle-btn" data-lpr-next="1" aria-label="Show next partner pick">Next Pick (' + (index + 1) + '/' + total + ') &rsaquo;</button>' +
+              '<button type="button" class="lpr-cycle-btn" data-lpr-next="1" aria-label="Next Pick: show next partner pick">Next Pick (' + (index + 1) + '/' + total + ') &rsaquo;</button>' +
               '<a class="lpr-all-link" href="/gaming-gear/">All Gear &rarr;</a>' +
             '</div>' +
           '</div>' +
