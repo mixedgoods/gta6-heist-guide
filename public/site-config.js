@@ -67,7 +67,7 @@ window.SITE_CONFIG = Object.freeze({
   adsensePublisherId: "",
   ga4MeasurementId: "G-DG7REYHR80",
   enableAffiliateClickTracking: true,
-  enableAmazonProductPlacements: true,
+  enableAmazonProductPlacements: false,
   amazonTag: "gta6heistguid-20"
 });
 

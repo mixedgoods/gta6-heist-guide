@@ -12,8 +12,8 @@
 (function (global) {
   'use strict';
 
-  var VER = '20261218c';
-  var DATA_URL = '/data/gear-showcase.json?v=20261218c';
+  var VER = '20261218d';
+  var DATA_URL = '/data/gear-showcase.json?v=20261218d';
   var AMAZON_TAG = (global.SITE_CONFIG && global.SITE_CONFIG.amazonTag) || 'gta6heistguid-20';
   var loadedAssets = {};
   var cachedCatalog = null;
@@ -159,21 +159,21 @@
 
     var poolIds;
     if (/vehicle|getaway|trunk|watkins|garage|driving|car|supercar/.test(text)) {
-      poolIds = ['gamefly-free-trial', 'gearup-booster', 'nordvpn-gaming', 'diecast-models-wholesale', 'dualsense-white', 'gfuel-energy'];
+      poolIds = ['gamefly-free-trial', 'gearup-booster', 'nordvpn-gaming', 'gfuel-energy', 'yuplay-game-keys'];
     } else if (/map|location|escape|propert|animal|collectible|flamingo|shipyard|portal|keys|kalaga|gellhorn/.test(text)) {
-      poolIds = ['nordvpn-gaming', 'gamefly-free-trial', 'fopo-portable-monitor', 'gearup-booster', 'gfuel-energy', 'samsung-990-pro-4tb'];
+      poolIds = ['nordvpn-gaming', 'gamefly-free-trial', 'gearup-booster', 'gfuel-energy', 'yuplay-game-keys'];
     } else if (/radio|audio|soundtrack|headset|mic|clip|creator|video|stream|live/.test(text)) {
-      poolIds = ['elevenlabs-voice', 'nordvpn-gaming', 'elgato-stream-deck-plus', 'blue-yeti-blackout', 'sony-mdr-7506', 'gfuel-energy'];
+      poolIds = ['elevenlabs-voice', 'nordvpn-gaming', 'gearup-booster', 'gamefly-free-trial', 'gfuel-energy'];
     } else if (/setting|fps|storage|ssd|save-planner|100-completion|hardware|hdr|vrr/.test(text)) {
-      poolIds = ['gearup-booster', 'nordvpn-gaming', 'gamefly-free-trial', 'samsung-990-pro-4tb', 'fopo-portable-monitor', 'dualsense-white'];
+      poolIds = ['gearup-booster', 'nordvpn-gaming', 'gamefly-free-trial', 'yuplay-game-keys', 'gfuel-energy'];
     } else if (/weapon|gun|heist|mission|cheat|safe-code|money|bank|vault|cartel|vcia|payout|wanted/.test(text)) {
-      poolIds = ['gamefly-free-trial', 'nordvpn-gaming', 'gearup-booster', 'gfuel-energy', 'dualsense-white', 'yuplay-game-keys'];
+      poolIds = ['gamefly-free-trial', 'nordvpn-gaming', 'gearup-booster', 'gfuel-energy', 'yuplay-game-keys'];
     } else {
-      poolIds = ['gamefly-free-trial', 'nordvpn-gaming', 'gearup-booster', 'dualsense-white', 'fopo-portable-monitor', 'gfuel-energy', 'samsung-990-pro-4tb'];
+      poolIds = ['gamefly-free-trial', 'nordvpn-gaming', 'gearup-booster', 'gfuel-energy', 'yuplay-game-keys', 'elevenlabs-voice'];
     }
 
     var picked = pick(poolIds);
-    if (!picked.length) picked = (catalog.items || []).slice(0, 6);
+    if (!picked.length) picked = (catalog.items || []).filter(function (it) { return String(it.partner || '').toLowerCase() !== 'amazon'; }).slice(0, 6);
     return picked;
   }
 
@@ -312,7 +312,7 @@
           '</div>' +
         '</div>' +
         '<div class="lpr-foot">' +
-          '<span><strong>Affiliate Disclosure:</strong> Paid partner link. As an Amazon Associate I earn from qualifying purchases.</span>' +
+          '<span><strong>Affiliate Disclosure:</strong> Paid partner link — we may earn a commission at no extra cost to you.</span>' +
           '<a href="/gaming-gear/">Full Gear Showroom</a>' +
         '</div>' +
       '</aside>'
