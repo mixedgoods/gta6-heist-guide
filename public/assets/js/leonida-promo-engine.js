@@ -12,8 +12,8 @@
 (function (global) {
   'use strict';
 
-  var VER = '20261217i';
-  var DATA_URL = '/data/gear-showcase.json?v=20261217i';
+  var VER = '20261218a';
+  var DATA_URL = '/data/gear-showcase.json?v=20261218a';
   var AMAZON_TAG = (global.SITE_CONFIG && global.SITE_CONFIG.amazonTag) || 'gta6heistguid-20';
   var loadedAssets = {};
   var cachedCatalog = null;
@@ -159,17 +159,17 @@
 
     var poolIds;
     if (/vehicle|getaway|trunk|watkins|garage|driving|car|supercar/.test(text)) {
-      poolIds = ['diecast-models-wholesale', 'dualsense-white', 'xbox-carbon-black', 'gfuel-energy', 'samsung-990-pro-4tb', 'tessan-power-tower'];
+      poolIds = ['gamefly-free-trial', 'gearup-booster', 'nordvpn-gaming', 'diecast-models-wholesale', 'dualsense-white', 'gfuel-energy'];
     } else if (/map|location|escape|propert|animal|collectible|flamingo|shipyard|portal|keys|kalaga|gellhorn/.test(text)) {
-      poolIds = ['fopo-portable-monitor', 'fopo-s11-dual', 'gfuel-energy', 'dualsense-white', 'samsung-990-pro-4tb', 'yuplay-game-keys'];
+      poolIds = ['nordvpn-gaming', 'gamefly-free-trial', 'fopo-portable-monitor', 'gearup-booster', 'gfuel-energy', 'samsung-990-pro-4tb'];
     } else if (/radio|audio|soundtrack|headset|mic|clip|creator|video|stream|live/.test(text)) {
-      poolIds = ['elevenlabs-voice', 'elgato-stream-deck-plus', 'blue-yeti-blackout', 'sony-mdr-7506', 'koss-porta-pro', 'gfuel-energy'];
+      poolIds = ['elevenlabs-voice', 'nordvpn-gaming', 'elgato-stream-deck-plus', 'blue-yeti-blackout', 'sony-mdr-7506', 'gfuel-energy'];
     } else if (/setting|fps|storage|ssd|save-planner|100-completion|hardware|hdr|vrr/.test(text)) {
-      poolIds = ['samsung-990-pro-4tb', 'fopo-portable-monitor', 'tessan-power-tower', 'tessan-power-tower-14', 'dualsense-white', 'gfuel-energy'];
+      poolIds = ['gearup-booster', 'nordvpn-gaming', 'gamefly-free-trial', 'samsung-990-pro-4tb', 'fopo-portable-monitor', 'dualsense-white'];
     } else if (/weapon|gun|heist|mission|cheat|safe-code|money|bank|vault|cartel|vcia|payout|wanted/.test(text)) {
-      poolIds = ['gfuel-energy', 'gfuel-bahama-mama', 'dualsense-white', 'xbox-carbon-black', 'yuplay-game-keys', 'sony-mdr-7506'];
+      poolIds = ['gamefly-free-trial', 'nordvpn-gaming', 'gearup-booster', 'gfuel-energy', 'dualsense-white', 'yuplay-game-keys'];
     } else {
-      poolIds = ['dualsense-white', 'fopo-portable-monitor', 'gfuel-energy', 'samsung-990-pro-4tb', 'elevenlabs-voice', 'diecast-models-wholesale', 'yuplay-game-keys'];
+      poolIds = ['gamefly-free-trial', 'nordvpn-gaming', 'gearup-booster', 'dualsense-white', 'fopo-portable-monitor', 'gfuel-energy', 'samsung-990-pro-4tb'];
     }
 
     var picked = pick(poolIds);
