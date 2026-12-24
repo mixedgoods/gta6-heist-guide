@@ -716,9 +716,16 @@ VEHICLE_CLASS_SPECS: Dict[str, Dict[str, Any]] = {
 }
 
 
+def _read_first_existing_html(*candidates: str) -> str:
+    for rel in candidates:
+        p = PUBLIC_DIR / rel
+        if p.exists():
+            return p.read_text(encoding="utf-8", errors="ignore")
+    return ""
+
+
 def load_static_vehicle_sets() -> Tuple[set, set]:
-    html_path = PUBLIC_DIR / "vehicles-getaway-cars.html"
-    txt = html_path.read_text(encoding="utf-8", errors="ignore")
+    txt = _read_first_existing_html("vehicles-getaway-cars.html", "vehicles.html")
     ids, names = set(), set()
     for m in re.finditer(r'onclick="GTA6\.VehicleModal\.open\(\'([^\']+)\'\)"[\s\S]*?<h3[^>]*>([^<]+)</h3>', txt):
         vid = m.group(1).lower().replace("vehicle-", "")
@@ -750,11 +757,10 @@ def load_static_vehicle_sets() -> Tuple[set, set]:
 
 
 def load_static_weapon_sets() -> Tuple[set, set]:
-    html_path = PUBLIC_DIR / "weapons-gear.html"
-    txt = html_path.read_text(encoding="utf-8", errors="ignore")
+    txt = _read_first_existing_html("weapons-gear.html", "weapons.html")
     gs = txt.find('id="gearGrid"')
     ms = txt.find('id="masks-outfits-section"')
-    seg = txt[gs:ms]
+    seg = txt[gs:ms] if gs != -1 and ms != -1 else txt
     ids, names = set(), set()
     for m in re.finditer(r'id="(item-[^"]+)"[\s\S]*?<h3>([^<]+)</h3>', seg):
         wid = m.group(1).replace("item-", "")
@@ -775,8 +781,7 @@ def load_static_weapon_sets() -> Tuple[set, set]:
 
 
 def load_static_character_sets() -> Tuple[set, set]:
-    html_path = PUBLIC_DIR / "crew-database.html"
-    txt = html_path.read_text(encoding="utf-8", errors="ignore")
+    txt = _read_first_existing_html("crew-database.html", "crew.html")
     ids, names = set(), set()
     for m in re.finditer(r'<div[^>]*class="char-card"[^>]*>', txt):
         tag = m.group(0)
@@ -797,8 +802,7 @@ def load_static_character_sets() -> Tuple[set, set]:
 
 
 def load_static_property_count() -> int:
-    html_path = PUBLIC_DIR / "safehouses-laundering.html"
-    txt = html_path.read_text(encoding="utf-8", errors="ignore")
+    txt = _read_first_existing_html("safehouses-laundering.html", "properties.html")
     return txt.count('class="card prop-card"')
 
 
@@ -1016,7 +1020,7 @@ def sync_vehicles(master_data: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], in
 
     verified_vehicles.sort(key=lambda x: x["name"].lower())
     master_data["vehicles"] = verified_vehicles
-    static_count = len(re.findall(r'class="veh-card"', (PUBLIC_DIR / "vehicles-getaway-cars.html").read_text(encoding="utf-8", errors="ignore")))
+    static_count = len(re.findall(r'class="veh-card"', _read_first_existing_html("vehicles-getaway-cars.html", "vehicles.html")))
     return verified_vehicles, static_count + len(verified_vehicles)
 
 
