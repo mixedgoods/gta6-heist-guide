@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-22",
+  "updated": "2026-12-24",
   "policy": "Candidate image URLs discovered by scripts/sync-animals.mjs are staged here for manual editorial review. NEVER auto-publish scraped, stock, AI, or duplicate images directly into public/data/animals.json.",
   "candidates": [
     {
@@ -257,6 +257,48 @@
       "status": "rejected_subject_not_clearly_visible",
       "reviewReason": "Wide Mount Kalaga forest hikers shot; Squirrel is not clearly visible; promoted dedicated Squirrel-GTAVI.png crop instead.",
       "reviewedAt": "2026-11-22T02:50:05.190295Z"
+    },
+    {
+      "id": "img-500cdd7bd658",
+      "speciesId": null,
+      "speciesName": "Dolores",
+      "candidateUrl": "https://static.wikia.nocookie.net/gtawiki/images/a/a5/Dolores-GTAVI.png/revision/latest",
+      "normalizedUrl": "https://static.wikia.nocookie.net/gtawiki/images/a/a5/Dolores-GTAVI.png/revision/latest",
+      "imageSource": "GTA Wiki (GTA VI Gallery)",
+      "source": "GTA Wiki (GTA VI Gallery)",
+      "sourceUrl": "https://gta.fandom.com/wiki/Dolores",
+      "width": 3000,
+      "height": 1600,
+      "discoveredAt": "2026-12-24T22:20:45.733Z",
+      "status": "pending_manual_approval"
+    },
+    {
+      "id": "img-a7b959aa05e3",
+      "speciesId": null,
+      "speciesName": "Eels",
+      "candidateUrl": "https://static.wikia.nocookie.net/gtawiki/images/0/02/Eel-GTAVI.png/revision/latest",
+      "normalizedUrl": "https://static.wikia.nocookie.net/gtawiki/images/0/02/Eel-GTAVI.png/revision/latest",
+      "imageSource": "GTA Wiki (GTA VI Gallery)",
+      "source": "GTA Wiki (GTA VI Gallery)",
+      "sourceUrl": "https://gta.fandom.com/wiki/Eels",
+      "width": 975,
+      "height": 548,
+      "discoveredAt": "2026-12-24T22:20:45.733Z",
+      "status": "pending_manual_approval"
+    },
+    {
+      "id": "img-680eae529f90",
+      "speciesId": null,
+      "speciesName": "Gary (alligator)",
+      "candidateUrl": "https://static.wikia.nocookie.net/gtawiki/images/2/24/Gary-GTAVI.png/revision/latest",
+      "normalizedUrl": "https://static.wikia.nocookie.net/gtawiki/images/2/24/Gary-GTAVI.png/revision/latest",
+      "imageSource": "GTA Wiki (GTA VI Gallery)",
+      "source": "GTA Wiki (GTA VI Gallery)",
+      "sourceUrl": "https://gta.fandom.com/wiki/Gary_(alligator)",
+      "width": 2800,
+      "height": 1738,
+      "discoveredAt": "2026-12-24T22:20:45.733Z",
+      "status": "pending_manual_approval"
     }
   ]
 }
